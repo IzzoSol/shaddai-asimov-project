@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asimov-1 Tech — Showcase</title>
+<style>
+body{margin:0;background:#0a0705;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:32px 20px}
+h1{font-family:Georgia,serif;font-size:clamp(1.9rem,5vw,2.8rem);margin:0 0 8px}
+h2{font-family:Georgia,serif;margin:28px 0 8px}
+.lede{color:#b3a58c;max-width:44rem}
+.card{background:#171008;border:1px solid #2b2013;border-radius:16px;padding:18px;margin:12px 0}
+.tag{display:inline-block;border:1px solid #ff8b2a;color:#ffa94d;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:700;margin-right:6px}
+a{color:#ffa94d}
+.small{color:#b3a58c;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="small">Independent community project. Not affiliated with or endorsed by Menlo Research.</p>
+<h1>Asimov-1 Tech</h1>
+<p class="lede">A builder's reference for Asimov-1, the open humanoid robot by Menlo Research: verified specifications, a real CAD teardown, offline robot tools, and a proposed field-policy framework. Tech only, labelled honestly.</p>
+
+<h2>The robot</h2>
+<div class="card">
+<p><span class="tag">VERIFIED</span> 1.2 m, 35.6 kg, 25 powered joints (6 per leg, 5 per arm, 1 waist, 2 neck) plus 2 passive toes. Radxa CM5 + Raspberry Pi 5 onboard. 491 Wh battery, 50 Hz control loop, $20,000 DIY kit.</p>
+<p class="small">Source: Menlo Research public documentation, checked 2026-11-11. No runtime or walking-speed figure is published, so none is claimed here.</p>
+</div>
+
+<h2>The CAD teardown</h2>
+<div class="card">
+<p><span class="tag">REAL CAD</span> Built from Menlo's open model: 25-DOF URDF with real link masses and joint data, 26 STL link meshes, a MuJoCo XML, and a 167-entry fabrication manifest across aluminium, stainless, and printed parts. Our index covers 273 parts across 26 links.</p>
+<p class="small">Hardware designs belong to Menlo Research under CERN-OHL-S-2.0; see NOTICE.md in the repo.</p>
+</div>
+
+<h2>The tools</h2>
+<div class="card">
+<p><span class="tag">LIVE</span> <b>Joint-limit checker</b> — fail-closed: unknown or out-of-range angles are rejected, never clamped. Limits are labelled PROPOSAL because Menlo has not published official limits.</p>
+<p><span class="tag">SIM ONLY</span> <b>Motion Governor</b> — checks a whole proposed trajectory step by step: joint limits, a per-step rate cap, and the Three Laws Governor verdict. The first failing step stops everything.</p>
+<p><span class="tag">LIVE</span> <b>CLI + MCP server</b> — the same data, readable from a terminal or any MCP client. Ten more offline tools: mass/balance, gait planner, black-box log, fall detector, and others.</p>
+</div>
+
+<h2>Open-source foundations</h2>
+<div class="card">
+<p>MuJoCo (Apache-2.0) for contact physics, Isaac Lab (BSD-3) for off-board policy training, ROS 2 (Apache-2.0) as the growth path, MoveIt 2 (BSD-3) for arm planning, and Menlo's own SDK (Apache-2.0). Full shortlist with licence notes: OPEN_SOURCE_TOOLS.md in the repo.</p>
+</div>
+
+<h2>Honesty labels</h2>
+<div class="card">
+<p><b>LIVE</b> means working logic you can run now, offline. <b>SIM ONLY</b> means simulation only — nothing here commands real hardware. <b>PROPOSAL</b> means a design or placeholder value, not a published fact. Get-up is SIM ONLY and hardware-blocked by a DAMP fault latch; no dance policy exists.</p>
+</div>
+
+<p class="small"><a href="index.html">Full field-policy reference</a> · Repo code MIT; Menlo hardware CERN-OHL-S-2.0.</p>
+</div>
+</body>
+</html>

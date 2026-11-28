@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Asimov-1 Teardown — Interactive 3D</title>
+<meta name="description" content="Take the real open-source Asimov-1 humanoid apart in your browser, part by part. Asimov-1 only." />
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="./viewer.css" />
+</head>
+<body>
+<div id="stage"></div>
+<svg id="leaders" aria-hidden="true"></svg>
+<div id="labels" aria-hidden="true"></div>
+
+<header id="top">
+  <div class="brand"><h1 id="title">Asimov 1</h1><p id="subtitle">The real open-source CAD. Drag the slider to take it apart, then click any part.</p></div>
+  <span class="only-badge">Asimov-1 only</span>
+</header>
+
+<nav id="assemblies" aria-label="Assemblies"><ul id="list"></ul><dl id="stats"></dl></nav>
+
+<aside id="inspector" aria-live="polite" hidden>
+  <button id="close" aria-label="Close details">×</button>
+  <p class="eyebrow" id="i-eyebrow"></p>
+  <h2 id="i-title"></h2>
+  <p id="i-desc"></p>
+  <dl id="i-data"></dl>
+  <p id="i-note"></p>
+  <div id="i-joint" hidden>
+    <label for="joint"><span id="j-name"></span><output id="j-val"></output></label>
+    <input id="joint" type="range" step="0.01" />
+    <div class="range-ends"><span id="j-min"></span><span id="j-max"></span></div>
+  </div>
+</aside>
+
+<aside id="about" aria-label="About Asimov 1" hidden></aside>
+
+<div id="dock">
+  <button id="play" aria-pressed="false">Play</button>
+  <div class="scrub">
+    <input id="explode" type="range" min="0" max="1" step="0.001" value="0" aria-label="Teardown amount" />
+    <div class="ticks"><span>Assembled</span><span>Assemblies</span><span>Every part</span></div>
+  </div>
+  <button id="dance" aria-pressed="false">Dance</button>
+  <button id="info" aria-pressed="false">Info</button>
+  <button id="toggle-labels" aria-pressed="true">Labels</button>
+  <button id="reset">Reset</button>
+</div>
+
+<div id="tip" hidden></div>
+<footer id="foot"><span id="credit"></span><details id="legal"><summary>Not affiliated. Read more</summary><p>Asimov 1 is designed by Menlo Research, not by us, and we don’t claim it as ours. We show it because Menlo released the design as open source under CERN-OHL-S-2.0. We have no affiliation with Menlo and they haven’t endorsed this. We admire the project and would love to work with them, and this showcase is part of reaching out. The dance is a parody, made with respect.</p></details></footer>
+<div id="loader" role="status"><div class="bar"><i id="progress"></i></div><span id="load-text">Loading Asimov-1</span></div>
+<div id="load-error" hidden><div class="err-card"><h2>The Asimov-1 model could not load</h2><p>This viewer loads only two files, and one of them failed:</p><p class="mono">models/asimov.json<br>models/asimov.bin</p><p class="mono" id="load-error-file"></p><p>Check your connection and refresh. No other model is loaded in its place.</p></div></div>
+<script src="../three.min.js"></script>
+<script src="./viewer.js"></script>
+</body>
+</html>

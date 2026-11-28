@@ -1,0 +1,832 @@
+{
+  "title": "Asimov Robotics Knowledge Base",
+  "date": "2026-11-11",
+  "entries": [
+    {
+      "id": "T01",
+      "title": "Ancient automata — Al-Jazari, Da Vinci",
+      "year": 1206,
+      "kind": "timeline",
+      "text": "In 1206 Al-Jazari described programmable humanoid automata. Leonardo da Vinci sketched a mechanical knight c.1495. These are automata, not robots in the modern sense: no sensing, no feedback, no programmable control loop.",
+      "sources": "S01"
+    },
+    {
+      "id": "T02",
+      "title": "Word 'robot' — Capek, R.U.R.",
+      "year": 1920,
+      "kind": "timeline",
+      "text": "Czech writer Karel Capek's play R.U.R. (Rossum's Universal Robots), written 1920, premiered 1921, introduced the word 'robot' to the public. Capek credited his brother Josef Capek as the inventor of the word, from Slavic 'robota' meaning forced labour / serf labour. Capek's robots were synthetic organic beings, closer to androids/clones than machines.",
+      "sources": "S01,S04"
+    },
+    {
+      "id": "T03",
+      "title": "Word 'robotics' — Asimov, 'Liar!'",
+      "year": 1941,
+      "kind": "timeline",
+      "text": "Isaac Asimov first used the word 'robotics' in print in his 1941 short story 'Liar!'. Asimov (born c.2 Jan 1920, died 6 Apr 1992) wrote 500+ books. The term is now the name of the whole field.",
+      "sources": "S02,S03"
+    },
+    {
+      "id": "T04",
+      "title": "Three Laws of Robotics — 'Runaround'",
+      "year": 1942,
+      "kind": "timeline",
+      "text": "Asimov formulated the Three Laws in the short story 'Runaround' (1942). Law 1: a robot may not injure a human, or through inaction allow a human to come to harm. Law 2: a robot must obey human orders except where they conflict with Law 1. Law 3: a robot must protect its own existence except where that conflicts with Law 1 or 2. Later Asimov added the Zeroth Law: a robot may not harm humanity. These are FICTIONAL ethics, not engineering law — they are a design prompt, not a safety standard.",
+      "sources": "S02,S03"
+    },
+    {
+      "id": "T05",
+      "title": "Cybernetics — Norbert Wiener",
+      "year": 1948,
+      "kind": "timeline",
+      "text": "Norbert Wiener formulated cybernetics in 1948 — feedback, control and communication in animals and machines. This is the theoretical basis of practical robotics. The same year William Grey Walter built Elsie and Elmer, simple robots exhibiting biological behaviours.",
+      "sources": "S02"
+    },
+    {
+      "id": "T06",
+      "title": "Unimate — first industrial robot",
+      "year": 1961,
+      "kind": "timeline",
+      "text": "George Devol designed the first programmable robot (1954 patent, Universal Automation) and with Joseph Engelberger founded Unimation. The first Unimate was installed at General Motors in 1961 to lift hot metal from a die-casting machine and stack it. First digitally operated, programmable, installed industrial robot.",
+      "sources": "S01,S02"
+    },
+    {
+      "id": "T07",
+      "title": "Shakey the Robot — SRI",
+      "year": 1972,
+      "kind": "timeline",
+      "text": "Shakey (SRI International, 1966-1972) was the first mobile robot that could reason about its own actions — perception, planning, and execution in a real environment. Ancestor of modern mobile / autonomous robots.",
+      "sources": "S01"
+    },
+    {
+      "id": "T08",
+      "title": "WABOT-1 — first full humanoid",
+      "year": 1973,
+      "kind": "timeline",
+      "text": "Waseda University (Prof. Ichiro Kato) built WABOT-1 in 1973, the first full-scale humanoid robot, with the WL-5 bipedal walking mechanism. It laid the foundation for humanoid walking research.",
+      "sources": "S01"
+    },
+    {
+      "id": "T09",
+      "title": "PUMA — Programmable Universal Machine for Assembly",
+      "year": 1975,
+      "kind": "timeline",
+      "text": "Victor Scheinman designed the PUMA arm; Unimation (using Vicarm technology, acquired 1977) developed it. The PUMA became the standard research arm for decades and is still found in labs.",
+      "sources": "S01,S02"
+    },
+    {
+      "id": "T10",
+      "title": "KUKA Famulus — six-axis industrial robot",
+      "year": 1973,
+      "kind": "timeline",
+      "text": "KUKA's Famulus (1973) was the first industrial robot with six electromechanically driven axes. ASEA IRB 6 (1974) was the first microcomputer-controlled electric industrial robot.",
+      "sources": "S02"
+    },
+    {
+      "id": "T11",
+      "title": "Honda humanoid programme — E0 to ASIMO",
+      "year": 1986,
+      "kind": "timeline",
+      "text": "Honda began humanoid research in 1986 (E0). P2 (1996) and P3 (1997) added self-balancing bipedal walking and autonomy. ASIMO was unveiled in 2000, using Zero Moment Point (ZMP) walking plus dynamic balancing. ASIMO is proprietary; learn about it, do not claim open code.",
+      "sources": "S01,S02"
+    },
+    {
+      "id": "T12",
+      "title": "ROS — Robot Operating System",
+      "year": 2007,
+      "kind": "timeline",
+      "text": "ROS grew out of Stanford / Willow Garage work, released open-source under BSD. ROS 2 (announced 2014, first release Ardent Apalone Dec 2017) rebuilt it on DDS for real-time and embedded use. ROS 1 reached end of life 31 May 2025. ROS 2 core is Apache 2.0. NASA's Space ROS hardens ROS 2 for space; Robonaut 2 was the first robot to run ROS in space (ISS, 2014).",
+      "sources": "S07"
+    },
+    {
+      "id": "T13",
+      "title": "Boston Dynamics — Spot, Atlas",
+      "year": 2015,
+      "kind": "timeline",
+      "text": "Boston Dynamics' Spot (quadruped, commercialised 2019-2020) and Atlas (humanoid, hydraulic then electric 2024) showed dynamic legged locomotion at scale. Both are proprietary. Their public videos drove the modern humanoid boom, but their control code is not open.",
+      "sources": "S01"
+    },
+    {
+      "id": "T14",
+      "title": "Tesla Optimus",
+      "year": 2022,
+      "kind": "timeline",
+      "text": "Tesla unveiled the Optimus humanoid prototype in 2022, aiming for mass production. Proprietary. Its significance is industrial scale ambition, not open technology.",
+      "sources": "S01"
+    },
+    {
+      "id": "T15",
+      "title": "Menlo Asimov-1 — open humanoid",
+      "year": 2026,
+      "kind": "timeline",
+      "text": "Menlo Research launched Asimov-1 (2026): 1.2 m, 35 kg, 25 powered joints, Radxa CM5 motion control + Raspberry Pi 5, 50 Hz policy (78 obs / 23 targets), $20,000 DIY kit, $499 deposit. Hardware CERN-OHL-S-2.0, software GPL-2.0. SDK: from menlo.asimov import Robot. Digital twin at try.menlo.ai. No hands, no lidar, no depth, no GPU on board. Menlo publishes NO runtime, charge time or walking speed — do not invent them.",
+      "sources": "S11"
+    },
+    {
+      "id": "T16",
+      "title": "NVIDIA Isaac Lab 3.0 + GR00T N1.7",
+      "year": 2026,
+      "kind": "timeline",
+      "text": "NVIDIA Isaac Lab 3.0 (GA Oct 2026, BSD-3) is the GPU simulation / RL training stack for humanoids. GR00T N1.7 is a 3B vision-language-action model (Apache-2.0 code, NVIDIA Open Model Licence weights). Isaac Lab + Cyclotron (BSD-3) train Asimov-1 locomotion: PPO + AMP, 50 Hz, zero-shot sim-to-real claimed on flat / slight slopes / grass only.",
+      "sources": "S08,S09,S10"
+    },
+    {
+      "id": "C01",
+      "title": "Kinematics — forward and inverse",
+      "year": 0,
+      "kind": "concept",
+      "text": "Forward kinematics: joint angles -> end-effector pose. Inverse kinematics: desired pose -> joint angles. For a 25-joint humanoid this is underdetermined; solutions use optimisation, Jacobians, and null-space control. Covered in MIT OCW 2.12 Ch.4 and Correll et al.",
+      "sources": "S05,S06"
+    },
+    {
+      "id": "C02",
+      "title": "Dynamics and control — ZMP, torque, compliance",
+      "year": 0,
+      "kind": "concept",
+      "text": "Zero Moment Point (ZMP): the point on the ground where the net moment is zero; keeping ZMP inside the support polygon keeps a biped from tipping. Used by ASIMO. Modern RL policies learn this implicitly. Force/compliance control (MIT OCW Ch.9) lets a robot yield to contact instead of fighting it.",
+      "sources": "S02,S05"
+    },
+    {
+      "id": "C03",
+      "title": "Sim-to-real — the core problem",
+      "year": 0,
+      "kind": "concept",
+      "text": "Policies trained in simulation fail on hardware because of mass, friction, actuator lag, and sensor noise differences. Fixes: domain randomisation, system identification (fit a twin from real telemetry), cross-engine gates (same ONNX in MuJoCo + Isaac Lab + Newton), and hardware validation. Sim-to-sim is NOT sim-to-real.",
+      "sources": "S08,S09,S10"
+    },
+    {
+      "id": "C04",
+      "title": "Reinforcement learning — PPO + AMP",
+      "year": 0,
+      "kind": "concept",
+      "text": "PPO (Proximal Policy Optimisation) is the standard RL algorithm for locomotion. AMP (Adversarial Motion Priors) shapes the policy toward human-like motion using reference clips. Asimov-1's Menlo policy and Cyclotron use PPO + AMP at 50 Hz.",
+      "sources": "S11"
+    },
+    {
+      "id": "C05",
+      "title": "SLAM — localisation and mapping",
+      "year": 0,
+      "kind": "concept",
+      "text": "Simultaneous Localisation and Mapping: a robot builds a map while locating itself in it. Correll et al. cover SLAM, perception, and localisation. Asimov-1 has no lidar/depth, so SLAM on it is monocular-vision only — a hard, open problem.",
+      "sources": "S06"
+    },
+    {
+      "id": "C06",
+      "title": "Actuators — electric, hydraulic, series-elastic",
+      "year": 0,
+      "kind": "concept",
+      "text": "Electric motors (Asimov-1: 25 actuators in 5 types, arms 5 kg rated / 15 kg peak) are standard for humanoids. Hydraulics (Atlas) give power at the cost of complexity. Series-elastic actuators add a spring for force sensing and shock absorption. MIT OCW Ch.2 covers actuators and drive systems.",
+      "sources": "S05,S11"
+    },
+    {
+      "id": "C07",
+      "title": "Safety — Three Laws vs real safety",
+      "year": 0,
+      "kind": "concept",
+      "text": "Asimov's Three Laws are fiction. Real robot safety is: E-stop, DAMP on fault, temperature cutoffs (>=80C actuator), 2 m clear zone, gantry, speed/force limits, and a governor that refuses unsafe actions. A failed call is 'unknown', never 'SAFE'.",
+      "sources": "S02,S11"
+    },
+    {
+      "id": "C08",
+      "title": "Open-source robotics — licences that matter",
+      "year": 0,
+      "kind": "concept",
+      "text": "ROS 2 Apache 2.0, MoveIt/Nav2 BSD-3, Isaac Lab BSD-3, Cyclotron BSD-3, Menlo hardware CERN-OHL-S-2.0 / software GPL-2.0, Correll textbook CC BY-NC-ND 4.0, Wikipedia CC BY-SA 4.0. Permissive licences (Apache/BSD/MIT) allow commercial use; copyleft (GPL) requires sharing changes; CC BY-NC-ND forbids commercial use and derivatives. Always check the licence before reusing.",
+      "sources": "S06,S07,S11"
+    },
+    {
+      "id": "P01",
+      "title": "Karel Capek (1890-1938)",
+      "year": 1890,
+      "kind": "person",
+      "text": "Czech writer; R.U.R. (1920) introduced 'robot'. Credited his brother Josef Capek as the word's inventor.",
+      "sources": "S04"
+    },
+    {
+      "id": "P02",
+      "title": "Isaac Asimov (1920-1992)",
+      "year": 1920,
+      "kind": "person",
+      "text": "Russian-born American writer, biochemistry professor at Boston University. Wrote/edited 500+ books, ~90,000 letters. Coined 'robotics' (1941), created the Three Laws (1942), wrote Foundation and Robot series. Died 6 Apr 1992. Works copyrighted until 1 Jan 2063 (US life+70).",
+      "sources": "S03"
+    },
+    {
+      "id": "P03",
+      "title": "George Devol (1912-2011) + Joseph Engelberger (1925-2015)",
+      "year": 1912,
+      "kind": "person",
+      "text": "Devol patented the first programmable robot and coined 'Universal Automation'. With Engelberger he founded Unimation and installed the first Unimate at GM in 1961. Engelberger is called the father of robotics.",
+      "sources": "S01,S02"
+    },
+    {
+      "id": "P04",
+      "title": "Victor Scheinman (1942-2016)",
+      "year": 1942,
+      "kind": "person",
+      "text": "Designed the PUMA arm and the Stanford arm; father of the modern industrial manipulator.",
+      "sources": "S01"
+    },
+    {
+      "id": "P05",
+      "title": "Ichiro Kato (1925-1994)",
+      "year": 1925,
+      "kind": "person",
+      "text": "Waseda University; built WABOT-1 (1973), the first full humanoid, and the WL-5 biped walker.",
+      "sources": "S01"
+    },
+    {
+      "id": "P06",
+      "title": "Norbert Wiener (1894-1964)",
+      "year": 1894,
+      "kind": "person",
+      "text": "Mathematician; formulated cybernetics (1948), the feedback/control theory behind practical robotics.",
+      "sources": "S02"
+    },
+    {
+      "id": "P07",
+      "title": "William Grey Walter (1910-1977)",
+      "year": 1910,
+      "kind": "person",
+      "text": "Built Elsie and Elmer (1948), simple robots exhibiting biological behaviours — early autonomous robots.",
+      "sources": "S02"
+    },
+    {
+      "id": "P08",
+      "title": "Hiroshi? — no, keep honest: Rodney Brooks (1954-)",
+      "year": 1954,
+      "kind": "person",
+      "text": "MIT; subsumption architecture, behaviour-based robotics; co-founder iRobot (Roomba) and Rethink Robotics (Baxter/Sawyer).",
+      "sources": "S01"
+    },
+    {
+      "id": "R01",
+      "title": "Unimate",
+      "year": 1961,
+      "kind": "robot",
+      "text": "First installed industrial robot. GM die-casting, 1961. Devol/Engelberger/Unimation.",
+      "sources": "S01"
+    },
+    {
+      "id": "R02",
+      "title": "PUMA 560",
+      "year": 1975,
+      "kind": "robot",
+      "text": "Programmable Universal Machine for Assembly. Standard research arm for decades.",
+      "sources": "S01"
+    },
+    {
+      "id": "R03",
+      "title": "WABOT-1",
+      "year": 1973,
+      "kind": "robot",
+      "text": "First full humanoid. Waseda, Kato. Biped walking WL-5.",
+      "sources": "S01"
+    },
+    {
+      "id": "R04",
+      "title": "ASIMO",
+      "year": 2000,
+      "kind": "robot",
+      "text": "Honda humanoid. ZMP walking, dynamic balance. Proprietary, retired 2018 (project ended, legacy in Honda's other robots).",
+      "sources": "S01"
+    },
+    {
+      "id": "R05",
+      "title": "Shakey",
+      "year": 1972,
+      "kind": "robot",
+      "text": "SRI mobile robot; first to reason about its actions. Perception + planning + execution.",
+      "sources": "S01"
+    },
+    {
+      "id": "R06",
+      "title": "Spot (Boston Dynamics)",
+      "year": 2015,
+      "kind": "robot",
+      "text": "Quadruped, commercialised 2019-20. Dynamic locomotion, proprietary.",
+      "sources": "S01"
+    },
+    {
+      "id": "R07",
+      "title": "Atlas (Boston Dynamics)",
+      "year": 2013,
+      "kind": "robot",
+      "text": "Humanoid, hydraulic then all-electric (2024). Backflips, parkour. Proprietary.",
+      "sources": "S01"
+    },
+    {
+      "id": "R08",
+      "title": "Asimov-1 (Menlo)",
+      "year": 2026,
+      "kind": "robot",
+      "text": "Open humanoid: 1.2 m, 35 kg, 25 joints, Pi 5 + CM5, 50 Hz, 78/23, $20,000 kit. CERN-OHL/GPL. No hands/lidar/depth/GPU. This is OUR robot — the one this knowledge base serves.",
+      "sources": "S11"
+    },
+    {
+      "id": "R09",
+      "title": "Unitree G1 / H1",
+      "year": 2023,
+      "kind": "robot",
+      "text": "Unitree humanoids used in most 2025-26 open research (GOLEM H1-2, GBC, Fiatlux baselines, StableMimic). G1: 23 active DoF. Open research platform, hardware proprietary.",
+      "sources": "S08,S09,S10"
+    },
+    {
+      "id": "R10",
+      "title": "Tesla Optimus",
+      "year": 2022,
+      "kind": "robot",
+      "text": "Tesla humanoid prototype, mass-production ambition. Proprietary.",
+      "sources": "S01"
+    },
+    {
+      "id": "G01",
+      "title": "Actuator",
+      "year": 0,
+      "kind": "glossary",
+      "text": "A device that converts energy into motion — e.g. an electric motor driving a joint.",
+      "sources": "S05"
+    },
+    {
+      "id": "G02",
+      "title": "Degrees of freedom (DoF)",
+      "year": 0,
+      "kind": "glossary",
+      "text": "Independent motions a robot can make. Asimov-1 has 25 powered joints (+2 passive toes).",
+      "sources": "S11"
+    },
+    {
+      "id": "G03",
+      "title": "End effector",
+      "year": 0,
+      "kind": "glossary",
+      "text": "The tool at the end of a robot arm — gripper, hand, or tool. Asimov-1 ships with NO hands; a snap-on tool wrist is a proposal.",
+      "sources": "S05"
+    },
+    {
+      "id": "G04",
+      "title": "ZMP — Zero Moment Point",
+      "year": 0,
+      "kind": "glossary",
+      "text": "Point on the ground where net moment is zero. Keeping ZMP in the support polygon keeps a biped upright.",
+      "sources": "S02"
+    },
+    {
+      "id": "G05",
+      "title": "Sim-to-real",
+      "year": 0,
+      "kind": "glossary",
+      "text": "Transferring a policy trained in simulation to real hardware. The central hard problem in humanoid robotics.",
+      "sources": "S08"
+    },
+    {
+      "id": "G06",
+      "title": "PPO",
+      "year": 0,
+      "kind": "glossary",
+      "text": "Proximal Policy Optimisation — the standard RL algorithm for robot locomotion training.",
+      "sources": "S11"
+    },
+    {
+      "id": "G07",
+      "title": "AMP",
+      "year": 0,
+      "kind": "glossary",
+      "text": "Adversarial Motion Priors — shaping RL toward human-like motion from reference clips.",
+      "sources": "S11"
+    },
+    {
+      "id": "G08",
+      "title": "SLAM",
+      "year": 0,
+      "kind": "glossary",
+      "text": "Simultaneous Localisation and Mapping — building a map while locating yourself in it.",
+      "sources": "S06"
+    },
+    {
+      "id": "G09",
+      "title": "DDS",
+      "year": 0,
+      "kind": "glossary",
+      "text": "Data Distribution Service — the middleware ROS 2 uses for real-time pub/sub messaging.",
+      "sources": "S07"
+    },
+    {
+      "id": "G10",
+      "title": "Digital twin",
+      "year": 0,
+      "kind": "glossary",
+      "text": "A simulation model that mirrors a real robot, fed by its telemetry. Menlo's Digital Asimov (try.menlo.ai) is a browser twin.",
+      "sources": "S11"
+    },
+    {
+      "id": "I01",
+      "title": "Innovation map — what changed what",
+      "year": 0,
+      "kind": "innovation",
+      "text": "1920 word -> 1941 field named -> 1942 ethics imagined -> 1948 feedback theory -> 1961 first industrial use -> 1972 first reasoning robot -> 1973 first humanoid -> 1975 standard arm -> 1986-2000 biped walking solved (ZMP) -> 2007 open middleware (ROS) -> 2015-2022 dynamic legged robots at scale -> 2026 open humanoid (Asimov-1) + GPU training (Isaac Lab) + VLA models (GR00T). Each step made the next one buildable; none was inevitable.",
+      "sources": "S01,S02,S07,S11"
+    },
+    {
+      "id": "I02",
+      "title": "What Asimov-1 still cannot do (2026)",
+      "year": 0,
+      "kind": "innovation",
+      "text": "No hands (no grasp), no lidar/depth (no SLAM as normally done), no GPU on board (training off-robot, distilled down), no get-up on hardware (fall latches a DAMP fault — OpenHorizon get-up is SIM ONLY), no Menlo dance policy, no runtime/speed published by Menlo. Honest limits are the innovation map: each limit is a named project (tool wrist, distilled depth, cross-engine gate, skill store).",
+      "sources": "S11"
+    },
+    {
+      "id": "T17",
+      "title": "Asimov copyright — books NOT public domain until 2063",
+      "year": 1992,
+      "kind": "timeline",
+      "text": "Isaac Asimov died 6 April 1992. Under US copyright law (life + 70 years) his works enter the public domain on 1 January 2063. All of his fiction was under copyright at his death, and none of it is legally available online without estate permission. Facts about his books (dates, names, laws, plots in summary) are not copyrightable and can be learned from secondary sources such as Wikipedia and encyclopedias.",
+      "sources": "S03,S13"
+    },
+    {
+      "id": "T18",
+      "title": "MuJoCo — physics engine goes open source",
+      "year": 2022,
+      "kind": "timeline",
+      "text": "MuJoCo (Multi-Joint dynamics with Contact) was created by Emanuel Todorov at the University of Washington and described in a 2012 IROS paper by Todorov, Erez and Tassa. It was commercialised under Roboti LLC, acquired by Google DeepMind in October 2021, made free, and open-sourced under Apache 2.0 in May 2022. It is the default physics engine for much of academic robot RL. Stable release 3.14.0 was published 22 September 2026. MJX is its JAX-native GPU port for thousands of parallel environments.",
+      "sources": "S15"
+    },
+    {
+      "id": "T19",
+      "title": "NVIDIA Isaac Lab 3.0 — general availability",
+      "year": 2026,
+      "kind": "timeline",
+      "text": "NVIDIA published Isaac Lab v3.0.0 on GitHub on 20 October 2026 and announced general availability at GTC Berlin on 21 October 2026. It targets Isaac Sim 6.2, Python 3.12, PyTorch 2.11 and CUDA 13.0, with Warp 1.17, Newton 1.6.1 and RSL-RL 5.5.1. It uses one task API across multiple physics, rendering and visualisation backends (including Newton / MuJoCo Warp), and many workflows run without launching Isaac Sim. It is a breaking upgrade from 2.x, including a change to x,y,z,w quaternion order. Licence BSD-3.",
+      "sources": "S16"
+    },
+    {
+      "id": "T20",
+      "title": "Newton physics engine — Linux Foundation",
+      "year": 2025,
+      "kind": "timeline",
+      "text": "Newton is a GPU-accelerated, open-source physics engine built on NVIDIA Warp, jointly developed by NVIDIA, Google DeepMind and Disney Research, announced at GTC in March 2025 and handed to the Linux Foundation in September 2025. It is Apache 2.0. Its solvers include MuJoCo Warp as the primary rigid-body solver, plus Featherstone, XPBD, VBD, Implicit MPM and Kamino (Disney, for closed-loop mechanisms). Newton 1.0 reached general availability at GTC in March 2026. It plugs into Isaac Lab and MuJoCo Playground.",
+      "sources": "S17"
+    },
+    {
+      "id": "T21",
+      "title": "Boston Dynamics Atlas — all-electric production version",
+      "year": 2026,
+      "kind": "timeline",
+      "text": "Boston Dynamics retired the hydraulic Atlas in April 2024 and showed an all-electric redesign the same month. The production electric Atlas was unveiled at CES on 5 January 2026 and manufacturing began the same day at its Boston headquarters. All 2026 production was committed to Hyundai's Robotics Metaplant Application Center (RMAC) and Google DeepMind, with outside customers from early 2027; deployment at Hyundai's Georgia Metaplant is planned from 2028, starting with parts sequencing. Atlas is proprietary; learn about it, do not claim open code.",
+      "sources": "S24"
+    },
+    {
+      "id": "T22",
+      "title": "Agility Digit 5 and Nasdaq listing AGLT",
+      "year": 2026,
+      "kind": "timeline",
+      "text": "Agility Robotics unveiled Digit 5, its next-generation humanoid, on 15 September 2026, designed to work near people with AI human detection and an independent safety controller (avoid, stop, or sit down when someone is too close). Agility reported over $300 million in committed multi-year Digit 5 orders, subject to contractual milestones — orders, not delivered revenue. Early customer access is expected in the first half of 2027, general availability by the end of 2027. Agility began trading on Nasdaq as AGLT on 5 November 2026, described by the company as the first US publicly listed pure-play humanoid robotics company.",
+      "sources": "S25"
+    },
+    {
+      "id": "T23",
+      "title": "Asimov-1 walks in public — SWITCH Singapore, day 366",
+      "year": 2026,
+      "kind": "timeline",
+      "text": "On day 366 of the project, Menlo's Asimov-1 walked in public among visitors at the SWITCH (Singapore Week of Innovation and Technology) event in October 2026, with a newly trained locomotion policy; the GitHub repository had passed 1,300 stars. Menlo publishes the policy checkpoints on Hugging Face as ONNX and TorchScript files, with training code. Menlo's docs state the robot is 'Sim2Real Ready': train with the provided MuJoCo and URDF models in Isaac Lab or MJLab templates, then deploy zero-shot to Asimov-1 with no extra tuning. Telemetry is available at 10 Hz; full-body teleoperation and the Asimov Client SDK were still in development at the time.",
+      "sources": "S23,S11"
+    },
+    {
+      "id": "T24",
+      "title": "Zeroth Law of Robotics — 'Robots and Empire'",
+      "year": 1985,
+      "kind": "timeline",
+      "text": "In Isaac Asimov's novel Robots and Empire (Doubleday, 20 September 1985), the robots R. Giskard Reventlov and R. Daneel Olivaw reason their way to a law above the First Law: 'A robot may not harm humanity, or, by inaction, allow humanity to come to harm.' Giskard is the first to apply it and is destroyed by the conflict with the First Law; Daneel adopts it. The Zeroth Law takes precedence over the Three Laws and shifts protection from an individual human to humanity as a whole. Like the Three Laws, it is fiction — a design prompt, not engineering law.",
+      "sources": "S26"
+    },
+    {
+      "id": "T25",
+      "title": "ROS 2 distributions — Jazzy LTS, Kilted, Lyrical LTS",
+      "year": 2024,
+      "kind": "timeline",
+      "text": "ROS 2 releases a new distribution every year on 23 May (World Turtle Day). Even-year releases are LTS, supported for five years; odd-year releases for about 1.5 years. Jazzy Jalisco (23 May 2024) is LTS on Ubuntu 24.04, supported to 31 May 2029, and is the 2026 production default. Kilted Kaiju (May 2025) is non-LTS and ends 31 December 2026. Lyrical Luth (May 2026) is the newest LTS, supported to May 2031 on Ubuntu 26.04. Humble Hawksbill ends May 2027. Gazebo Classic reached end of life in January 2025; Gazebo Harmonic (Apache 2.0) is the recommended pairing for Jazzy, via the ros_gz bridge.",
+      "sources": "S07,S27"
+    },
+    {
+      "id": "C09",
+      "title": "Domain randomisation / randomization — sim-to-real workhorse",
+      "year": 0,
+      "kind": "concept",
+      "text": "Domain randomisation (US spelling: domain randomization; Tobin et al., arXiv:1703.06907, 20 March 2017, IROS 2017) trains a model on simulated data in which every non-essential property is randomised — textures, lighting, camera position, object colours, mass, friction, gravity — so the real world looks like just another variation. Trained only on simulated RGB images, their object detector localised real objects to 1.5 cm and grasped in clutter without ever seeing a real photo. OpenAI later extended it to physics randomisation for dexterous in-hand manipulation. It is the default sim-to-real tool, but it does not close the whole gap alone for contact-rich tasks.",
+      "sources": "S21"
+    },
+    {
+      "id": "C10",
+      "title": "Vision-language-action (VLA) models — GR00T N1.7",
+      "year": 0,
+      "kind": "concept",
+      "text": "A vision-language-action (VLA) model maps camera images, a language instruction and robot proprioception to continuous robot actions. NVIDIA Isaac GR00T N1.7 is a ~3.14-billion-parameter open reasoning VLA purpose-built for humanoids, announced at GTC in March 2026 as commercially viable: a Cosmos-Reason2-2B vision-language backbone plus a flow-matching diffusion-transformer action head (~1.09B parameters). Code is Apache 2.0; weights are under the NVIDIA Open Model Licence. NVIDIA named Humanoid, LG Electronics, NEURA and Noble Machines as adopters. A VLA is the high-level brain; the 50 Hz locomotion policy underneath it is a separate, faster loop.",
+      "sources": "S18"
+    },
+    {
+      "id": "C11",
+      "title": "ONNX — the cross-engine policy format",
+      "year": 0,
+      "kind": "concept",
+      "text": "ONNX (Open Neural Network Exchange) is an open standard for representing a trained model as a computation graph of standard operators plus its weights, so a model trained in one framework can run in another runtime or on other hardware. Facebook and Microsoft announced it on 7 September 2017; it has been a Linux Foundation AI & Data project since November 2019. For Asimov-1 it is the hand-off format: Menlo publishes its walk policy as ONNX, so the same file can be checked in MuJoCo, Isaac Lab and Newton before it ever touches hardware — the cross-engine gate.",
+      "sources": "S22"
+    },
+    {
+      "id": "C12",
+      "title": "Real robot safety — ISO 10218:2025",
+      "year": 0,
+      "kind": "concept",
+      "text": "Real robot safety is governed by standards, not by Asimov's fictional Laws. ISO 10218-1:2025 covers the robot (manufacturer) and ISO 10218-2:2025 covers the integrated system; both were revised in February 2025, replacing the 2011 editions. The collaborative-robot content of ISO/TS 15066:2016 — force and pressure limits for 29 body regions — was absorbed into ISO 10218-2:2025, with the same limit values. The four collaborative modes are monitored standstill, hand guiding, speed and separation monitoring, and power and force limiting. The US adoption is ANSI/A3 R15.06-2025 (September–October 2025), replacing R15.06-2012. Compliance is a property of the whole application, not of the robot alone.",
+      "sources": "S19"
+    },
+    {
+      "id": "P09",
+      "title": "Emanuel Todorov (MuJoCo creator)",
+      "year": 0,
+      "kind": "person",
+      "text": "Professor at the University of Washington (Movement Control Laboratory). Created MuJoCo, described in the 2012 IROS paper with Tom Erez and Yuval Tassa. Commercialised it under Roboti LLC; DeepMind acquired it in 2021 and open-sourced it in 2022.",
+      "sources": "S15"
+    },
+    {
+      "id": "P10",
+      "title": "John Schulman (PPO, 2017)",
+      "year": 0,
+      "kind": "person",
+      "text": "OpenAI researcher; lead author of 'Proximal Policy Optimization Algorithms' (arXiv:1707.06347, submitted 20 July 2017, revised 28 August 2017, with Filip Wolski, Prafulla Dhariwal, Alec Radford and Oleg Klimov). PPO's clipped surrogate objective replaced TRPO's hard KL constraint with a simple, stable update, and it became the default RL algorithm for robot locomotion — including Asimov-1's walk policy — and later for RLHF alignment of language models.",
+      "sources": "S20"
+    },
+    {
+      "id": "R11",
+      "title": "Figure 03 (Figure AI)",
+      "year": 2026,
+      "kind": "robot",
+      "text": "Figure AI's third-generation humanoid. Company-stated specs: 5 ft 8 in (1.68 m), 61 kg, 20 kg payload, five hours runtime, 1.2 m/s. Figure reported delivering over 350 Figure 03 robots by 29 April 2026 and raising production from 1 per day to 1 per hour; the robot worked at BMW's Spartanburg plant from June 2026 and was trialled in 30 Bay Area homes in September 2026. No public price or order page; enterprise pilots only. Paired with Figure's Helix vision-language-action model. Proprietary.",
+      "sources": "S24"
+    },
+    {
+      "id": "R12",
+      "title": "1X NEO (home humanoid, pre-order)",
+      "year": 2026,
+      "kind": "robot",
+      "text": "1X Technologies' home-first humanoid NEO: 1.68 m, 30 kg, claimed ~25 lb carry. Public terms: $20,000 to own or $499/month subscription, with a $200 refundable deposit; US deliveries promised for 2026. As of early October 2026 no customer delivery had been independently confirmed. 1X announced full-scale production at its Hayward, California factory on 30 April 2026. The only humanoid with public home pricing in 2026 — and still a pre-order, not a delivered home product.",
+      "sources": "S24"
+    },
+    {
+      "id": "R13",
+      "title": "Digit 5 (Agility Robotics)",
+      "year": 2026,
+      "kind": "robot",
+      "text": "Agility Robotics' next-generation bipedal humanoid, unveiled 15 September 2026, for repetitive material handling in warehouses and factories. Designed to work near people without physical barriers, using AI human detection plus an independent safety controller. Cycloidal actuators for repetitive lifting up to 50 lb, interchangeable end effectors. Early customer access expected first half of 2027, general availability end of 2027; over $300 million in committed orders reported, subject to milestones. Proprietary; deployments via Agility, not a public store.",
+      "sources": "S25"
+    },
+    {
+      "id": "R14",
+      "title": "Unitree R1 / G1 — the orderable humanoids",
+      "year": 2026,
+      "kind": "robot",
+      "text": "Unitree's humanoids are the ones a buyer can actually order in 2026: the R1 from $4,900 (R1 Air), the G1 from $13,500, and the H2 at $29,900, per Unitree's store (September–November 2026 checks). The G1 (1.32 m, 35 kg, 23 active DoF) is the standard open-research platform used in most 2025–26 humanoid papers. Unitree listed on the Shanghai Stock Exchange in August 2026. Hardware is proprietary; the research value is availability and price, not open design.",
+      "sources": "S24"
+    },
+    {
+      "id": "G11",
+      "title": "MJX / MuJoCo Warp",
+      "year": 0,
+      "kind": "glossary",
+      "text": "MJX is the JAX-native port of MuJoCo that runs the same physics on GPU/TPU, supporting thousands of parallel environments and differentiation through physics. MuJoCo Warp is the GPU port that also serves as a solver inside NVIDIA's Newton engine, reported up to ~70x faster than classic MuJoCo on humanoid tasks.",
+      "sources": "S15,S17"
+    },
+    {
+      "id": "I03",
+      "title": "2026 humanoid market — what you can actually buy",
+      "year": 0,
+      "kind": "innovation",
+      "text": "By November 2026 the humanoid market splits three ways. Orderable: Unitree R1 from $4,900 and G1 from $13,500, and Menlo Asimov-1 as a $20,000 DIY kit. Pre-order only: 1X NEO at $20,000 or $499/month, with no confirmed customer delivery by October 2026. Enterprise pilots only: Figure 03, Boston Dynamics Atlas (2026 output committed to Hyundai and Google DeepMind) and Agility Digit 5 (early access 2027). Chinese makers dominate unit counts — over 400 humanoid models and 40,000+ units produced in China in the first half of 2026, per China's MIIT (October 2026). Videos are not deliveries; check the order page and the delivery record, not the demo.",
+      "sources": "S24,S25"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "name": "Wikipedia — History of robots",
+      "url": "https://en.wikipedia.org/wiki/History_of_robots",
+      "licence": "CC BY-SA 4.0",
+      "covers": "Timeline from ancient automata to modern robots; Unimate 1961, PUMA 1975, ASIMO",
+      "access": "OPEN — free, reusable with attribution"
+    },
+    {
+      "id": "S02",
+      "name": "Wikipedia — Robotics",
+      "url": "https://en.wikipedia.org/wiki/Robotics",
+      "licence": "CC BY-SA 4.0",
+      "covers": "Components, etymology, history table, ZMP, open-source robotics",
+      "access": "OPEN"
+    },
+    {
+      "id": "S03",
+      "name": "Wikipedia — Isaac Asimov",
+      "url": "https://en.wikipedia.org/wiki/Isaac_Asimov",
+      "licence": "CC BY-SA 4.0",
+      "covers": "Asimov life 1920-1992, 500+ books, Foundation/Robot series, Three Laws context, term 'robotics'",
+      "access": "OPEN — summary/biography only, NOT his books"
+    },
+    {
+      "id": "S04",
+      "name": "Wikipedia — Karel Capek",
+      "url": "https://en.wikipedia.org/wiki/Karel_%C4%8Capek",
+      "licence": "CC BY-SA 4.0",
+      "covers": "Word 'robot' from robota, R.U.R. 1920/1921, brother Josef credited as inventor of the word",
+      "access": "OPEN"
+    },
+    {
+      "id": "S05",
+      "name": "MIT OpenCourseWare — 2.12 Introduction to Robotics (Fall 2005)",
+      "url": "https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/pages/lecture-notes/",
+      "licence": "CC BY-NC-SA (MIT OCW)",
+      "covers": "Actuators, mechanisms, planar kinematics, differential motion, force/compliance control; Asada & Slotine lecture notes",
+      "access": "OPEN — free lecture notes"
+    },
+    {
+      "id": "S06",
+      "name": "Introduction to Autonomous Robots (Correll, Hayes, Heckman, Roncone) v3.0, 12 Jun 2026",
+      "url": "https://raw.githubusercontent.com/cashlo/Introduction-to-Autonomous-Robots/016ae11b25eef0524c56fff906a6e543329c672f/book.pdf",
+      "licence": "CC BY-NC-ND 4.0 (source); print MIT Press copyrighted",
+      "covers": "Kinematics, sensors, actuators, motion planning, perception, localisation/SLAM, computer vision, neural networks",
+      "access": "OPEN — non-commercial, no derivatives, attribution; do NOT post compiled version online"
+    },
+    {
+      "id": "S07",
+      "name": "ROS 2 — Wikipedia / docs.ros.org",
+      "url": "https://en.wikipedia.org/wiki/Robot_Operating_System",
+      "licence": "Apache 2.0 (ROS 2 core); BSD-3 (ROS 1, MoveIt 2, Nav2)",
+      "covers": "Middleware, pub/sub, DDS, nodes, Space ROS (NASA), ROS 1 EOL 31 May 2025, Jazzy LTS to May 2029",
+      "access": "OPEN"
+    },
+    {
+      "id": "S08",
+      "name": "arXiv cs.RO — GOLEM (arXiv:2608.21550)",
+      "url": "https://arxiv.org/abs/2608.21550",
+      "licence": "arXiv open access (preprint, author licence)",
+      "covers": "Modular humanoid autonomy, Unitree H1-2, EV battery disassembly, MuJoCo + Isaac Lab digital twins, ROS 2",
+      "access": "OPEN — preprint, not peer-reviewed"
+    },
+    {
+      "id": "S09",
+      "name": "arXiv cs.RO — Fiatlux (arXiv:2609.38216)",
+      "url": "https://arxiv.org/abs/2609.38216v1",
+      "licence": "arXiv open access (preprint)",
+      "covers": "Humanoid ladder climbing + light-bulb replacement benchmark on NVIDIA Isaac Lab, GR00T N1.7 VLA baseline",
+      "access": "OPEN — preprint"
+    },
+    {
+      "id": "S10",
+      "name": "arXiv cs.RO — GBC whole-body imitation (arXiv:2508.09960)",
+      "url": "https://arxiv.org/abs/2508.09960",
+      "licence": "arXiv open access (preprint)",
+      "covers": "Generalized Behavior Cloning, human motion to robot action, Isaac Lab open-source platform",
+      "access": "OPEN — preprint"
+    },
+    {
+      "id": "S11",
+      "name": "Menlo Asimov-1 docs (from prior verified work)",
+      "url": "https://docs.menlo.ai/asimov/1/overview",
+      "licence": "CERN-OHL-S-2.0 hardware / GPL-2.0 software",
+      "covers": "Asimov-1: 1.2 m, 35 kg, 25 powered joints, Pi 5 + CM5, 50 Hz, 78 obs / 23 targets, $20,000 kit",
+      "access": "OPEN — hardware/software licences as stated; sim-model licence open question (Menlo Issue #32)"
+    },
+    {
+      "id": "S12",
+      "name": "Project Gutenberg",
+      "url": "https://www.gutenberg.org/",
+      "licence": "Public domain (US, generally pre-1930 works)",
+      "covers": "Pre-1930 literature only. Does NOT include Asimov fiction — see NOT-OPEN section",
+      "access": "OPEN for public-domain works only"
+    },
+    {
+      "id": "S13",
+      "name": "Asimov FAQ (alt.books.isaac-asimov)",
+      "url": "https://www.skrause.org/reading/asimov1.shtml",
+      "licence": "FAQ text, copyrighted by author",
+      "covers": "States: all Asimov work was under copyright at his death; none of his fiction legally available on the net without estate permission; copyrights not expiring prior to 2042 (old FAQ; under current US life+70 law, 1992+70=2062, entering public domain 1 Jan 2063)",
+      "access": "REFERENCE ONLY — do not treat as a source of Asimov text"
+    },
+    {
+      "id": "S14",
+      "name": "NASA / Space ROS",
+      "url": "https://en.wikipedia.org/wiki/Robot_Operating_System",
+      "licence": "Open (Space ROS community project; NASA public-domain works where applicable)",
+      "covers": "Space ROS, ROS on ISS (Robonaut 2, 2014), aerospace safety requirements",
+      "access": "OPEN — via ROS sources; verify per-document licence"
+    },
+    {
+      "id": "S15",
+      "name": "Wikipedia — MuJoCo",
+      "url": "https://en.wikipedia.org/wiki/MuJoCo",
+      "licence": "CC BY-SA 4.0",
+      "covers": "MuJoCo history: Todorov 2012, DeepMind acquisition Oct 2021, Apache 2.0 open source May 2022, stable 3.14.0 22 Sep 2026",
+      "access": "OPEN"
+    },
+    {
+      "id": "S16",
+      "name": "NVIDIA Isaac Lab — v3.0.0 release (GitHub)",
+      "url": "https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0",
+      "licence": "BSD-3",
+      "covers": "Isaac Lab 3.0 GA 20 Oct 2026, GTC Berlin 21 Oct 2026, Isaac Sim 6.2 / Python 3.12 / PyTorch 2.11 / CUDA 13.0, multi-backend, breaking changes",
+      "access": "OPEN"
+    },
+    {
+      "id": "S17",
+      "name": "Newton physics engine — Linux Foundation project",
+      "url": "https://embodiedbook.icsgen-ai.org/part-3-simulation-tooling-and-the-modern-stack/module-11-physics-simulators-mujoco-mjx-isaac-lab-genesis/section-11.5.html",
+      "licence": "Apache 2.0 (Newton); page CC-BY-4.0 noted",
+      "covers": "Newton: NVIDIA + Google DeepMind + Disney Research, Linux Foundation 2025, Warp, MuJoCo Warp solver, Isaac Lab integration",
+      "access": "OPEN"
+    },
+    {
+      "id": "S18",
+      "name": "NVIDIA — Isaac GR00T N1.7 (GTC March 2026)",
+      "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Expands-Open-Model-Families-to-Power-the-Next-Wave-of-Agentic-Physical-and-Healthcare-AI/default.aspx",
+      "licence": "NVIDIA press release (facts only)",
+      "covers": "GR00T N1.7 open reasoning VLA for humanoids, commercially viable, adopters Humanoid / LG / NEURA / Noble Machines, GR00T N2 preview",
+      "access": "OPEN"
+    },
+    {
+      "id": "S19",
+      "name": "ISO 10218 / ISO/TS 15066 safety standards (2025 revision)",
+      "url": "https://www.inmotion.global/resources/cobot-safety/collaborative-robot-safety-standards/",
+      "licence": "Guide text copyrighted; standard numbers/facts only",
+      "covers": "ISO 10218-1:2025 and -2:2025 replacing 2011, TS 15066 absorbed into Part 2, 29 body regions, four collaborative modes, ANSI/A3 R15.06-2025",
+      "access": "OPEN — guide; the standards themselves are paywalled, facts summarised"
+    },
+    {
+      "id": "S20",
+      "name": "arXiv — PPO (Schulman et al., arXiv:1707.06347)",
+      "url": "http://arxiv.org/abs/1707.06347",
+      "licence": "arXiv open access (preprint)",
+      "covers": "Proximal Policy Optimization, submitted 20 Jul 2017, revised 28 Aug 2017, clipped surrogate, simulated locomotion + Atari",
+      "access": "OPEN"
+    },
+    {
+      "id": "S21",
+      "name": "arXiv / OpenAI — Domain Randomization (Tobin et al., arXiv:1703.06907)",
+      "url": "https://openai.com/index/spam-detection-in-the-physical-world/",
+      "licence": "arXiv open access; OpenAI blog",
+      "covers": "Domain randomization 2017, Tobin et al., 1.5 cm localisation from sim-only RGB, transfer to real grasping",
+      "access": "OPEN"
+    },
+    {
+      "id": "S22",
+      "name": "Microsoft / Facebook — ONNX announcement (7 Sep 2017)",
+      "url": "https://azure.microsoft.com/en-us/blog/microsoft-and-facebook-create-open-ecosystem-for-ai-model-interoperability/",
+      "licence": "Microsoft blog (facts only)",
+      "covers": "ONNX announced 7 Sep 2017 by Facebook + Microsoft, shared model representation, open source on GitHub",
+      "access": "OPEN"
+    },
+    {
+      "id": "S23",
+      "name": "Circuit Digest — Asimov-1 public walk at SWITCH (28 Oct 2026)",
+      "url": "http://circuitdigest.com/news/this-open-source-1-2-m-humanoid-runs-on-a-raspberry-pi-5-and-a-radxa-cm5-and-after-a-year-of-building-it",
+      "licence": "News article (facts only)",
+      "covers": "Asimov-1 day 366 public walk at SWITCH Singapore, 1,300+ GitHub stars, 50 Hz policy 78 obs / 23 targets, ONNX + TorchScript checkpoints on Hugging Face",
+      "access": "OPEN"
+    },
+    {
+      "id": "S24",
+      "name": "2026 humanoid market — Layer3 / StrideNote / TechieTory price trackers",
+      "url": "https://www.layer3labs.io/robotics/humanoid-robot-companies",
+      "licence": "News/trackers (facts only; manufacturer claims labelled)",
+      "covers": "Unitree R1 $4,900 / G1 $13,500 / H2 $29,900; 1X NEO $20,000 or $499/mo, no confirmed delivery Oct 2026; Figure 03 specs and 350+ delivered Apr 2026; Atlas production Jan 2026",
+      "access": "OPEN — secondary trackers; prices are manufacturer listings, verify before designing around them"
+    },
+    {
+      "id": "S25",
+      "name": "GlobeNewswire — Agility Robotics Nasdaq AGLT (5 Nov 2026)",
+      "url": "https://www.globenewswire.com/news-release/2026/11/05/3396226/0/en/agility-becomes-first-u-s-publicly-listed-pure-play-humanoid-robotics-company-begins-trading-today-on-nasdaq-as-aglt.html",
+      "licence": "Company press release (facts only)",
+      "covers": "Agility Nasdaq AGLT 5 Nov 2026, Digit 5 unveiled Sep 2026, $300m+ committed orders subject to milestones, early access H1 2027, GA end 2027",
+      "access": "OPEN"
+    },
+    {
+      "id": "S26",
+      "name": "Wikipedia — Robots and Empire",
+      "url": "https://en.wikipedia.org/wiki/Robots_and_Empire",
+      "licence": "CC BY-SA 4.0",
+      "covers": "Robots and Empire, Doubleday 20 Sep 1985, Zeroth Law formulated by Giskard and Daneel, takes precedence over the Three Laws",
+      "access": "OPEN — summary only, NOT Asimov text"
+    },
+    {
+      "id": "S27",
+      "name": "Gazebo vs Isaac Sim vs Webots (Fictionlab, Oct 2026)",
+      "url": "https://fictionlab.pl/blog/gazebo-vs-isaac-sim-vs-webots-choosing-a-robot-simulator-for-ros-2/",
+      "licence": "Guide (facts only)",
+      "covers": "Gazebo Classic EOL Jan 2025, Harmonic recommended pairing for ROS 2 Jazzy, Apache 2.0, ros_gz bridge",
+      "access": "OPEN"
+    }
+  ],
+  "not_open": [
+    "Isaac Asimov fiction: I, Robot (1950), Foundation trilogy (1951-53), The Caves of Steel, The Naked Sun, The Robots of Dawn, The Complete Robot (1982) — ALL copyrighted. Asimov died 6 Apr 1992; US term life+70 = public domain 1 Jan 2063. Do NOT download from pirate PDF sites (the search results listing 'AsimovIsaacIRobot.pdf' on third-party mirrors are NOT Project Gutenberg and are NOT a legal open source). Summarise only, short fair-use quotes only.",
+    "Most IEEE papers: paywalled; only IEEE Access / open-access subset is free. arXiv preprints are the open route.",
+    "Most modern robotics textbooks (Craig, Siciliano, Spong): copyrighted, buy/borrow — MIT OCW notes + Correll et al. are the open substitutes.",
+    "Menlo sim-model licence: open question (Issue #32) — do not assume.",
+    "Honda ASIMO, Boston Dynamics Spot/Atlas, Tesla Optimus: proprietary hardware/software; learn ABOUT them from public sources, do not claim open code."
+  ],
+  "answer": "No — not ALL, and not from Asimov's own books. Asimov can learn all of robotics HISTORY and most of its OPEN technical knowledge: the timeline, the people, the concepts, the open textbooks, the open code, the open papers. What it cannot legally learn from is Asimov's own copyrighted fiction (until 2063) and paywalled textbooks/papers. It learns ABOUT Asimov, not FROM pirated Asimov."
+}

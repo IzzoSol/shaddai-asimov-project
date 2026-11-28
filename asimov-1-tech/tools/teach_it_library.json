@@ -1,0 +1,9 @@
+{
+  "wave": {
+    "pose": {
+      "shoulder_r": 45,
+      "elbow_r": 30
+    },
+    "label": "LIVE-library / SIM-motion-only"
+  }
+}

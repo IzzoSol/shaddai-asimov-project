@@ -7,7 +7,7 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 // Hero: a plot of trees that grows over "fifteen years" while a small quadruped
 // trots a loop and a scan ring sweeps the ground. Budgeted for an Intel HD 620:
 // instancing, capped pixel ratio, bloom off on small/coarse screens, paused off-screen.
-export function initHero(canvas, { onYear } = {}) {
+export function initHero(canvas, { onYear, onShow } = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
 
@@ -22,7 +22,7 @@ export function initHero(canvas, { onYear } = {}) {
   scene.fog = new THREE.FogExp2(bg, 0.045);
 
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
-  camera.position.set(0, 7.5, 22);
+  camera.position.set(0, 5, 16);
 
   scene.add(new THREE.HemisphereLight('#9fffe0', '#02100a', 0.55));
   const key = new THREE.DirectionalLight('#d7ffe9', 1.4);
@@ -48,9 +48,10 @@ export function initHero(canvas, { onYear } = {}) {
   // trees (instanced trunk + crown), jittered planting grid
   const trees = [];
   const rng = mulberry(7);
-  for (let x = -9; x <= 9; x += 1.9) {
-    for (let z = -12; z <= 6; z += 1.9) {
-      if (Math.hypot(x, z + 3) < 3.2) continue; // clearing for the walker
+  for (let x = -16; x <= 16; x += 2.1) {
+    for (let z = -16; z <= 3; z += 2.1) {
+      if (z > -6 && Math.abs(x) < 9.5) continue; // keep the foreground clear so the robots read first
+      if (Math.hypot(x + 5, z + 1) < 2.6 || Math.hypot(x - 5, z + 1) < 2.6) continue; // humanoid + arm stations
       trees.push({
         x: x + (rng() - 0.5) * 1.1,
         z: z + (rng() - 0.5) * 1.1,
@@ -121,7 +122,66 @@ export function initHero(canvas, { onYear } = {}) {
     bot.add(hip);
     legs.push({ upper, knee, phase: i === 0 || i === 3 ? 0 : Math.PI });
   });
+  bot.scale.setScalar(1.5);
   scene.add(bot);
+
+  // humanoid: box-built biped, standing with a slow arm wave
+  const humanoid = new THREE.Group();
+  humanoid.position.set(-5, 0, -1);
+  humanoid.rotation.y = 0.5;
+  const hum = {};
+  const part = (w, h, d, mat, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.y = y; return m; };
+  hum.pelvis = part(0.5, 0.22, 0.34, dark, 1.32); humanoid.add(hum.pelvis);
+  hum.torso = part(0.62, 0.8, 0.38, shell, 0.5); hum.torso.position.y = 0.55; hum.pelvis.add(hum.torso);
+  const chestGlow = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.06, 0.02), glow); chestGlow.position.set(0, 0.3, 0.2); hum.torso.add(chestGlow);
+  hum.head = part(0.3, 0.26, 0.3, shell, 1.08); hum.torso.add(hum.head);
+  const visor = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.06, 0.02), glow); visor.position.set(0, 0.02, 0.16); hum.head.add(visor);
+  function limb(parent, x, y, upLen, loLen, wUp, mat) {
+    const hip = new THREE.Group(); hip.position.set(x, y, 0);
+    const up = new THREE.Mesh(new THREE.BoxGeometry(wUp, upLen, wUp).translate(0, -upLen / 2, 0), mat);
+    const joint = new THREE.Group(); joint.position.y = -upLen;
+    const lo = new THREE.Mesh(new THREE.BoxGeometry(wUp * 0.85, loLen, wUp * 0.85).translate(0, -loLen / 2, 0), shell);
+    joint.add(lo); up.add(joint); hip.add(up); parent.add(hip);
+    return { hip, up, joint };
+  }
+  hum.armL = limb(hum.torso, -0.4, 0.34, 0.42, 0.4, 0.1, dark);
+  hum.armR = limb(hum.torso, 0.4, 0.34, 0.42, 0.4, 0.1, dark);
+  hum.legL = limb(hum.pelvis, -0.16, -0.1, 0.55, 0.55, 0.14, dark);
+  hum.legR = limb(hum.pelvis, 0.16, -0.1, 0.55, 0.55, 0.14, dark);
+  [hum.legL, hum.legR].forEach((l) => { const foot = part(0.2, 0.08, 0.34, dark, -0.58); foot.position.z = 0.06; l.joint.children[0].add(foot); });
+  humanoid.scale.setScalar(1.5);
+  scene.add(humanoid);
+
+  // arm: a three-joint desk arm reaching for a seedling and a pot
+  const arm = new THREE.Group();
+  arm.position.set(5, 0, -1);
+  arm.rotation.y = -0.6;
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.55, 0.18, 24).translate(0, 0.09, 0), dark);
+  arm.add(base);
+  const yaw = new THREE.Group(); yaw.position.y = 0.18; arm.add(yaw);
+  const seg = (len, w, mat) => new THREE.Mesh(new THREE.BoxGeometry(w, len, w).translate(0, len / 2, 0), mat);
+  const shoulder = new THREE.Group(); yaw.add(shoulder); shoulder.add(seg(1.1, 0.16, shell));
+  const elbow = new THREE.Group(); elbow.position.y = 1.1; shoulder.add(elbow); elbow.add(seg(0.95, 0.13, shell));
+  const wrist = new THREE.Group(); wrist.position.y = 0.95; elbow.add(wrist); wrist.add(seg(0.32, 0.1, dark));
+  const jaw = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.06, 0.05), glow); jaw.position.set(0, 0.34, 0); wrist.add(jaw);
+  [shoulder, elbow, wrist].forEach((g, i) => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.12 - i * 0.015, 12, 12), glow); g.add(b); });
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.2, 0.28, 16).translate(0, 0.14, 0), new THREE.MeshStandardMaterial({ color: '#b5532f', roughness: 0.8 }));
+  pot.position.set(-1.2, 0, 0.9); arm.add(pot);
+  const seed = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.34, 8).translate(0, 0.17, 0), new THREE.MeshStandardMaterial({ color: '#35d98c', emissive: '#0a6038' }));
+  arm.add(seed);
+  arm.scale.setScalar(1.4);
+  scene.add(arm);
+
+  // showcase: camera visits each robot in turn
+  const SHOW = [
+    { name: 'HUMANOID', cls: 'STAND + WAVE · SIM', look: new THREE.Vector3(-5, 1.7, -1), cam: new THREE.Vector3(-4.6, 3.4, 10.5) },
+    { name: 'QUADRUPED', cls: 'TROT · SIM', look: new THREE.Vector3(0, 1.0, -2), cam: new THREE.Vector3(0, 3.6, 10) },
+    { name: 'ARM', cls: 'REACH + PLACE · SIM', look: new THREE.Vector3(5, 1.7, -1), cam: new THREE.Vector3(4.6, 3.6, 10.5) },
+  ];
+  let showIdx = -1;
+  const camTarget = new THREE.Vector3(0, 1.6, -3);
+  const camGoal = new THREE.Vector3(0, 7.5, 22);
+  const lookNow = new THREE.Vector3(0, 1.6, -3);
 
   // scan ring
   const ring = new THREE.Mesh(
@@ -197,9 +257,9 @@ export function initHero(canvas, { onYear } = {}) {
 
     // walker loop through the clearing
     const a = t * 0.35;
-    const px = Math.cos(a) * 2.4, pz = Math.sin(a) * 1.6 - 3;
+    const px = Math.cos(a) * 2.6, pz = Math.sin(a) * 1.4 - 2;
     bot.position.set(px, 0, pz);
-    bot.rotation.y = -Math.atan2(Math.cos(a) * 1.6, -Math.sin(a) * 2.4);
+    bot.rotation.y = -Math.atan2(Math.cos(a) * 1.4, -Math.sin(a) * 2.6);
     const gait = t * 9;
     body.position.y = 0.62 + Math.abs(Math.sin(gait)) * 0.025;
     legs.forEach((l) => {
@@ -211,7 +271,7 @@ export function initHero(canvas, { onYear } = {}) {
     // scan ring follows the walker, expanding
     const rr = (t * 0.9) % 1;
     ring.position.x = px; ring.position.z = pz;
-    ring.scale.setScalar(0.5 + rr * 9);
+    ring.scale.setScalar(0.5 + rr * 7);
     ring.material.opacity = (1 - rr) * 0.7;
 
     const pos = sporeGeo.attributes.position;
@@ -222,12 +282,46 @@ export function initHero(canvas, { onYear } = {}) {
     }
     pos.needsUpdate = true;
 
-    // camera: slow drift + parallax + scroll dolly
-    const cx = Math.sin(t * 0.08) * 3 + mouse.x * 2.2;
-    camera.position.x += (cx - camera.position.x) * 0.04;
-    camera.position.y += (7.5 - scrollP * 3 - mouse.y * 1.4 - camera.position.y) * 0.04;
-    camera.position.z += (22 - scrollP * 9 - camera.position.z) * 0.04;
-    camera.lookAt(0, 1.6, -3);
+    // humanoid idle + wave
+    const w = t * 1.6;
+    hum.pelvis.position.y = 1.32 + Math.sin(t * 1.2) * 0.012;
+    hum.torso.rotation.y = Math.sin(t * 0.6) * 0.08;
+    hum.head.rotation.y = Math.sin(t * 0.8) * 0.35;
+    hum.armR.hip.rotation.z = -2.5 + Math.sin(w) * 0.25;
+    hum.armR.joint.rotation.z = -0.5 + Math.sin(w * 2) * 0.35;
+    hum.armL.hip.rotation.z = 0.08; hum.armL.joint.rotation.z = 0.2;
+    hum.legL.joint.rotation.z = 0.02; hum.legR.joint.rotation.z = 0.02;
+
+    // arm: reach seedling → lift → over pot → release, on an 8s loop
+    const c = (t % 8) / 8;
+    const ease = (x) => x * x * (3 - 2 * x);
+    const seg3 = (a0, a1, x) => Math.min(1, Math.max(0, (x - a0) / (a1 - a0)));
+    const reach = ease(seg3(0, 0.3, c)) - ease(seg3(0.8, 1, c)) * 0 ;
+    const toPot = ease(seg3(0.45, 0.75, c));
+    const back = ease(seg3(0.85, 1, c));
+    const yawA = THREE.MathUtils.lerp(0, 1.15, toPot) * (1 - back) + (1 - ease(seg3(0, 0.25, c))) * 0 ;
+    yaw.rotation.y = yawA + 0.25 * (1 - reach) * (1 - toPot);
+    shoulder.rotation.z = THREE.MathUtils.lerp(0.35, -0.75, reach) * (1 - back) + 0.35 * back;
+    elbow.rotation.z = THREE.MathUtils.lerp(-0.9, 1.35, reach) * (1 - back) + -0.9 * back;
+    wrist.rotation.z = 0.4 + Math.sin(t * 0.7) * 0.05;
+    // seedling follows the gripper while carried, otherwise rests at its start or in the pot
+    wrist.updateWorldMatrix(true, false);
+    const tip = new THREE.Vector3(0, 0.34, 0); wrist.localToWorld(tip); arm.worldToLocal(tip);
+    const carried = c > 0.3 && c < 0.78;
+    if (carried) seed.position.copy(tip).setY(Math.max(0.12, tip.y - 0.2));
+    else if (c >= 0.78) seed.position.set(pot.position.x, 0.2, pot.position.z);
+    else seed.position.set(0.95, 0, 0.3);
+
+    // showcase camera
+    const idx = reduce ? 1 : Math.floor(real / 5.5) % SHOW.length;
+    if (idx !== showIdx) { showIdx = idx; onShow?.(SHOW[idx].name, SHOW[idx].cls); }
+    const sh = SHOW[idx];
+    const shift = camera.aspect > 1.1 ? 3.8 : 0; // keep the focused robot clear of the headline on wide screens
+    camGoal.set(sh.cam.x + mouse.x * 1.6, sh.cam.y - scrollP * 2 - mouse.y * 1, sh.cam.z - scrollP * 6);
+    camTarget.set(sh.look.x - shift, sh.look.y + (camera.aspect > 1.1 ? 0 : -2.6), sh.look.z);
+    camera.position.lerp(camGoal, 0.035);
+    lookNow.lerp(camTarget, 0.07);
+    camera.lookAt(lookNow);
 
     if (composer) composer.render(); else renderer.render(scene, camera);
 

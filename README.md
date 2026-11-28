@@ -23,20 +23,28 @@ what a 15-year canopy and carbon trajectory actually mean.
 
 ## The master hub
 
-This repo is the home for all of Asimov's robotics and physical-AI work. Every
-workstream is a folder you can open and run, and the site in [`site/`](site/)
-is the front door to all of them.
+This repo is the home for all of Asimov's robotics and physical-AI work. The
+site in [`site/`](site/) is the front door: a tabbed projects hub with a card
+and a page for every project, a catalog of 32 vetted open-source robotics
+tools, and a roadmap. Forests are one tab among eight, not the whole story.
 
-| Module | Where | Status |
+| Tab | What's there | Status |
 |---|---|---|
-| **Hub site** — cinematic overview of every module, built on SH-UI | [`site/`](site/) | In review |
-| **Robotics Lab** — CPU MuJoCo plot quadruped, run notes, fetch script | `robotics/` ([PR #1](https://github.com/IzzoSol/shaddai-asimov-project/pull/1)) | In review |
-| **Open-source catalog** — 32 vetted robotics projects with licenses | `docs/open-source-robotics-tools.md` ([PR #1](https://github.com/IzzoSol/shaddai-asimov-project/pull/1)) | In review |
-| **Asimov-1 Tech** — independent builder reference for the open humanoid | [`asimov-1-tech/`](asimov-1-tech/) | Live |
-| **Simulation & physical AI** — what runs here, what waits for a GPU | [`docs/NVIDIA_STACK_VERDICT.md`](docs/NVIDIA_STACK_VERDICT.md) | Planning |
-| **Forest digital twin** — Three.js twin, EduTwin explainer, Asimov Center | [`sap-canopy/`](sap-canopy/), [`asimov-center/`](asimov-center/) | Live |
-| **Proof-of-Tree tooling** — payments leg and tree-fund contracts | [`backend/`](backend/), [`sap-canopy/contracts/`](sap-canopy/contracts/) | Tested locally |
-| **Story & writing** — canon, QUILL skill, the original Asimov site | [`bible/`](bible/), [`asimov-quill-skill/`](asimov-quill-skill/), [`asimov-site/`](asimov-site/) | Live |
+| **Humanoids** | Asimov-1 parts explorer (273 parts), Asimov-1 / Unitree G1 / Berkeley Humanoid in the plot | Live / tested in sim |
+| **Quadrupeds** | Unitree Go2, Open Duck Mini, OpenDogV3, Mini Pupper | Tested in sim / reference |
+| **Arms & Manipulation** | SO-ARM100 "place a seedling" sim, LeRobot path, OpenArm | Sim tested, LeRobot scaffold not run |
+| **Simulation** | MuJoCo plot starters, Menagerie, Genesis | Tested on CPU / reference |
+| **NVIDIA Physical AI** | Isaac Lab/Sim, GR00T, Cosmos, Jetson | GPU-gated, scripts not run |
+| **CAD & Hardware** | Asimov-1 CAD, printable designs and BOMs | Reference, copyleft flagged |
+| **Health & Assistive** | Open Source Leg (research only) | Reference |
+| **Forest Twin** | Canopy calculator, `sap-canopy/`, `asimov-center/`, Proof-of-Tree tooling | Live |
+
+Robotics code lives in `robotics/` and the catalog in
+`docs/open-source-robotics-tools.md` ([PR #1](https://github.com/IzzoSol/shaddai-asimov-project/pull/1)).
+Asimov-1 reference material is in [`asimov-1-tech/`](asimov-1-tech/).
+**To add a project**, append an entry to
+[`site/src/data/projects.json`](site/src/data/projects.json): it gets a card and
+its own page automatically ([how](site/README.md#add-a-project)).
 
 Run the hub site:
 

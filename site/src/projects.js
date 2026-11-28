@@ -1,0 +1,92 @@
+import data from './data/projects.json';
+import { tools } from './data/catalog.js';
+
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const byCat = Object.fromEntries(data.categories.map((c) => [c.id, c]));
+const catalog = Object.fromEntries(tools.map((t) => [t.name, t]));
+const ICON = {
+  humanoids: '<circle cx="50" cy="16" r="8"/><path d="M50 26v30M30 36l20-6 20 6M50 56 38 88M50 56l12 32"/>',
+  quadrupeds: '<path d="M22 46h56M22 46l-6 28M32 46l-4 28M68 46l4 28M78 46l6 28M78 46l8-14"/><circle cx="88" cy="28" r="5"/>',
+  arms: '<path d="M26 88h30M41 88V66l22-24 18 8"/><circle cx="41" cy="66" r="5"/><circle cx="63" cy="42" r="5"/><path d="M81 50l6-8M81 50l8 4"/>',
+  sim: '<path d="M14 70 50 86l36-16-36-16z"/><path d="M14 54 50 70l36-16M50 22l36 16-36 16-36-16z"/>',
+  nvidia: '<rect x="26" y="26" width="48" height="48" rx="6"/><path d="M38 26V14M50 26V14M62 26V14M38 86V74M50 86V74M62 86V74M26 38H14M26 50H14M26 62H14M86 38H74M86 50H74M86 62H74"/><rect x="40" y="40" width="20" height="20"/>',
+  cad: '<path d="M50 14 22 30v36l28 16 28-16V30z"/><path d="M22 30l28 16 28-16M50 46v36"/>',
+  health: '<path d="M30 14c14 6 22 20 20 38s-2 28 6 34M30 14v10"/><circle cx="56" cy="86" r="5"/><path d="M62 60h18"/>',
+  forest: '<path d="M50 14 30 46h12L26 72h48L58 46h12z"/><path d="M50 72v16"/>',
+};
+export const icon = (cat) => `<svg class="pic" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICON[cat] || ''}</svg>`;
+const st = (k) => data.statuses[k] || { label: k, tone: '' };
+
+export function resolve(p) {
+  const c = p.catalog ? catalog[p.catalog] : null;
+  return {
+    ...p,
+    license: p.license || c?.license || '',
+    copyleft: p.copyleft ?? c?.copyleft ?? false,
+    use: c?.use || '',
+    upstream: c?.url || '',
+  };
+}
+
+export const projects = data.projects.map(resolve);
+export const categories = data.categories;
+export const getProject = (id) => projects.find((p) => p.id === id);
+
+function media(p) {
+  return p.image
+    ? `<img src="${esc(p.image)}" alt="${esc(p.alt || p.title)}" loading="lazy" />`
+    : `<div class="ph">${icon(p.category)}</div>`;
+}
+
+export function cardHTML(p) {
+  const s = st(p.status);
+  return `
+  <article class="pcard" data-id="${esc(p.id)}">
+    <a class="pcard-link" href="#/p/${esc(p.id)}" aria-label="${esc(p.title)} details">
+      <div class="pcard-media">${media(p)}<span class="pcat">${esc(byCat[p.category]?.label || p.category)}</span></div>
+      <div class="pcard-body">
+        <div class="pcard-top"><span class="shui-badge ${s.tone}">${esc(s.label)}</span>${p.copyleft ? '<span class="shui-badge warn">copyleft</span>' : ''}</div>
+        <h4>${esc(p.title)}</h4>
+        <p>${esc(p.summary)}</p>
+        <div class="pcard-foot"><span class="lic ${p.copyleft ? 'cl' : ''}">${esc((p.license || '').split('. ')[0] || 'See details')}</span><span class="more">Details →</span></div>
+      </div>
+    </a>
+  </article>`;
+}
+
+export function addCardHTML() {
+  return `<article class="pcard add"><div class="pcard-body"><div class="pcard-top"><span class="shui-badge">Next</span></div><h4>Your next project</h4><p>Add an entry to <code>site/src/data/projects.json</code> and it shows up here with its own page. No other code to change.</p></div></article>`;
+}
+
+export function detailHTML(p) {
+  const s = st(p.status);
+  const cat = byCat[p.category];
+  const list = (a) => (a?.length ? `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
+  const links = [...(p.links || [])];
+  if (p.upstream && !links.some((l) => l.url === p.upstream)) links.unshift({ label: `Upstream: ${p.catalog}`, url: p.upstream });
+  const related = projects.filter((x) => x.category === p.category && x.id !== p.id).slice(0, 3);
+  return `
+    <button class="detail-close shui-btn ghost sm" type="button" data-close>← Back to projects</button>
+    <div class="detail-grid">
+      <div class="detail-media">
+        <div class="detail-frame">${media(p)}</div>
+        ${p.credit ? `<p class="credit">Credit: ${esc(p.credit)}</p>` : ''}
+        ${p.run ? `<pre class="term"><code>${esc(p.run)}</code></pre>` : ''}
+      </div>
+      <div class="detail-copy">
+        <p class="eyebrow">${esc(cat?.label || p.category)}</p>
+        <h2 id="detail-title">${esc(p.title)}</h2>
+        <div class="pcard-top"><span class="shui-badge ${s.tone}">${esc(s.label)}</span>${p.copyleft ? '<span class="shui-badge warn">copyleft</span>' : ''}${(p.tags || []).map((t) => `<span class="shui-badge">${esc(t)}</span>`).join('')}</div>
+        <p class="lede">${esc(p.summary)}</p>
+        ${p.use ? `<p class="usecase"><b>What Asimov can use it for.</b> ${esc(p.use)}</p>` : ''}
+        ${p.real?.length ? `<h4>What works</h4>${list(p.real)}` : ''}
+        ${p.limits?.length ? `<h4>Honest limits</h4>${list(p.limits)}` : ''}
+        <dl class="facts-dl">
+          ${p.license ? `<div><dt>License</dt><dd class="${p.copyleft ? 'cl' : ''}">${esc(p.license)}</dd></div>` : ''}
+          ${p.path ? `<div><dt>In the repo</dt><dd><code>${esc(p.path)}</code></dd></div>` : ''}
+        </dl>
+        ${links.length ? `<div class="detail-links">${links.map((l) => `<a class="shui-btn soft sm" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>` : ''}
+      </div>
+    </div>
+    ${related.length ? `<h4 class="rel-h">More in ${esc(cat?.label)}</h4><div class="project-grid rel">${related.map(cardHTML).join('')}</div>` : ''}`;
+}

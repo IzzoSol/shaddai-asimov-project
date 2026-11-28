@@ -4,6 +4,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { modules, roadmap } from './data/modules.js';
 import { tools } from './data/catalog.js';
+import { projects, categories, cardHTML, addCardHTML, detailHTML, getProject, icon } from './projects.js';
 import { SPECIES, height, crown, carbonT } from './data/species.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -13,10 +14,10 @@ const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // ── hero ──
-const hud = $('#hud-year');
+const hudRobot = $('#hud-robot'), hudClass = $('#hud-class');
 let hero = null;
 import('./hero.js')
-  .then(({ initHero }) => { hero = initHero($('#hero-canvas'), { onYear: (y) => (hud.textContent = `YEAR ${String(y).padStart(2, '0')}`) }); })
+  .then(({ initHero }) => { hero = initHero($('#hero-canvas'), { onShow: (name, cls) => { hudRobot.textContent = name; hudClass.textContent = cls; } }); })
   .catch(() => document.documentElement.classList.add('no-webgl'));
 ScrollTrigger.create({ trigger: '#hero', start: 'top top', end: 'bottom top', onUpdate: (s) => hero?.setScroll(s.progress) });
 
@@ -47,16 +48,16 @@ navLinks.forEach((a) => {
   ScrollTrigger.create({ trigger: sec, start: 'top 45%', end: 'bottom 45%', onToggle: (s) => s.isActive && navLinks.forEach((l) => l.classList.toggle('on', l === a)) });
 });
 
-// ── modules ──
-$('#module-grid').innerHTML = modules.map((m) => `
+// ── repo map ──
+$('#module-grid').innerHTML = modules.map((m, i) => `
   <article class="module reveal" data-tone="${m.tone}">
     <div class="module-glow" aria-hidden="true"></div>
-    <header><span class="mn">${m.n}</span><span class="shui-badge ${m.tone}">${esc(m.status)}</span></header>
+    <header><span class="mn">${String(i + 1).padStart(2, '0')}</span><span class="shui-badge ${m.tone}">${esc(m.status)}</span></header>
     <h3>${esc(m.title)}</h3>
     <p>${esc(m.blurb)}</p>
     <code>${esc(m.path)}</code>
     <footer>
-      <a class="shui-btn soft sm" href="${m.href}">Open module</a>
+      ${m.tab ? `<a class="shui-btn soft sm" href="#projects" data-tab-link="${m.tab}">Open tab</a>` : m.href?.startsWith('#') ? `<a class="shui-btn soft sm" href="${m.href}">Open section</a>` : ''}
       <a class="shui-btn ghost sm" href="${m.ext}" target="_blank" rel="noopener">Source ↗</a>
     </footer>
   </article>`).join('');
@@ -171,3 +172,64 @@ if (!reduce) {
 } else {
   document.documentElement.classList.add('reduced');
 }
+
+
+// ── projects: tabs, grid, per-project pages ──
+const tabsEl = $('#proj-tabs'), gridEl = $('#project-grid'), blurbEl = $('#cat-blurb');
+const TABS = [{ id: 'all', label: 'All projects', blurb: `${projects.length} projects across ${categories.length} areas. Filter with the tabs, or open a card for its page.` }, ...categories];
+let tab = 'all';
+tabsEl.innerHTML = TABS.map((t) => `<button role="tab" data-tab="${t.id}" aria-selected="${t.id === 'all'}">${esc(t.label)}${t.id === 'all' ? '' : `<small>${projects.filter((p) => p.category === t.id).length}</small>`}</button>`).join('');
+
+function setTab(id, { scroll = false } = {}) {
+  if (!TABS.some((t) => t.id === id)) id = 'all';
+  tab = id;
+  [...tabsEl.children].forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === id)));
+  const list = id === 'all' ? projects : projects.filter((p) => p.category === id);
+  blurbEl.textContent = TABS.find((t) => t.id === id).blurb;
+  gridEl.innerHTML = list.map(cardHTML).join('') + (id === 'all' ? addCardHTML() : '');
+  document.querySelectorAll('.panel').forEach((p) => (p.hidden = p.dataset.cat !== id));
+  if (id === 'humanoids') import('./bom.js').then((m) => m.initBom());
+  if (id === 'forest') drawTwin();
+  if (!reduce) gsap.from(gridEl.children, { y: 16, opacity: 0, duration: 0.45, stagger: 0.035, ease: 'power2.out', overwrite: true, clearProps: 'all' });
+  if (scroll) $('#projects').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  ScrollTrigger.refresh();
+}
+tabsEl.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { history.replaceState(null, '', `#tab=${b.dataset.tab}`); setTab(b.dataset.tab); } });
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-tab-link]');
+  if (!a) return;
+  e.preventDefault();
+  history.replaceState(null, '', `#tab=${a.dataset.tabLink}`);
+  setTab(a.dataset.tabLink, { scroll: true });
+});
+
+const detail = $('#detail'), detailInner = $('#detail-inner');
+let lastY = null, curCat = 'all';
+function route() {
+  const h = decodeURIComponent(location.hash);
+  const m = h.match(/^#\/p\/(.+)$/);
+  const p = m && getProject(m[1]);
+  if (p) {
+    if (detail.hidden) lastY = scrollY;
+    curCat = p.category;
+    detailInner.innerHTML = detailHTML(p);
+    detail.hidden = false; detail.scrollTop = 0;
+    document.body.classList.add('detail-open');
+    document.title = `${p.title} · Asimov hub`;
+  } else {
+    if (!detail.hidden) {
+      detail.hidden = true; document.body.classList.remove('detail-open');
+      document.title = 'Asimov — the open robotics hub · S.A.P.';
+      scrollTo(0, lastY);
+    }
+    const t = h.match(/^#tab=(.+)$/);
+    if (t && t[1] !== tab) setTab(t[1]);
+  }
+}
+detail.addEventListener('click', (e) => {
+  if (e.target.closest('[data-close]') || e.target === detail) { location.hash = `#tab=${curCat}`; }
+});
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !detail.hidden) $('[data-close]', detail)?.click(); });
+addEventListener('hashchange', route);
+setTab((location.hash.match(/^#tab=(.+)$/) || [])[1] || 'all');
+route();

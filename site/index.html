@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Asimov — open robotics for real forests · S.A.P.</title>
+  <meta name="description" content="The master hub for the Shaddai Asimov Project: a robotics lab, CPU-first simulation, a forest digital twin, Proof-of-Tree tooling and a vetted catalog of open-source robotics code." />
+  <meta name="theme-color" content="#03090a" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 3 6 19h6l-3 10h14l-3-10h6z' fill='%2300e5a0'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <a class="skip" href="#modules">Skip to modules</a>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#top" aria-label="Asimov home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 6 19h6l-3 10h14l-3-10h6z"/></svg>
+      <span>ASIMOV<em>S.A.P.</em></span>
+    </a>
+    <nav class="shui-tabs navrail" aria-label="Sections">
+      <a href="#modules">Modules</a>
+      <a href="#robotics">Robotics</a>
+      <a href="#sim">Simulation</a>
+      <a href="#forest">Forest twin</a>
+      <a href="#catalog">Catalog</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+    <a class="shui-btn soft sm gh" href="https://github.com/IzzoSol/shaddai-asimov-project" target="_blank" rel="noopener">GitHub</a>
+  </header>
+
+  <main id="top">
+    <!-- ───────────── HERO ───────────── -->
+    <section class="hero" id="hero">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="kicker"><span class="dot"></span> Shaddai Asimov Project · master hub</p>
+        <h1 class="hero-title" data-split>Open robotics<br/>for real forests.</h1>
+        <p class="hero-sub">Asimov is where our robotics work lives: a CPU-first robot lab, a forest digital twin, Proof-of-Tree tooling, and a vetted list of open-source robot code we can actually build on.</p>
+        <div class="hero-cta">
+          <a class="shui-btn lg" href="#modules">Explore the modules</a>
+          <a class="shui-btn ghost lg" href="#robotics">See the robot sim</a>
+        </div>
+      </div>
+      <div class="hud" aria-hidden="true">
+        <div><b>PLOT TWIN</b><span id="hud-year">YEAR 00</span></div>
+        <div><b>WALKER</b><span>TROT · CPU</span></div>
+        <div class="hud-note">Illustrative scene, not a real site</div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- ───────────── GATE STRIP ───────────── -->
+    <section class="gate" aria-label="The hardware gate">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>8 GB ThinkPad</span><i>◆</i><span>No NVIDIA GPU</span><i>◆</i><span>No cloud</span><i>◆</i><span>No keys</span><i>◆</i><span>MIT licensed</span><i>◆</i><span>Open source first</span><i>◆</i>
+          <span>8 GB ThinkPad</span><i>◆</i><span>No NVIDIA GPU</span><i>◆</i><span>No cloud</span><i>◆</i><span>No keys</span><i>◆</i><span>MIT licensed</span><i>◆</i><span>Open source first</span><i>◆</i>
+        </div>
+      </div>
+      <p class="gate-line reveal">Everything here has to run on one modest Windows laptop, or it gets labelled as reference until better hardware shows up. That rule keeps the project honest.</p>
+    </section>
+
+    <!-- ───────────── FACTS ───────────── -->
+    <section class="facts" aria-label="Checked facts from the repo">
+      <div class="fact reveal"><b data-count="32">32</b><span>open-source robotics projects vetted, each with a license</span><code>docs/open-source-robotics-tools.md</code></div>
+      <div class="fact reveal"><b data-count="84">84</b><span>behavioural assertions on the tree-fund contracts</span><code>sap-canopy/contracts</code></div>
+      <div class="fact reveal"><b data-count="65">65</b><span>offline assertions on the payments leg</span><code>backend/ · npm test</code></div>
+      <div class="fact reveal"><b data-count="273">273</b><span>parts indexed in the Asimov-1 teardown reference</span><code>asimov-1-tech/data</code></div>
+    </section>
+
+    <!-- ───────────── MODULES ───────────── -->
+    <section class="block" id="modules">
+      <div class="block-head reveal">
+        <p class="eyebrow">01 · The hub</p>
+        <h2>Every workstream, one repo.</h2>
+        <p class="lede">Each module is a folder you can open and run. The badge says where it really stands.</p>
+      </div>
+      <div class="module-grid" id="module-grid"></div>
+    </section>
+
+    <!-- ───────────── ROBOTICS LAB ───────────── -->
+    <section class="block split" id="robotics">
+      <div class="split-media reveal">
+        <figure class="frame">
+          <img src="/media/mujoco-plot-quadruped.png" alt="MuJoCo render: a small quadruped walking between trees on a checkered plot" width="640" height="360" loading="lazy" />
+          <figcaption><span class="shui-badge ok">CPU · tested</span> MuJoCo plot-quadruped starter, rendered on a machine with no GPU.</figcaption>
+          <div class="scanline" aria-hidden="true"></div>
+        </figure>
+        <pre class="term"><code><span class="c"># robotics/mujoco-starter</span>
+<span class="p">$</span> ./run.sh
+<span class="c"># installs mujoco, walks a trot through the plot,</span>
+<span class="c"># writes preview.png + a GIF. No GPU needed.</span></code></pre>
+      </div>
+      <div class="split-copy">
+        <p class="eyebrow reveal">02 · Robotics Lab</p>
+        <h2 class="reveal">A walking robot in a tree plot, on a laptop.</h2>
+        <p class="reveal">The first build is small on purpose: an original MIT-licensed quadruped in MuJoCo that trots between trees. It's the sketch of a Proof-of-Tree inspection robot, a machine that walks a planting and looks at what's actually growing.</p>
+        <ol class="steps reveal">
+          <li><b>Now</b> Run the plot quadruped. It's in the repo and works on CPU.</li>
+          <li><b>Next</b> Swap in a real model from MuJoCo Menagerie, like Mini Pupper or Berkeley Humanoid Lite.</li>
+          <li><b>Then</b> Teach an SO-ARM100 arm to place a seedling with LeRobot, software first, hardware when it arrives.</li>
+          <li><b>Later</b> Build a small walker you can afford: Open Duck Mini, Mini Pupper or OpenDogV3.</li>
+        </ol>
+        <p class="note reveal"><span class="shui-badge warn">In review</span> The lab lives in <code>robotics/</code> on <a href="https://github.com/IzzoSol/shaddai-asimov-project/pull/1" target="_blank" rel="noopener">pull request #1</a> until it's merged.</p>
+      </div>
+    </section>
+
+    <!-- ───────────── ASIMOV-1 ───────────── -->
+    <section class="block a1" id="asimov1">
+      <div class="block-head reveal">
+        <p class="eyebrow">03 · Asimov-1 Tech</p>
+        <h2>A builder's reference for an open humanoid.</h2>
+        <p class="lede">Asimov-1 is an open 25-DoF humanoid designed by Menlo Research. Our folder is an independent field guide to it: specs, a teardown index, offline tools, a CLI and an MCP server. We're not affiliated with or endorsed by Menlo.</p>
+      </div>
+      <div class="a1-grid">
+        <div class="shui-card reveal"><header><h3>Teardown</h3><span class="shui-badge ok">Reference</span></header><p>273 parts across 26 links, dated and sourced, in <code>data/parts.json</code>.</p></div>
+        <div class="shui-card reveal"><header><h3>11 robot tools</h3><span class="shui-badge ok">Live · sim only</span></header><p>Joint-limit checker, mass and balance, gait planner, fall detector and more. Python standard library only, and nothing commands real hardware.</p></div>
+        <div class="shui-card reveal"><header><h3>CLI + MCP</h3><span class="shui-badge ok">Working</span></header><p>The same data from <code>asimov1</code> on the command line or any MCP client, read-only.</p></div>
+        <div class="shui-card reveal"><header><h3>Joint limits</h3><span class="shui-badge warn">Proposal</span></header><p>Menlo hasn't published official limits, so ours are a working proposal and the checkers fail closed.</p></div>
+      </div>
+      <p class="note reveal">Heads up: Asimov-1's own hardware and software are copyleft (CERN-OHL-S-2.0, GPL-2.0). Anything built directly on them has to stay open too, so their files stay out of our MIT tree.</p>
+    </section>
+
+    <!-- ───────────── SIMULATION & NVIDIA ───────────── -->
+    <section class="block" id="sim">
+      <div class="block-head reveal">
+        <p class="eyebrow">04 · Simulation &amp; physical AI</p>
+        <h2>Simulate on CPU now. Train on GPU later.</h2>
+        <p class="lede">NVIDIA's physical-AI stack is the long-range plan for training robots and generating forest footage. None of it runs on the ThinkPad, so we plan with it here and keep a ready runbook for when a GPU or Jetson host exists.</p>
+      </div>
+      <div class="lanes">
+        <div class="lane reveal">
+          <h3><span class="lamp ok"></span>Runs here today</h3>
+          <ul>
+            <li><b>MuJoCo</b> fast articulated physics, CPU <em>Apache-2.0</em></li>
+            <li><b>MuJoCo Menagerie</b> real robot models <em>per model</em></li>
+            <li><b>robosuite</b> small arm tasks on MuJoCo <em>MIT</em></li>
+            <li><b>FreeCAD</b> parametric CAD <em>LGPL-2.1</em></li>
+            <li><b>NVIDIA/skills</b> instruction-only runbooks <em>Apache-2.0</em></li>
+          </ul>
+        </div>
+        <div class="lane reveal">
+          <h3><span class="lamp warn"></span>Needs Ubuntu + ROS 2</h3>
+          <ul>
+            <li><b>ROS 2</b> robot middleware <em>Apache-2.0</em></li>
+            <li><b>Gazebo</b> the usual ROS 2 simulator <em>Apache-2.0</em></li>
+            <li><b>Unitree ROS</b> quadruped descriptions <em>BSD-3</em></li>
+          </ul>
+        </div>
+        <div class="lane reveal">
+          <h3><span class="lamp gpu"></span>Waits for a GPU or Jetson</h3>
+          <ul>
+            <li><b>Isaac Lab</b> GPU robot learning <em>BSD-3</em></li>
+            <li><b>Isaac Sim</b> photoreal sim on Omniverse <em>Apache-2.0 + NVIDIA terms</em></li>
+            <li><b>Isaac GR00T</b> generalist robot model <em>Apache-2.0 code</em></li>
+            <li><b>Cosmos</b> world models for physical AI <em>OpenMDW-1.1</em></li>
+            <li><b>Newton</b> GPU physics on Warp <em>Apache-2.0</em></li>
+            <li><b>jetson-inference</b> edge camera vision <em>MIT</em></li>
+          </ul>
+        </div>
+      </div>
+      <p class="note reveal">Every NVIDIA repo gets a verdict row before anything is installed. The full table is in <code>docs/NVIDIA_STACK_VERDICT.md</code>. We use NVIDIA's open-source tools; we have no partnership with NVIDIA.</p>
+    </section>
+
+    <!-- ───────────── FOREST TWIN ───────────── -->
+    <section class="block split rev" id="forest">
+      <div class="split-copy">
+        <p class="eyebrow reveal">05 · Forest digital twin &amp; Proof-of-Tree</p>
+        <h2 class="reveal">See what fifteen years of canopy means.</h2>
+        <p class="reveal">Tree-planting programs fund and verify trees. Simulation stacks model cities. S.A.P. sits in between: a fast, private explainer that shows a community what a planting could grow into. The numbers below use the same growth formula as <code>sap-canopy/urban_forest_explainer.py</code>.</p>
+        <div class="twin-controls reveal">
+          <label class="shui-label" for="species">Species</label>
+          <select class="shui-field" id="species"></select>
+          <div class="row2">
+            <div>
+              <label class="shui-label" for="years">Years after planting · <span id="years-out">10</span></label>
+              <input type="range" id="years" min="1" max="15" value="10" />
+            </div>
+            <div>
+              <label class="shui-label" for="count">Trees · <span id="count-out">100</span></label>
+              <input type="range" id="count" min="10" max="1000" step="10" value="100" />
+            </div>
+          </div>
+        </div>
+        <p class="caveat reveal">Illustrative averages, not site-specific predictions.</p>
+        <ul class="links reveal">
+          <li><code>sap-canopy/</code> Three.js urban and mangrove twin, plus the EduTwin explainer</li>
+          <li><code>asimov-center/</code> immersive canopy view, 15-year sim, mission control</li>
+          <li><code>sap-canopy/contracts/</code> escrow with a 1% tree fund and a Proof-of-Tree claim, tested locally</li>
+        </ul>
+      </div>
+      <div class="split-media reveal">
+        <div class="twin-panel shui-card">
+          <header><h3>Plot projection</h3><span class="shui-badge">illustrative</span></header>
+          <div class="twin-stats">
+            <div><b id="st-h">–</b><span>height per tree (m)</span></div>
+            <div><b id="st-c">–</b><span>crown area per tree (m²)</span></div>
+            <div><b id="st-co2">–</b><span>carbon proxy for the plot (tCO₂e)</span></div>
+          </div>
+          <canvas id="twin-chart" width="560" height="260" aria-label="Height over time for the chosen species"></canvas>
+        </div>
+        <p class="note">Izzo is a Treegens ambassador. This project isn't an official Treegens product or partnership, and no live tree-fund wallet is set up yet.</p>
+      </div>
+    </section>
+
+    <!-- ───────────── CATALOG ───────────── -->
+    <section class="block" id="catalog">
+      <div class="block-head reveal">
+        <p class="eyebrow">06 · Open-source catalog</p>
+        <h2>32 projects we can build on.</h2>
+        <p class="lede">Each one was checked against its official repo and published license. Permissive licenses come first when we plan to fork; copyleft projects stay isolated.</p>
+      </div>
+      <div class="shui-toolbar catalog-bar reveal">
+        <div class="shui-tabs" role="tablist" id="cat-tabs">
+          <button role="tab" aria-selected="true" data-tier="all">All</button>
+          <button role="tab" aria-selected="false" data-tier="now">Runs now</button>
+          <button role="tab" aria-selected="false" data-tier="ref">Reference</button>
+          <button role="tab" aria-selected="false" data-tier="future">GPU / hardware</button>
+        </div>
+        <input class="shui-field grow" id="cat-search" type="search" placeholder="Search robots, sims, licenses…" aria-label="Search the catalog" />
+      </div>
+      <div class="catalog" id="catalog-grid" aria-live="polite"></div>
+      <p class="note reveal">Source: <code>docs/open-source-robotics-tools.md</code>, currently on <a href="https://github.com/IzzoSol/shaddai-asimov-project/pull/1" target="_blank" rel="noopener">pull request #1</a>. Always read a project's own license before copying anything.</p>
+    </section>
+
+    <!-- ───────────── ROADMAP ───────────── -->
+    <section class="block" id="roadmap">
+      <div class="block-head reveal">
+        <p class="eyebrow">07 · Roadmap</p>
+        <h2>Where it stands.</h2>
+        <p class="lede">Done means merged into main. No dates until we can keep them.</p>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div>
+      <p class="brand-sm">ASIMOV · Shaddai Asimov Project</p>
+      <p>MIT licensed. Third-party projects keep their own licenses. Not affiliated with NVIDIA, Menlo Research or Treegens. Names are used only to describe compatibility and plans.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://github.com/IzzoSol/shaddai-asimov-project" target="_blank" rel="noopener">Repository</a>
+      <a href="https://github.com/IzzoSol/shaddai-asimov-project/blob/main/AGENTS.md" target="_blank" rel="noopener">Agent rules</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

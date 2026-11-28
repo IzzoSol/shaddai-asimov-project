@@ -21,6 +21,38 @@ what a 15-year canopy and carbon trajectory actually mean.
 
 ---
 
+## The master hub
+
+This repo is the home for all of Asimov's robotics and physical-AI work. Every
+workstream is a folder you can open and run, and the site in [`site/`](site/)
+is the front door to all of them.
+
+| Module | Where | Status |
+|---|---|---|
+| **Hub site** — cinematic overview of every module, built on SH-UI | [`site/`](site/) | In review |
+| **Robotics Lab** — CPU MuJoCo plot quadruped, run notes, fetch script | `robotics/` ([PR #1](https://github.com/IzzoSol/shaddai-asimov-project/pull/1)) | In review |
+| **Open-source catalog** — 32 vetted robotics projects with licenses | `docs/open-source-robotics-tools.md` ([PR #1](https://github.com/IzzoSol/shaddai-asimov-project/pull/1)) | In review |
+| **Asimov-1 Tech** — independent builder reference for the open humanoid | [`asimov-1-tech/`](asimov-1-tech/) | Live |
+| **Simulation & physical AI** — what runs here, what waits for a GPU | [`docs/NVIDIA_STACK_VERDICT.md`](docs/NVIDIA_STACK_VERDICT.md) | Planning |
+| **Forest digital twin** — Three.js twin, EduTwin explainer, Asimov Center | [`sap-canopy/`](sap-canopy/), [`asimov-center/`](asimov-center/) | Live |
+| **Proof-of-Tree tooling** — payments leg and tree-fund contracts | [`backend/`](backend/), [`sap-canopy/contracts/`](sap-canopy/contracts/) | Tested locally |
+| **Story & writing** — canon, QUILL skill, the original Asimov site | [`bible/`](bible/), [`asimov-quill-skill/`](asimov-quill-skill/), [`asimov-site/`](asimov-site/) | Live |
+
+Run the hub site:
+
+```bash
+cd site
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # static output in site/dist
+```
+
+Izzo is a Treegens ambassador; this project is not an official Treegens
+product or partnership. We use NVIDIA's and Menlo Research's open-source work
+and are not affiliated with either.
+
+---
+
 ## What's inside
 
 | Path | What it is |

@@ -1,5 +1,7 @@
 # LeRobot (reference)
 
+> **Scaffold:** [`../seedling-demo/to_lerobot.py`](../seedling-demo/to_lerobot.py) converts sim episodes to a LeRobotDataset. Written, not run (needs the PyTorch stack).
+
 **Upstream:** https://github.com/huggingface/lerobot
 **Docs:** https://huggingface.co/docs/lerobot
 **License:** Apache-2.0

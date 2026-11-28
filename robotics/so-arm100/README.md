@@ -1,5 +1,7 @@
 # SO-ARM100 (reference)
 
+> **Runnable now (CPU):** the arm simulates in our "place a seedling" demo, see [`../seedling-demo/`](../seedling-demo/README.md). Real hardware not tested.
+
 **Upstream:** https://github.com/TheRobotStudio/SO-ARM100
 **License:** Apache-2.0
 **Status:** best first real hardware arm. Software pairs with LeRobot.

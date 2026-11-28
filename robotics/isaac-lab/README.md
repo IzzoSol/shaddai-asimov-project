@@ -1,5 +1,7 @@
 # Isaac Lab and Isaac Sim (reference, GPU)
 
+> **Gated setup script (not run):** [`../gated/setup_isaac_lab.sh`](../gated/setup_isaac_lab.sh)
+
 **Isaac Lab:** https://github.com/isaac-sim/IsaacLab
 **License:** BSD-3-Clause (framework); `isaaclab_mimic` is Apache-2.0. Some Isaac Sim-backed workflows pull in NVIDIA Kit terms.
 

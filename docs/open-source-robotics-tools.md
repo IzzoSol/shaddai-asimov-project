@@ -16,6 +16,17 @@ S.A.P. has to run on an **8 GB Windows ThinkPad with no NVIDIA GPU**, or be labe
 
 Permissive licenses (Apache-2.0, MIT, BSD, Unlicense, CERN-OHL-P, OpenMDW) are preferred when we will fork or vendor code. Copyleft projects (GPL, CERN-OHL-S, LGPL) are still listed when they are the best tool, but they stay in `robotics/vendor/` and must not be copied into our MIT tree without following their terms.
 
+## Built so far (all CPU, tested; see [`robotics/`](../robotics/README.md))
+
+| Demo | What runs | Honest limit |
+|---|---|---|
+| [`mujoco-starter`](../robotics/mujoco-starter/README.md) | original quadruped trots through the tree plot | scripted gait |
+| [`menagerie-plot`](../robotics/menagerie-plot/README.md) | Unitree Go2, Unitree G1, Berkeley Humanoid stand in the plot | holds a pose, no walking |
+| [`seedling-demo`](../robotics/seedling-demo/README.md) | SO-ARM100 places a seedling in a pot (3/3), records episodes | kinematic grasp; LeRobot conversion written but not run |
+| [`open-duck-mini-sim`](../robotics/open-duck-mini-sim/README.md) | Open Duck Mini stands, looks around | no walking policy wired |
+| [`asimov1-plot`](../robotics/asimov1-plot/README.md) | Asimov 1 humanoid (27-DoF model) waves in the plot | kinematic only, not physics |
+| [`gated/`](../robotics/gated/README.md) | Isaac Lab, GR00T, full Asimov 1 setup scripts | **not run** (no GPU host) |
+
 ## Top builds to start
 
 Ranked by ease for this project, not by hype.

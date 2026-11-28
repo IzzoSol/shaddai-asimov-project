@@ -1,5 +1,7 @@
 # Asimov 1 (reference)
 
+> **Runnable now (CPU):** the MuJoCo sim model renders in our plot, see [`../asimov1-plot/`](../asimov1-plot/README.md). Full CAD/kit setup: [`../gated/setup_asimov1_full.sh`](../gated/setup_asimov1_full.sh) (not run).
+
 **Upstream:** https://github.com/menloresearch/asimov-1
 **Docs:** https://docs.menlo.ai/asimov/1
 **License:** CERN-OHL-S-2.0 (hardware), GPL-2.0 (software)

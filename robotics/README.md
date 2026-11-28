@@ -4,15 +4,20 @@ This folder is where Asimov starts building with open-source robotics code. The 
 
 Nothing here is installed on `main`. Vendor checkouts go in `vendor/` (gitignored). We do not commit weights, CAD dumps, or other large binaries.
 
-## What is actually runnable in this repo
+## Runnable vs scaffolded
 
 | Path | Status | Machine |
 |---|---|---|
-| [`mujoco-starter/`](mujoco-starter/README.md) | **Runnable now.** Original plot quadruped, `./run.sh`. | CPU, including the 8 GB ThinkPad class of machine (and this Linux box) |
-| [`scripts/fetch.sh`](scripts/fetch.sh) | **Runnable now.** Shallow-clones selected upstream repos into `vendor/`. | Any machine with `git` |
-| Each `*/README.md` below | **Reference.** How to fetch, license, and run upstream. | See each file |
+| [`mujoco-starter/`](mujoco-starter/README.md) | **Runnable, tested.** Original plot quadruped. | CPU |
+| [`menagerie-plot/`](menagerie-plot/README.md) | **Runnable, tested.** Unitree Go2, Unitree G1, Berkeley Humanoid stand in the plot (BSD-3-Clause models, fetched on demand). | CPU |
+| [`seedling-demo/`](seedling-demo/README.md) | **Sim runnable, tested** (SO-ARM100 places a seedling, 3/3). Grasp is a kinematic shortcut. LeRobot conversion is a **scaffold, not run**. | CPU / PyTorch box |
+| [`open-duck-mini-sim/`](open-duck-mini-sim/README.md) | **Runnable, tested.** Open Duck Mini stands and looks around. No walking. | CPU |
+| [`asimov1-plot/`](asimov1-plot/README.md) | **Runnable, tested** as a kinematic showcase of the Asimov 1 humanoid. Not physics. | CPU |
+| [`scripts/`](scripts/fetch.sh) | **Runnable, tested** (fetch, fetch-menagerie, fetch-open-duck, fetch-asimov1-sim). | any with git |
+| [`gated/`](gated/README.md) | **Scaffolded, NOT run.** Isaac Lab, GR00T, full Asimov 1. Guard refusal on CPU verified only. | Linux + NVIDIA GPU |
+| the other `*/README.md` | **Reference.** Fetch target, license, how to run upstream. | varies |
 
-Isaac Sim, Isaac Lab, GR00T, Cosmos, ROS 2, Jetson, and the Asimov 1 kit are documented, not executed, until a GPU / Jetson / Ubuntu host exists. That is the same gate as [`docs/NVIDIA_STACK_VERDICT.md`](../docs/NVIDIA_STACK_VERDICT.md).
+Everything runnable here is CPU-only. Upstream robot models are fetched on demand into gitignored `vendor/`; only our own MIT glue code and small preview images are committed.
 
 ## Quick start
 
@@ -20,6 +25,12 @@ Isaac Sim, Isaac Lab, GR00T, Cosmos, ROS 2, Jetson, and the Asimov 1 kit are doc
 # 1. Walk the plot quadruped and write preview.png + walk.gif
 cd robotics/mujoco-starter
 ./run.sh
+
+# 1b. Real robots in the same plot
+../menagerie-plot/run.sh go2      # g1, berkeley_humanoid
+../seedling-demo/run.sh --gif     # SO-ARM100 places a seedling
+../open-duck-mini-sim/run.sh      # Open Duck Mini
+../asimov1-plot/run.sh            # Asimov 1 humanoid (kinematic)
 
 # 2. See what you can fetch (nothing is cloned until you name a target)
 ../scripts/fetch.sh list
@@ -38,6 +49,11 @@ This repository is MIT. Upstream code stays in `vendor/<name>/` under **its** li
 
 | Project | Folder |
 |---|---|
+| Menagerie robots in the plot | [`menagerie-plot/`](menagerie-plot/README.md) |
+| Place-a-seedling (SO-ARM100) | [`seedling-demo/`](seedling-demo/README.md) |
+| Open Duck Mini sim | [`open-duck-mini-sim/`](open-duck-mini-sim/README.md) |
+| Asimov 1 showcase | [`asimov1-plot/`](asimov1-plot/README.md) |
+| GPU-gated setup | [`gated/`](gated/README.md) |
 | Asimov 1 humanoid | [`asimov-1/`](asimov-1/README.md) |
 | Isaac Lab / Isaac Sim | [`isaac-lab/`](isaac-lab/README.md) |
 | Isaac GR00T | [`gr00t/`](gr00t/README.md) |

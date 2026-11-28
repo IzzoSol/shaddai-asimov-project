@@ -1,5 +1,7 @@
 # Isaac GR00T (reference, GPU)
 
+> **Gated setup script (not run):** [`../gated/setup_gr00t.sh`](../gated/setup_gr00t.sh)
+
 **Upstream:** https://github.com/NVIDIA/Isaac-GR00T
 **Product page:** https://developer.nvidia.com/isaac/gr00t
 **License:** Apache-2.0 (code). Weights: [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/).

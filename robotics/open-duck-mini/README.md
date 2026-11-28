@@ -1,5 +1,7 @@
 # Open Duck Mini (reference)
 
+> **Runnable now (CPU):** stands and looks around in our plot, see [`../open-duck-mini-sim/`](../open-duck-mini-sim/README.md). No walking yet.
+
 **Upstream:** https://github.com/apirrone/Open_Duck_Mini
 **Runtime:** https://github.com/apirrone/Open_Duck_Mini_Runtime
 **License:** Apache-2.0 (both)

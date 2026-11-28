@@ -61,3 +61,8 @@ scratch/
 *.key
 credentials.json
 secrets.json
+
+# Robotics vendor checkouts and local run artifacts (never commit)
+robotics/vendor/
+robotics/**/outputs/
+robotics/**/.venv/

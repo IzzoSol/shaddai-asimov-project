@@ -32,7 +32,8 @@ what a 15-year canopy and carbon trajectory actually mean.
 | `asimov-site/` | Asimov static site |
 | `asimov-quill-skill/` | QUILL skill for Asimov-style long-form writing |
 | `bible/` | Project treatment / canon documents |
-| `docs/` | Treasury document, NVIDIA stack verdict |
+| `docs/` | Treasury document, NVIDIA stack verdict, [open-source robotics tools](docs/open-source-robotics-tools.md) |
+| `robotics/` | Curated robotics references, a fetch script, and a CPU-only MuJoCo plot-quadruped starter |
 | `Isaac_Asimov_Agent.md` | Agent persona + operating rules |
 | **`AGENTS.md`** | **Read this before you change anything** — the seven rules and the gates |
 

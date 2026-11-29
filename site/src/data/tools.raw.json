@@ -5,7 +5,7 @@
   "by": "",
   "section": "Learn / build hubs",
   "license": "the site is a product (free tier for public projects)",
-  "use": "Sketch a Proof-of-Tree inspection robot and collect build files without touching the ThinkPad GPU gate.",
+  "use": "Sketch a plot inspection robot and collect build files without touching the ThinkPad GPU gate.",
   "status": ""
  },
  {
@@ -122,7 +122,7 @@
   "by": "Neurobionics",
   "section": "Robot projects (hardware designs)",
   "license": "LGPL-2.1",
-  "use": "Keep a health / assistive thread next to the forest work: explainable rehab motion, logged like a Proof-of-Tree claim \u2014 clearly labelled research, not a medical device.",
+  "use": "Keep a health / assistive thread next to the forest work: explainable rehab motion, logged transparently \u2014 clearly labelled research, not a medical device.",
   "status": "Reference"
  },
  {
@@ -257,7 +257,7 @@
   "by": "",
   "section": "Frameworks, OS, and CAD",
   "license": "Apache-2.0 (core packages such as rcl; documented at docs.ros.org)",
-  "use": "Talk between a plot camera, a walker, and a verification node \u2014 the edge half of Proof-of-Tree.",
+  "use": "Talk between a plot camera, a walker, and a verification node \u2014 the edge half of a verification pipeline.",
   "status": "Future / Ubuntu"
  },
  {

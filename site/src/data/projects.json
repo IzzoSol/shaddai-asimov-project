@@ -3,36 +3,44 @@
   "repo": "https://github.com/IzzoSol/shaddai-asimov-project",
   "statuses": {
     "live": {
-      "label": "Live",
-      "tone": "ok"
+      "label": "Works now",
+      "tone": "ok",
+      "stage": "built"
     },
     "tested": {
-      "label": "Runs · tested",
-      "tone": "ok"
+      "label": "Tested in sim",
+      "tone": "ok",
+      "stage": "built"
     },
     "scaffold": {
       "label": "Scaffold · not run",
-      "tone": "warn"
+      "tone": "warn",
+      "stage": "building"
     },
     "reference": {
-      "label": "Reference",
-      "tone": ""
+      "label": "Studying it",
+      "tone": "",
+      "stage": "planned"
     },
     "gated": {
-      "label": "GPU-gated",
-      "tone": "gpu"
+      "label": "Needs a GPU",
+      "tone": "gpu",
+      "stage": "planned"
     },
     "planned": {
       "label": "Planned",
-      "tone": ""
+      "tone": "",
+      "stage": "planned"
     },
     "kit": {
-      "label": "Needs the kit",
-      "tone": "warn"
+      "label": "Needs the robot kit",
+      "tone": "warn",
+      "stage": "planned"
     },
     "slot": {
       "label": "Slot · being defined",
-      "tone": ""
+      "tone": "",
+      "stage": "planned"
     }
   },
   "categories": [
@@ -79,7 +87,7 @@
     {
       "id": "sap",
       "label": "S.A.P.",
-      "blurb": "The Shaddai Asimov Project: a local-first forest explainer, a transparent treasury and escrow contracts. Original work, with its tests."
+      "blurb": "The Shaddai Asimov Project: a local-first forest explainer, a canopy digital twin and a record of which NVIDIA tools run on a laptop. Original work."
     }
   ],
   "projects": [
@@ -118,7 +126,8 @@
         "copyleft"
       ],
       "tab": "humanoids",
-      "origin": "mixed"
+      "origin": "mixed",
+      "tagline": "Take the open Asimov-1 humanoid apart on screen, part by part, using its real 3D parts. Helps you see what you would print or buy."
     },
     {
       "id": "asimov1-tech",
@@ -249,7 +258,8 @@
         "knowledge",
         "copyleft"
       ],
-      "origin": "own"
+      "origin": "own",
+      "tagline": "A builder's handbook for the Asimov-1 humanoid: checked specs, tools and safety policies in one place."
     },
     {
       "id": "asimov1-plot",
@@ -284,7 +294,8 @@
         "kinematic",
         "copyleft"
       ],
-      "origin": "mixed"
+      "origin": "mixed",
+      "tagline": "The 27-joint Asimov-1 waving in a simulated tree plot. Proves the robot model runs on a laptop."
     },
     {
       "id": "unitree-g1",
@@ -316,7 +327,9 @@
         "MuJoCo",
         "Menagerie"
       ],
-      "origin": "mixed"
+      "origin": "mixed",
+      "tagline": "A Unitree G1 humanoid standing in the simulated plot, plus our own reach checker for its arm.",
+      "pairedTool": "tool-reach"
     },
     {
       "id": "berkeley-humanoid",
@@ -345,7 +358,9 @@
         "MuJoCo",
         "Menagerie"
       ],
-      "origin": "mixed"
+      "origin": "mixed",
+      "tagline": "The Berkeley Humanoid standing in the plot. A second open humanoid to compare against.",
+      "pairedTool": "tool-reach"
     },
     {
       "id": "unitree-go2",
@@ -376,7 +391,9 @@
         "MuJoCo",
         "Menagerie"
       ],
-      "origin": "mixed"
+      "origin": "mixed",
+      "tagline": "A Unitree Go2 robot dog in the plot, plus our own gait lab that plans how its legs step.",
+      "pairedTool": "tool-gait"
     },
     {
       "id": "open-duck-mini",
@@ -405,7 +422,8 @@
         "biped",
         "buildable"
       ],
-      "origin": "third"
+      "origin": "third",
+      "tagline": "A small open walking robot that acts as the plot's mascot."
     },
     {
       "id": "opendog-v3",
@@ -428,7 +446,8 @@
         "printable",
         "BOM"
       ],
-      "origin": "third"
+      "origin": "third",
+      "tagline": "A large dog robot you can print yourself. Useful as a build plan."
     },
     {
       "id": "mini-pupper",
@@ -452,7 +471,8 @@
         "ROS 2",
         "buy-or-build"
       ],
-      "origin": "third"
+      "origin": "third",
+      "tagline": "A small, cheap robot dog we could fork. A friendly starting point."
     },
     {
       "id": "seedling-arm",
@@ -487,7 +507,9 @@
         "dataset",
         "MuJoCo"
       ],
-      "origin": "mixed"
+      "origin": "mixed",
+      "tagline": "A desk robot arm that picks up a seedling and plants it in a pot, in simulation. Our reach checker shows where it can reach.",
+      "pairedTool": "tool-reach"
     },
     {
       "id": "lerobot",
@@ -512,7 +534,8 @@
         "Hugging Face",
         "imitation learning"
       ],
-      "origin": "mixed"
+      "origin": "mixed",
+      "tagline": "Turns the seedling episodes into a dataset a robot could learn from. Written, not run yet."
     },
     {
       "id": "openarm",
@@ -535,7 +558,8 @@
       "tags": [
         "hardware"
       ],
-      "origin": "third"
+      "origin": "third",
+      "tagline": "A big open robot arm for delicate work. A bigger step up from the desk arm."
     },
     {
       "id": "mujoco-plot-starter",
@@ -566,7 +590,8 @@
         "MuJoCo",
         "CPU"
       ],
-      "origin": "own"
+      "origin": "own",
+      "tagline": "A robot that trots through a tree plot on a normal laptop. Our first working simulation."
     },
     {
       "id": "menagerie-plot",
@@ -594,7 +619,8 @@
         "MuJoCo",
         "Menagerie"
       ],
-      "origin": "mixed"
+      "origin": "mixed",
+      "tagline": "Three real robots dropped into the same plot with one command."
     },
     {
       "id": "genesis",
@@ -616,7 +642,8 @@
       "tags": [
         "simulator"
       ],
-      "origin": "third"
+      "origin": "third",
+      "tagline": "A second physics engine to double-check our MuJoCo results."
     },
     {
       "id": "isaac-lab",
@@ -645,7 +672,8 @@
         "GPU",
         "RL"
       ],
-      "origin": "third"
+      "origin": "third",
+      "tagline": "NVIDIA's robot-training toolkit. Needs a GPU, so the setup is written and waiting."
     },
     {
       "id": "gr00t",
@@ -671,7 +699,8 @@
         "GPU",
         "foundation model"
       ],
-      "origin": "third"
+      "origin": "third",
+      "tagline": "NVIDIA's robot brain model. Planned for when we have a GPU."
     },
     {
       "id": "cosmos",
@@ -694,14 +723,15 @@
         "GPU",
         "world model"
       ],
-      "origin": "third"
+      "origin": "third",
+      "tagline": "NVIDIA models that generate realistic training footage. Planned for a GPU machine."
     },
     {
       "id": "jetson",
       "title": "Jetson inference",
       "category": "nvidia",
       "status": "gated",
-      "summary": "Edge camera vision on a Jetson. The idea is checking a real tree against its Proof-of-Tree claim.",
+      "summary": "Edge camera vision on a Jetson. The idea is checking a real tree against a growth model.",
       "path": "robotics/jetson-inference/",
       "catalog": "jetson-inference",
       "limits": [
@@ -717,7 +747,8 @@
         "Jetson",
         "edge"
       ],
-      "origin": "third"
+      "origin": "third",
+      "tagline": "Camera vision on a small NVIDIA board. Planned."
     },
     {
       "id": "asimov1-cad",
@@ -749,7 +780,8 @@
         "copyleft",
         "kit"
       ],
-      "origin": "third"
+      "origin": "third",
+      "tagline": "The full Asimov-1 build: CAD, parts list and software. Needs the kit."
     },
     {
       "id": "printable-designs",
@@ -781,14 +813,15 @@
         "BOM",
         "FreeCAD"
       ],
-      "origin": "third"
+      "origin": "third",
+      "tagline": "A list of robots whose parts you can print, with their bills of materials."
     },
     {
       "id": "open-source-leg",
       "title": "Open Source Leg",
       "category": "health",
       "status": "reference",
-      "summary": "A research prosthetic platform. The idea is explainable rehab-motion logs, kept as transparent as a Proof-of-Tree claim.",
+      "summary": "A research prosthetic platform. The idea is explainable rehab-motion logs, kept transparent and explainable.",
       "path": "robotics/opensourceleg/",
       "catalog": "Open Source Leg SDK",
       "license": "SDK: LGPL-2.1. OSL 2.0 hardware: CERN-OHL-P-2.0",
@@ -807,7 +840,8 @@
         "assistive",
         "research"
       ],
-      "origin": "third"
+      "origin": "third",
+      "tagline": "A research prosthetic leg with open design. We study it; it is not a medical device."
     },
     {
       "id": "forest-twin",
@@ -839,7 +873,8 @@
         "EduTwin",
         "field robots"
       ],
-      "origin": "own"
+      "origin": "own",
+      "tagline": "A 3D forest plot that grows over 15 years, and the robots that would walk it."
     },
     {
       "id": "sap-program",
@@ -847,34 +882,55 @@
       "category": "sap",
       "status": "live",
       "origin": "own",
-      "summary": "A green-initiative stack in three legs: a local-first forest explainer, a transparent payments leg and escrow contracts that pay for tree planting. It is built to run on an 8 GB ThinkPad with no GPU, no cloud and no keys.",
-      "path": "README.md · AGENTS.md",
+      "summary": "The Shaddai Asimov Project tech: a local-first forest explainer, a canopy digital twin and a written verdict on which NVIDIA tools run on an 8 GB ThinkPad with no GPU, no cloud and no keys.",
+      "path": "sap-canopy/ · docs/",
       "license": "MIT",
       "real": [
-        "Education leg: EduTwin explainer and a Three.js canopy twin in sap-canopy/",
-        "Payments leg: fee-routing policy and treasury report in backend/ (76 backend tests pass, run on this branch)",
-        "Contracts leg: AgentPay and TreeNFT in Solidity 0.8.24, with a ganache behaviour suite",
+        "EduTwin explainer and a Three.js canopy twin in sap-canopy/",
+        "A written verdict for every NVIDIA repo proposed, in docs/",
         "Every user-facing number carries the caveat: Illustrative averages, not site-specific predictions."
       ],
       "limits": [
-        "The payments leg records intent. No settler exists yet, so no on-chain leg executes.",
-        "The contracts are not deployed; the deployment checklist is still open.",
-        "Treegens ships sponsorship claims, not tree geometry, so every derived tree value is flagged as derived."
+        "Derived tree values are flagged as derived: there is no tree geometry in the source data.",
+        "Nothing here was run on a GPU."
       ],
       "links": [
         {
           "label": "Repository README",
           "url": "https://github.com/IzzoSol/shaddai-asimov-project/blob/main/README.md"
-        },
-        {
-          "label": "Agent rules",
-          "url": "https://github.com/IzzoSol/shaddai-asimov-project/blob/main/AGENTS.md"
         }
       ],
       "tags": [
         "local-first",
-        "8 GB",
-        "three legs"
+        "8 GB"
+      ],
+      "tagline": "The tech behind S.A.P.: a forest explainer, a 3D canopy twin and a record of which NVIDIA tools run on a laptop."
+    },
+    {
+      "id": "sap-center",
+      "title": "The Asimov Center",
+      "category": "sap",
+      "status": "live",
+      "origin": "own",
+      "open": "#/sap-center",
+      "tagline": "A 3D forest you can explore, with a growth simulator, live weather and a world map. Shows how a canopy twin works.",
+      "summary": "The full S.A.P. canopy twin: a hologram core at a crossroads of water channels, a low-poly forest, carbon and biosphere panels, a rover and robots, a year timeline, a simulator, live weather and air quality for any city, mission status, diagrams and settings.",
+      "path": "asimov-center/ · site/public/sap-center/",
+      "license": "MIT",
+      "real": [
+        "Runs fully in the browser with a vendored three.js",
+        "Live weather and air quality from Open-Meteo, green space from OpenStreetMap",
+        "Growth model from public species parameters"
+      ],
+      "limits": [
+        "Every ecological number is an illustrative average, not a site-specific prediction",
+        "Robots and the rover are illustrative, not deployed hardware",
+        "The Play tab embeds the external Grove game"
+      ],
+      "tags": [
+        "Three.js",
+        "digital twin",
+        "Open-Meteo"
       ]
     },
     {
@@ -907,7 +963,8 @@
         "Gradio",
         "Python",
         "calibrated"
-      ]
+      ],
+      "tagline": "Shows how a planted forest grows over 15 years, with calibrated canopy and carbon curves. Runs offline."
     },
     {
       "id": "sap-canopy-twin",
@@ -939,73 +996,8 @@
         "Three.js",
         "Leaflet",
         "SimReady"
-      ]
-    },
-    {
-      "id": "sap-treasury",
-      "title": "Treasury and fee routing",
-      "category": "sap",
-      "status": "tested",
-      "origin": "own",
-      "summary": "One published fee policy in basis points, an integer-cent ledger and a transparency report. The treasury records what should happen and never moves money itself.",
-      "path": "backend/ · docs/SAP_TREASURY.md",
-      "license": "MIT",
-      "run": "cd backend\nnpm install\nnpm test\nnpm start   # GET /api/sap/policy",
-      "real": [
-        "Default split 4000 / 4000 / 2000 bps: tree fund, $ASIMOV liquidity, platform. It must sum to exactly 10000 or the service refuses it",
-        "No lost cents: the remainder lands in platform",
-        "Settlements are idempotent on attributionId",
-        "Real money (integer cents) and credits are kept in separate ledgers and never mixed",
-        "76 backend tests passed when run on this branch"
       ],
-      "limits": [
-        "Every on-chain leg is intent-only. A human-reviewed settler is the only thing that may move money, and none exists yet.",
-        "No route can trade. The x402 fee path is off by default.",
-        "This page describes a policy. It is not an offer and not a price forecast."
-      ],
-      "links": [
-        {
-          "label": "Treasury document",
-          "url": "https://github.com/IzzoSol/shaddai-asimov-project/blob/main/docs/SAP_TREASURY.md"
-        }
-      ],
-      "tags": [
-        "policy",
-        "ledger",
-        "no custody"
-      ]
-    },
-    {
-      "id": "sap-contracts",
-      "title": "AgentPay and TreeNFT contracts",
-      "category": "sap",
-      "status": "scaffold",
-      "origin": "own",
-      "summary": "Escrow for agent bounties. The winner is paid 99% and receives a TreeNFT claim; the other 1% is booked into the tree fund for an authorised settler to release.",
-      "path": "sap-canopy/contracts/",
-      "license": "MIT",
-      "run": "cd sap-canopy/contracts\nnpm install\nnpm run build\nnpm test",
-      "real": [
-        "Solidity 0.8.24 with OpenZeppelin SafeERC20",
-        "No route moves escrowed funds to an arbitrary address, and that is asserted in the tests",
-        "Six flaws in the original spec were found and fixed, each documented inline"
-      ],
-      "limits": [
-        "Not deployed. The deployment checklist in the contracts README is open.",
-        "Foundry is not installed on the build machine, so the Forge suites are only type-checked. The ganache suite is what executes.",
-        "A Solana program is not written."
-      ],
-      "links": [
-        {
-          "label": "contracts README",
-          "url": "https://github.com/IzzoSol/shaddai-asimov-project/blob/main/sap-canopy/contracts/README.md"
-        }
-      ],
-      "tags": [
-        "Solidity",
-        "escrow",
-        "tests"
-      ]
+      "tagline": "A 3D map-linked forest that grows from planting data. Makes growth easy to see."
     },
     {
       "id": "sap-nvidia-verdict",
@@ -1032,7 +1024,135 @@
       "tags": [
         "verdicts",
         "gates"
-      ]
+      ],
+      "tagline": "Which NVIDIA tools we can run on a laptop, and which have to wait."
+    },
+    {
+      "id": "tool-teardown",
+      "title": "Asimov-1 exploded teardown",
+      "category": "humanoids",
+      "status": "live",
+      "origin": "mixed",
+      "open": "#/asimov-1",
+      "tagline": "Pull the Asimov-1 apart by body section and inspect any part in 3D. Shows what the robot is made of.",
+      "summary": "An interactive exploded view of Asimov-1 from Menlo Research's real part meshes, plus the same viewer for the Unitree G1, Go2, Franka Panda, UR5e, Kinova Gen3 and Spot. Explode by assembly or by part, isolate an assembly and read its joints. Our viewer code; the Asimov-1 geometry is CERN-OHL-S-2.0.",
+      "path": "site/src/teardown.js · site/public/asimov1-meshes/",
+      "license": "MIT (viewer). Meshes: CERN-OHL-S-2.0.",
+      "real": [
+        "264 of Asimov-1's 273 parts drawn from real meshes, loaded one link at a time",
+        "Isolate an assembly, slide the explosion, click a part for its size",
+        "Works on the open Menagerie robots too"
+      ],
+      "limits": [
+        "9 bought-hardware parts have no mesh in the source and are listed as mesh unavailable",
+        "Positions are the model's zero pose",
+        "The Asimov-1 meshes are copyleft and kept in their own folder with the licence"
+      ],
+      "tags": [
+        "Three.js",
+        "teardown"
+      ],
+      "stageNote": ""
+    },
+    {
+      "id": "tool-print-planner",
+      "title": "Print-bed planner",
+      "category": "cad",
+      "status": "live",
+      "origin": "mixed",
+      "open": "#/asimov-1",
+      "tagline": "Tells you how many print plates the Asimov-1 needs for your printer. Saves guessing before a long print.",
+      "summary": "Fits every printable Asimov-1 part onto plates for a chosen bed size, trying all six orientations. Estimate from part bounding boxes, not real print geometry.",
+      "path": "asimov-1-tech/tools/12_print_bed_planner.py",
+      "license": "MIT (planner). Part data: CERN-OHL-S-2.0.",
+      "run": "cd asimov-1-tech\npython3 tools/12_print_bed_planner.py --bed 256 256 256",
+      "real": [
+        "256 mm bed: 246 printable parts fit on 29 plates, 5 are too big",
+        "The self-test passes 7 of 7 and no plate overlaps or leaves the bed"
+      ],
+      "limits": [
+        "Sizes are model bounding boxes, not real print geometry. Plate count is an estimate.",
+        "Next: suggest cut planes for the parts that are too big."
+      ],
+      "tags": [
+        "Python",
+        "CPU"
+      ],
+      "stageNote": ""
+    },
+    {
+      "id": "tool-policies",
+      "title": "Asimov-1 field policies (7+1)",
+      "category": "humanoids",
+      "status": "tested",
+      "origin": "own",
+      "open": "#/asimov-1",
+      "tagline": "Eight small safety and usefulness rules for the Asimov-1, each with an honest status. Shows what is designed and what really runs.",
+      "summary": "Our own proposal for small policies that sit beside Menlo's walking policy: a three-laws governor and seven helpers. Each says whether it is live, a proposal or sim-only.",
+      "path": "asimov-1-tech/data/policies.json",
+      "license": "MIT",
+      "real": [
+        "Black Box log analysis runs offline",
+        "The emulator and get-up detector run in simulation only"
+      ],
+      "limits": [
+        "Most are proposals. These are not Menlo products and not endorsed by Menlo Research."
+      ],
+      "tags": [
+        "safety",
+        "proposal"
+      ],
+      "stageNote": ""
+    },
+    {
+      "id": "tool-reach",
+      "title": "Reach checker",
+      "category": "arms",
+      "status": "live",
+      "origin": "own",
+      "open": "#/workbench",
+      "tagline": "Drag a target and see if a robot arm can reach it, with the joint limits it would use. Saves trial and error before building.",
+      "summary": "Our own inverse-kinematics tool. Pick an arm (Franka Panda, UR5e, Kinova Gen3, SO-ARM100 or the Unitree G1 left arm), set a target point, and it solves the joints, reports the miss distance and flags joints near their limits. It can also sample the arm's reachable space.",
+      "path": "site/src/workbench.js",
+      "license": "MIT (tool). Robot models are third-party.",
+      "real": [
+        "Damped least-squares solver written from scratch",
+        "Joint limits come from each robot model"
+      ],
+      "limits": [
+        "Position only, no collision checking.",
+        "Models are third-party assets under their own licences."
+      ],
+      "tags": [
+        "IK",
+        "workspace"
+      ],
+      "stageNote": ""
+    },
+    {
+      "id": "tool-gait",
+      "title": "Gait lab",
+      "category": "quadrupeds",
+      "status": "live",
+      "origin": "own",
+      "open": "#/workbench",
+      "tagline": "Choose how a robot dog walks and see each foot's timing and the leg motion. Helps pick a gait before real testing.",
+      "summary": "Our own gait planner for the Unitree Go2: walk, trot, pace or bound, with stride length, step height and frequency. It draws the footfall chart and solves each leg's joints from the foot path.",
+      "path": "site/src/workbench.js",
+      "license": "MIT (tool). Go2 model is third-party.",
+      "real": [
+        "Footfall chart and duty factor from the gait you pick",
+        "Leg joints solved from the foot path by our IK"
+      ],
+      "limits": [
+        "Kinematic only, with no balance or physics.",
+        "Go2 model is a third-party asset."
+      ],
+      "tags": [
+        "gait",
+        "IK"
+      ],
+      "stageNote": ""
     }
   ],
   "origins": {
@@ -1057,5 +1177,42 @@
       "group": "Third-party projects we track",
       "note": "Someone else’s project. It keeps its own licence and we do not claim it."
     }
-  }
+  },
+  "stages": {
+    "built": {
+      "label": "BUILT",
+      "blurb": "Works now"
+    },
+    "building": {
+      "label": "IN PROGRESS",
+      "blurb": "Being built"
+    },
+    "planned": {
+      "label": "PLANNED",
+      "blurb": "Not built yet"
+    }
+  },
+  "progress": [
+    {
+      "category": "cad",
+      "stage": "building",
+      "title": "Print-bed planner: cut suggestions",
+      "note": "Suggest where to cut the 5 parts that are too big for a 256 mm bed.",
+      "source": "docs/build-rotation.md"
+    },
+    {
+      "category": "humanoids",
+      "stage": "building",
+      "title": "Planner in the Asimov-1 command line",
+      "note": "Expose the print-bed planner through the CLI as asimov1 plates.",
+      "source": "docs/build-rotation.md"
+    },
+    {
+      "category": "arms",
+      "stage": "building",
+      "title": "LeRobot dataset from the seedling arm",
+      "note": "Written, not run yet.",
+      "source": "projects"
+    }
+  ]
 }

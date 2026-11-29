@@ -480,6 +480,9 @@ export const SCENES = {
     },
   },
 };
+SCENES.asimov = SCENES.cad;
+SCENES.workbench = SCENES.arms;
+SCENES.sapcenter = SCENES.sap;
 
 // an arm that holds the pose but breathes slightly while taken apart
 function armHold(bot, t, ph) {

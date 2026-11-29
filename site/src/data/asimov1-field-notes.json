@@ -1,0 +1,367 @@
+{
+ "source": "Asimov-1 S.A.P. field policy page (Muse share). Facts checked by its author on 10-11 Nov 2026. Token, trading and plot content left out.",
+ "policies": {
+  "1": {
+   "menlo": "A safety layer they can point to. Fewer frightening incident clips, fewer “is it safe around my kids?” support threads — and a story that helps sell kits to schools and labs, where safety sign-off is the whole sale.",
+   "customers": "You know exactly how it behaves around people: someone steps close, it stops. You shout stop, it stops. That's the difference between a robot you relax around and one you hover over.",
+   "notYet": "no person-detection model is bundled — nearest_person_m is an interface you fill with your detector; distances/thresholds are untested starting values; it has never run on a real Asimov-1.",
+   "origin": "Isaac Asimov, I, Robot (1950) — the Three Laws of Robotics, turned from story rules into a veto layer. Hardware basis: Menlo repo specs (2 MP camera, IMU, stereo mics, E-stop). PROPOSAL"
+  },
+  "2": {
+   "menlo": "Fewer support tickets, shorter ones. One log file replaces a 20-message forum thread, repair downtime drops, and Menlo learns which parts actually fail in the field — from data, not anecdotes.",
+   "customers": "When it breaks — and robots break — you know the exact broken part, whether to reprint or reorder it, and what to check before walking again. Days of downtime, not the two-month wait that inspired this robot.",
+   "notYet": "the part-fix table ships with two worked examples — the full table must be built from Menlo's real BOM / fabrication manifest; fault thresholds (500 ms, 65 °C, 35°) are starting values for sim, not Menlo figures.",
+   "origin": "Menlo's own story — a two-month wait for a closed robot's ankle part is why this robot is open. Actuator IDs + modules: Menlo docs, part organisation. PROPOSAL"
+  },
+  "3": {
+   "menlo": "Faster, calmer onboarding. Buyers arrive knowing what's in the box and what isn't, so “where are the hands?” tickets never happen — and first-walk success stories replace first-walk disasters in the Discord.",
+   "customers": "You know what you're ordering before $20,000 leaves your account, you know every part you have, and you plan around the honest assembly range (20 hrs claimed, 50–100+ reported) instead of discovering the missing steps the hard way.",
+   "notYet": "it cannot count your physical parts for you — the census is typed in from your masking-tape labels; assembly time genuinely conflicts across Menlo's own pages (~20 h on the order page vs 50–100 h to safe power-on in Apr 2026) — the Companion shows the range instead of choosing for you.",
+   "origin": ""
+  },
+  "4": {
+   "menlo": "Policies that improve from real owners' logs without Menlo hand-tuning every robot. The fleet gets better while it sleeps — and every improvement arrives as a reviewable proposal, not a silent update.",
+   "customers": "Your robot quietly gets better at your floors and your corners, and you approve every change in the morning. Improvement without effort, control without homework.",
+   "notYet": "the log→scenario converter is yours to write for your floor and your falls; no policy is ever auto-deployed in this design — approval is a feature, not a delay.",
+   "origin": "every dreaming-robot story ever told, grounded in Menlo's real pipeline — Cyclotron (train → play → export) on Isaac Lab. PROPOSAL"
+  },
+  "5": {
+   "menlo": "It turns the biggest objection — “it ships with no hands” — into an ecosystem: printable, shareable tools that give every kit more jobs to do, long before perfect hands exist.",
+   "customers": "Your robot can actually help in week one — fetching, carrying, checking, dusting — with tools you can print yourself, instead of waiting for a hands upgrade that has no date.",
+   "notYet": "the physical adapter ring doesn't exist yet — it's an open-CAD design task (and a lovely first contribution); per-tool grasp policies are interfaces here, each still needs its own sim training.",
+   "origin": "Inspector Gadget's interchangeable hands, minus the cartoon. Basis: Menlo repo — hands NOT included in kit; arm loads 5 kg rated / 15 kg peak. PROPOSAL"
+  },
+  "6": {
+   "menlo": "The retention feature. A robot that knows its household is a robot people keep, show friends, and buy accessories for — and the on-device, wipe-anytime stance is a privacy differentiator no cloud robot can copy-paste.",
+   "customers": "It greets you by name, walks carefully around the person who fell yesterday, and keeps every memory in your house — never uploaded, erasable in one tap. Companionship you don't have to feel watched for.",
+   "notYet": "no face-recognition model is bundled, and laws on biometric data vary — a real build needs local legal review and explicit household consent flows. Embeddings of guests are never stored without a yes (see the code).",
+   "origin": "Bicentennial Man (Asimov) and Her — companionship, rebuilt privacy-first. Hardware basis: Pi 5 + 2 MP camera + stereo mics, per Menlo specs. PROPOSAL"
+  },
+  "7": {
+   "menlo": "More policies shared in the Discord, because anyone can start for free — and more kits sold, because buyers can watch it work in sim before spending $20,000. This is the top of Menlo's funnel, built.",
+   "customers": "You try before you buy, learn the tools without risking hardware, and arrive on delivery day already knowing how your robot thinks.",
+   "notYet": "the on-page stage is a logic visualisation, not physics — no contact dynamics, no real gait. Zero-shot deploy is Menlo's reported result for their locomotion policy on flat ground, not a promise for yours.",
+   "origin": "The holodeck rehearsal: practise in the simulated room until the real room is safe."
+  },
+  "8": {
+   "menlo": "",
+   "customers": "",
+   "notYet": "",
+   "origin": ""
+  }
+ },
+ "extras": {
+  "1": {
+   "title": "Stop conditions",
+   "rows": [
+    [
+     "Human detected < 1.3 m in fall direction",
+     "STOP gait, crouch to a stable pose, wait"
+    ],
+    [
+     "Stop heard, E-stop pressed or Cockpit override",
+     "STOP instantly, require a human to resume"
+    ],
+    [
+     "IMU tilt beyond the recovery envelope",
+     "HOLD: balance recovery only, no forward step"
+    ],
+    [
+     "CAN timeout or driver overtemp",
+     "STOP, hand the event to the Black Box"
+    ],
+    [
+     "Camera or mic feed lost",
+     "HOLD: if it can't sense people, it doesn't walk"
+    ]
+   ],
+   "notes": [
+    "Menlo's SDK is explicit that it is not an E-stop, so the guard script is the caller's job. This policy is that guard.",
+    "The sim model ships with no joint velocity limits (3 rad/s placeholders), an unclear sim-model licence (GPL-2.0 vs CERN-OHL-S-2.0) and no command-filter hook (Menlo Issue #32). So the Governor clamps joint velocity itself and treats every command as untrusted until filtered.",
+    "Governor v2 target: a community guardian (YohannSidot/Reflex, from Issue #32) checks keep-out zones, speed near people, joint, velocity and torque limits and self-collision, with a hash-chained audit log: median 0.46 ms, p99 2.8 ms per check. Its own limits: sim-only (8 scenarios × 20 seeds), balance not tested, perception out of scope, hands not modelled, no safety certification.",
+    "Named gap, perception: only a 2 MP monocular camera and an IMU. No depth, no lidar.",
+    "Named gap, balance-aware stop: a STOP that topples the robot is not a stop. Balance-tested stopping is untested everywhere we can find."
+   ]
+  },
+  "2": {
+   "title": "What a log entry looks like",
+   "rows": [
+    [
+     "EVENT",
+     "fall_detected · tilt 38° · module 500 (right leg)"
+    ],
+    [
+     "CAUSE",
+     "CAN timeout 820 ms · actuator EC-A5013 · ankle pitch"
+    ],
+    [
+     "ACTION",
+     "Reprint or reorder the Module 500 ankle bracket, inspect the harness, then recalibrate IMU and joint homing"
+    ]
+   ],
+   "notes": [
+    "Origin: Menlo's team waited two months for a replacement ankle part for a closed robot, and built an open one instead.",
+    "Fault thresholds (500 ms CAN silence, 65 °C, 35° tilt) are starting values for sim, not Menlo figures. The part-fix table has two worked examples; the full table has to come from Menlo's BOM."
+   ]
+  },
+  "5": {
+   "title": "Honest status",
+   "rows": [],
+   "notes": [
+    "There is no working gripper today. Menlo Issue #30 (open, 30 Oct 2026): the gripper RPU mod ships empty. Issue #31 (closed): the dummy hands are accessories, not a working hand.",
+    "The kit also excludes lidar, a 360° camera and tools.",
+    "Arms are rated 5 kg each (15 kg peak), so tools stay light.",
+    "Asimov Edge (announced 12 Oct 2026) has no public code we could find, so nothing here claims to be Edge."
+   ]
+  },
+  "6": {
+   "title": "Privacy promises",
+   "rows": [
+    [
+     "On-device only",
+     "Memory lives on the robot's own Pi 5 and is never uploaded"
+    ],
+    [
+     "One-tap wipe",
+     "The owner can erase all memory instantly"
+    ],
+    [
+     "Guests are guests",
+     "New faces are not saved unless a household member says to"
+    ],
+    [
+     "You can ask",
+     "\"What do you remember about me?\" always gets a full answer"
+    ]
+   ],
+   "notes": [
+    "It would remember people, care (a fall yesterday means a slower walk near you today), places and routines."
+   ]
+  },
+  "4": {
+   "title": "The nightly loop",
+   "rows": [
+    [
+     "Charge",
+     "Docked, the ~491 Wh pack refills"
+    ],
+    [
+     "Replay",
+     "The day's Black Box logs become sim scenarios"
+    ],
+    [
+     "Retrain",
+     "Isaac Lab or MuJoCo, thousands of tries at the one corner it fell on"
+    ],
+    [
+     "Morning",
+     "A candidate policy waits for a human to approve it"
+    ]
+   ],
+   "notes": [
+    "Trust rule: the robot never swaps its own walking policy overnight. It wakes with a proposal and a human says yes.",
+    "Retraining needs an off-robot NVIDIA GPU machine. The Pi 5 and Radxa CM5 onboard only run the finished policy."
+   ]
+  },
+  "7": {
+   "title": "Two build lanes",
+   "rows": [
+    [
+     "Lane A: Walk",
+     "menloresearch/humanoid-policy-viewer (BSD-3): MuJoCo WASM plus onnxruntime-web, 78 inputs to 23 joint targets at 50 Hz. It needs a Node 20+ build, so today's supported route is Cyclotron --view."
+    ],
+    [
+     "Lane B: Get-up trainer",
+     "Built on ttktjmt/mjswan (Apache-2.0), made for fully static browser MuJoCo sims. OpenHorizon's policies use a 375-observation contract, so they need their own observation builder."
+    ]
+   ],
+   "notes": [
+    "Status, plainly: the full browser MuJoCo emulator is not shipped. Anyone claiming one for Asimov-1 today is ahead of the evidence."
+   ]
+  },
+  "8": {
+   "title": "Who is closest",
+   "rows": [
+    [
+     "OpenHorizon Labs asimov-v1-policies",
+     "99.8% get-up success in sim, 99.7% after a safe fall, median get-up 1.70 s. Proprioceptive only: IMU and joint encoders at 50 Hz. Their sim numbers, not hardware results."
+    ],
+    [
+     "Cyclotron Issue #7",
+     "\"Add Asimov 1 get-up policy\", open since 28 Sep 2026"
+    ],
+    [
+     "Community attempts",
+     "microduck-lab get-up: 24/24 in sim. dillonfaulk fall recovery: 36/40 in sim."
+    ],
+    [
+     "Our slice",
+     "Train safe-fall first, then get-up, in Cyclotron, chained with the Governor and the Black Box"
+    ]
+   ],
+   "notes": [
+    "The hardware blocker: on current firmware a detected fall enters DAMP and latches a fault, so the robot stays down until a human rescues it (forum.menlo.ai/t/69). A get-up policy cannot run on the real robot until Menlo changes this. SIM only until then.",
+    "Nothing here has run on hardware."
+   ]
+  }
+ },
+ "governorSituations": [
+  [
+   "All clear, empty room",
+   "GO",
+   "Laws 1, 2 and 3 all pass. The locomotion policy may walk at the commanded speed."
+  ],
+  [
+   "Child steps into the fall zone",
+   "STOP",
+   "Law 1: a human is inside the 1.3 m bubble. Freeze gait, crouch to a stable pose."
+  ],
+  [
+   "Human shouts stop",
+   "STOP",
+   "Law 2: a human stop wins instantly and latches until a human resumes."
+  ],
+  [
+   "Someone pushes the robot",
+   "HOLD",
+   "Law 3: tilt beyond the recovery envelope. Balance recovery only, no new step."
+  ],
+  [
+   "Wireless E-stop pressed",
+   "STOP",
+   "Law 2: the E-stop is the final word, always in a human hand."
+  ],
+  [
+   "Camera feed lost",
+   "HOLD",
+   "It can't sense people, so it doesn't walk."
+  ]
+ ],
+ "firstWalk": {
+  "know": [
+   [
+    "Kit",
+    "$20,000 DIY kit, unassembled. $499 deposit to reserve."
+   ],
+   [
+    "In the box",
+    "All BOM components, electronics, wiring, spares, power and cabling."
+   ],
+   [
+    "Not included",
+    "Hands, lidar, 360° camera, workshop tools, 4G/5G modules."
+   ],
+   [
+    "Assembly time",
+    "The numbers conflict: Menlo's order page says about 20 hours, Menlo itself (Apr 2026) said 50-100 hours to a safe power-on, other builders report 100+. Plan for the range."
+   ],
+   [
+    "Warranty",
+    "90 days, parts only. No performance warranty. Non-refundable beyond a 24-hour cancel window. Indoor, supervised use with an E-stop in hand."
+   ],
+   [
+    "Support",
+    "Service partners in the US and Singapore, per Menlo."
+   ],
+   [
+    "Licence",
+    "Hardware CERN-OHL-S-2.0. Software GPL-2.0."
+   ]
+  ],
+  "price": [
+   [
+    "Target price, Apr 2026",
+    "$15,000, Menlo's stated target at announcement"
+   ],
+   [
+    "Kit price today",
+    "$20,000 plus a $499 deposit"
+   ],
+   [
+    "Self-sourcing",
+    "About $30-31k if you source and fabricate everything yourself"
+   ]
+  ],
+  "steps": [
+   "Reserve and confirm the box. $499 deposit placed. Confirm in writing: no hands, no lidar, no 360 camera, and that you have the workshop tools.",
+   "Sort by module. Five piles: 100 Torso, 200 Pelvis, 300/400 Arms, 500/600 Legs, 700 Head. Count against the manifest: 100 part numbers to make, 67 bought-in.",
+   "Check the printed parts. 57 arrive printed (39 MJF nylon, 18 SLM stainless). Inspect for cracks or warp.",
+   "Label every actuator with masking tape. 25 actuators, 5 types. Write module and ID on the tape before anything is bolted in.",
+   "Verify all 25 by hand. Legs 12, arms 10, waist 1, neck 2. Wiggle-check each unpowered joint.",
+   "Build in module order. Pelvis, legs, torso, arms, head. Torque the high-stress brackets and photograph each module.",
+   "Wire and prove the CAN buses. 5 at 1 Mbps and 1 at 500 kbps. Confirm every actuator answers before powering with load.",
+   "Calibrate. IMU calibration and joint homing, then replay the same motion in the MuJoCo model. If sim and real disagree, believe the disagreement.",
+   "Test the stops. Wireless E-stop, Cockpit override and, in sim first, the Governor.",
+   "First walk, small and witnessed. Flat floor, clear 2 m bubble, one human on the E-stop, Black Box logging. Velocity commands only, 60 seconds, then read the log together."
+  ]
+ },
+ "bom": {
+  "kit": 20000,
+  "deposit": 499,
+  "selfSource": "about $30-31k",
+  "modules": [
+   [
+    100,
+    "Torso",
+    17
+   ],
+   [
+    200,
+    "Pelvis",
+    16
+   ],
+   [
+    300,
+    "Right arm",
+    23
+   ],
+   [
+    400,
+    "Left arm",
+    23
+   ],
+   [
+    500,
+    "Right leg",
+    38
+   ],
+   [
+    600,
+    "Left leg",
+    38
+   ],
+   [
+    700,
+    "Head",
+    12
+   ]
+  ],
+  "note": "Per-part prices are not published, so only the two published totals are used. Not priced: hands, lidar, 360° camera, workshop tools, self-source shipping and tariffs."
+ },
+ "planting": {
+  "rules": [
+   [
+    "Rain",
+    "Light rain is normal. Heavy rain now, or a high chance in the next hours, closes the window."
+   ],
+   [
+    "Wind",
+    "Sustained wind above about 30 km/h or gusts above about 45 km/h make filming and counting unreliable."
+   ],
+   [
+    "Sea state",
+    "Wave height above about 0.8 m at the shore means rough work. Plant the upper shore or wait."
+   ],
+   [
+    "Tide",
+    "Take it from your local tide table: plant around low tide. Open-Meteo reports waves, not tides."
+   ]
+  ],
+  "robot": [
+   "No outdoor deployment: Asimov-1 is rated for indoor, supervised use with the E-stop in hand.",
+   "No water, no mud: no ingress rating is published.",
+   "Weather is for planning indoor sim days and knowing when a human crew is out planting."
+  ],
+  "note": "These thresholds are planning heuristics for a human crew, stated so they can be argued with."
+ }
+}

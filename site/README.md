@@ -21,7 +21,7 @@ npm run lint:visual  # design-studio visual linter against the preview (needs pl
   (`sh-ui/sh-ui.css`), vendored as `src/styles/sh-ui.css`. Buttons, tabs,
   fields, cards, badges and empty states all use its classes and tokens.
 - **Open robot models** vendored in `public/models/` (30+ permissively licensed MuJoCo Menagerie robot GLBs: Unitree G1/Go1/Go2, Franka Panda, UR5e, Kinova, Spot, ANYmal, Stretch, Berkeley Humanoid, Apptronik Apollo and more). Every licence and copyright is in the single [`public/NOTICE.txt`](public/NOTICE.txt); the pages carry no visible credit lines. Loaded with three.js `GLTFLoader` + MeshoptDecoder, lazily, one compressed GLB per robot. Copyleft and non-commercial sources are not vendored.
-- **Routes** (hash routes, work on GitHub Pages): `#/` landing · `#/c/humanoids` · `#/c/quadrupeds` · `#/c/arms` · `#/c/sim` · `#/c/nvidia` · `#/c/cad` · `#/c/health` · `#/c/forest` · `#/c/sap` · `#/catalog` · `#/repo-map` · `#/roadmap` · `#/p/<project-id>`. The router is in `src/main.js`; each area's scene is declared in `src/scenes.js` and rendered by `src/stage.js`.
+- **Routes** (hash routes, work on GitHub Pages): `#/` landing · `#/c/humanoids` · `#/c/quadrupeds` · `#/c/arms` · `#/c/sim` · `#/c/nvidia` · `#/c/cad` · `#/c/health` · `#/c/forest` · `#/c/sap` · `#/asimov-1` (3D teardown, print planner, field policies) · `#/workbench` (reach checker, gait lab) · `#/sap-center` (the Asimov Center) · `#/catalog` · `#/repo-map` · `#/roadmap` · `#/p/<project-id>`. The router is in `src/main.js`; each area's scene is declared in `src/scenes.js` and rendered by `src/stage.js`.
 - **three.js** for the hero and every area page (`src/stage.js`, `src/scenes.js`): a robotics lab floor where racks power up while
   the camera visits a humanoid, a trotting quadruped and a pick-and-place arm,
   with bloom, plus a bounding-box viewer in the Asimov-1 parts explorer. The
@@ -95,5 +95,15 @@ partnerships.
 | Video reel | `reel/index.html` (HyperFrames), rendered to `public/media/hub-reel.mp4` |
 | Area scenes and card stills | `src/scenes.js` and `public/media/cat-*.jpg` (rendered from the vendored models with `tools/thumbs.html`) |
 
-Copy rules: no invented numbers, partnerships or token claims. Every number on
+Copy rules: no invented numbers or partnerships. Every number on
 the page comes from the repo. Scope is robotics and AI tech; the Forest Twin is one page, framed as a digital twin a field robot would walk. The S.A.P. page is the program's own showcase and its six project pages.
+
+
+## New pages and folders
+
+- **Status labels.** Every project is BUILT (works now), IN PROGRESS or PLANNED, with a plain one-liner. The landing and each area page show What's built / What I'm building / What's next. In-progress items come from `docs/build-rotation.md`.
+- **Teardown (`src/teardown.js`).** Original viewer code. Asimov-1 is drawn from its real part meshes in `public/asimov1-meshes/` (CERN-OHL-S-2.0, with its own LICENSE, NOTICE and source, outside the MIT code). The same viewer takes apart the Unitree G1 and Go2, Franka Panda, UR5e, Kinova Gen3 and Spot from the vendored Menagerie models. 9 bought-hardware parts have no mesh in the source and are listed as mesh unavailable.
+- **Print planner and policies (`src/asimov.js`).** Results of `asimov-1-tech/tools/12_print_bed_planner.py` (estimates from bounding boxes) and the 7 + 1 field policies. The policy detail text comes from `src/data/asimov1-field-notes.json` (also in `asimov-1-tech/knowledge/muse-field-policy.md`).
+- **Workbench (`src/workbench.js`).** Our own reach checker (damped-least-squares IK) and gait lab, running on open models.
+- **Asimov Center (`public/sap-center/`).** Our own canopy twin, vendored with three.js r160. Weather and air quality come from Open-Meteo, green space from OpenStreetMap. The Play tab embeds the external Grove game.
+- Rebuild data: `tools/build-asimov-data.py`, `tools/build-asimov-meshes.py`.

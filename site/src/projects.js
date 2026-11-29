@@ -30,6 +30,20 @@ export function resolve(p) {
 }
 
 export const projects = data.projects.map(resolve);
+export const stages = data.stages;
+export const stageOf = (p) => st(p.status).stage || 'planned';
+const stageBadge = (p) => `<span class="stage-badge ${stageOf(p)}">${esc(stages[stageOf(p)].label)}</span>`;
+const pairedOf = (p) => (p.pairedTool ? projects.find((x) => x.id === p.pairedTool) : null);
+
+// What's built / what we're building / what's next, for a list of projects (one area or all)
+export function overviewHTML(list, cat) {
+  const prog = (data.progress || []).filter((x) => !cat || x.category === cat);
+  const col = (key, items, extra = []) => `<div class="ov-col ${key}"><h4><span class="stage-badge ${key}">${esc(stages[key].label)}</span><b>${items.length + extra.length}</b></h4><p class="ov-sub">${esc({ built: "What's built", building: "What I'm building", planned: "What's next" }[key])}</p><ul>${
+    extra.map((x) => `<li><a href="#/c/${esc(x.category)}"><b>${esc(x.title)}</b><span>${esc(x.note)}</span></a></li>`).join('')}${
+    items.slice(0, 7).map((x) => `<li><a href="#/p/${esc(x.id)}"><b>${esc(x.title)}</b><span>${esc(x.tagline || x.summary)}</span></a></li>`).join('')}${items.length > 7 ? `<li class="more-li">+ ${items.length - 7} more below</li>` : ''}</ul></div>`;
+  const by = (k) => list.filter((x) => stageOf(x) === k);
+  return `<div class="overview">${col('built', by('built'))}${col('building', by('building'), prog.filter((x) => x.stage === 'building'))}${col('planned', by('planned'))}</div>`;
+}
 export const categories = data.categories;
 export const getProject = (id) => projects.find((p) => p.id === id);
 
@@ -46,9 +60,10 @@ export function cardHTML(p) {
     <a class="pcard-link" href="#/p/${esc(p.id)}" aria-label="${esc(p.title)} details">
       <div class="pcard-media">${media(p)}<span class="pcat">${esc(byCat[p.category]?.label || p.category)}</span><span class="porigin ${originOf(p).tone}">${esc(originOf(p).short)}</span></div>
       <div class="pcard-body">
-        <div class="pcard-top"><span class="shui-badge ${s.tone}">${esc(s.label)}</span>${p.copyleft ? '<span class="shui-badge warn">copyleft</span>' : ''}</div>
+        <div class="pcard-top">${stageBadge(p)}<span class="shui-badge ${s.tone}">${esc(s.label)}</span>${p.copyleft ? '<span class="shui-badge warn">copyleft</span>' : ''}</div>
         <h4>${esc(p.title)}</h4>
-        <p>${esc(p.summary)}</p>
+        <p>${esc(p.tagline || p.summary)}</p>
+        ${pairedOf(p) ? `<p class="paired"><span class="origin-badge own">Our tool</span> ${esc(pairedOf(p).title)}</p>` : ''}
         <div class="pcard-foot"><span class="lic ${p.copyleft ? 'cl' : ''}">${esc((p.license || '').split('. ')[0] || 'See details')}</span><span class="more">Details →</span></div>
       </div>
     </a>
@@ -76,8 +91,11 @@ export function detailHTML(p) {
       <div class="detail-copy">
         <p class="eyebrow">${esc(cat?.label || p.category)}</p>
         <h2 id="detail-title">${esc(p.title)}</h2>
-        <div class="pcard-top"><span class="origin-badge ${originOf(p).tone}" title="${esc(originOf(p).note)}">${esc(originOf(p).label)}</span><span class="shui-badge ${s.tone}">${esc(s.label)}</span>${p.copyleft ? '<span class="shui-badge warn">copyleft</span>' : ''}${(p.tags || []).map((t) => `<span class="shui-badge">${esc(t)}</span>`).join('')}</div>
-        <p class="lede">${esc(p.summary)}</p>
+        <div class="pcard-top">${stageBadge(p)}<span class="origin-badge ${originOf(p).tone}" title="${esc(originOf(p).note)}">${esc(originOf(p).label)}</span><span class="shui-badge ${s.tone}">${esc(s.label)}</span>${p.copyleft ? '<span class="shui-badge warn">copyleft</span>' : ''}${(p.tags || []).map((t) => `<span class="shui-badge">${esc(t)}</span>`).join('')}</div>
+        <p class="lede">${esc(p.tagline || p.summary)}</p>
+        ${p.tagline ? `<p>${esc(p.summary)}</p>` : ''}
+        ${p.open ? `<p><a class="shui-btn" href="${esc(p.open)}">Open it →</a></p>` : ''}
+        ${pairedOf(p) ? `<p class="usecase"><b>Our own tool for this robot.</b> <a href="#/p/${esc(pairedOf(p).id)}">${esc(pairedOf(p).title)}</a>: ${esc(pairedOf(p).tagline)} <a class="shui-btn soft sm" href="${esc(pairedOf(p).open)}">Open the tool →</a></p>` : ''}
         ${p.use ? `<p class="usecase"><b>What Asimov can use it for.</b> ${esc(p.use)}</p>` : ''}
         ${p.real?.length ? `<h4>What works</h4>${list(p.real)}` : ''}
         ${p.contents?.length ? `<h4>In the folder</h4><div class="bom-scroll"><table class="shui-table contents-table"><thead><tr><th>Path</th><th>What it is</th><th>Status</th></tr></thead><tbody>${p.contents.map((c) => `<tr><td><code>${esc(c.path)}</code></td><td>${esc(c.what)}</td><td>${esc(c.status)}</td></tr>`).join('')}</tbody></table></div>` : ''}

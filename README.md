@@ -40,7 +40,7 @@ of 32 vetted open-source robotics tools, and a roadmap.
 | **CAD & Hardware** | Asimov-1 CAD, printable designs and BOMs | Reference, copyleft flagged |
 | **Health & Assistive** | Open Source Leg (research only) | Reference |
 | **Forest Twin** | Plot-scale digital twin and EduTwin calculator, framed as the world a field robot would inspect | Live |
-| **S.A.P.** | The program we wrote: EduTwin explainer, canopy twin, treasury and fee policy, AgentPay/TreeNFT contracts, NVIDIA stack verdict. An interactive growth explorer and a 3D plot that grows on the calibrated curve | Live (payments leg is intent-only, contracts not deployed) |
+| **S.A.P.** | The S.A.P. tech we wrote: EduTwin explainer, canopy twin, NVIDIA stack verdict, an interactive growth explorer and a 3D plot that grows on the calibrated curve | Live |
 
 Robotics code lives in `robotics/` and the catalog in
 `docs/open-source-robotics-tools.md` ([PR #1](https://github.com/IzzoSol/shaddai-asimov-project/pull/1)).

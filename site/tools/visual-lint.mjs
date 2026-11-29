@@ -29,7 +29,7 @@ await page.goto(url, { waitUntil: 'networkidle' });
 await page.evaluate(async () => {
   await document.fonts.ready;
   const cats = ['humanoids', 'quadrupeds', 'arms', 'sim', 'nvidia', 'cad', 'health', 'forest', 'sap'];
-  const routes = { home: ['#/', 'view-home'], catalog: ['#/catalog', 'view-catalog'], repomap: ['#/repo-map', 'view-repo-map'], roadmap: ['#/roadmap', 'view-roadmap'], detail: ['#/p/asimov1-parts', 'detail'] };
+  const routes = { home: ['#/', 'view-home'], catalog: ['#/catalog', 'view-catalog'], repomap: ['#/repo-map', 'view-repo-map'], roadmap: ['#/roadmap', 'view-roadmap'], workbench: ['#/workbench', 'view-workbench'], asimov: ['#/asimov-1', 'view-asimov'], sapcenter: ['#/sap-center', 'view-sapcenter'], detail: ['#/p/asimov1-parts', 'detail'] };
   cats.forEach((c) => { routes[`c-${c}`] = [`#/c/${c}`, 'view-cat']; });
   // The linter looks views up as <name>View; point those at the real routed containers.
   const orig = document.getElementById.bind(document);

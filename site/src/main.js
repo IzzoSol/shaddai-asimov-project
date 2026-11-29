@@ -4,7 +4,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { modules, roadmap } from './data/modules.js';
 import { tools } from './data/catalog.js';
-import { projects, categories, cardHTML, detailHTML, getProject, assetUrl, thumbFor, origins } from './projects.js';
+import { projects, categories, cardHTML, detailHTML, getProject, overviewHTML, assetUrl, thumbFor, origins } from './projects.js';
 import { shouldPlayIntro, playIntro } from './intro.js';
 import sapData from './data/sap-growth.json';
 import { SPECIES, height, crown, carbonT } from './data/species.js';
@@ -257,8 +257,21 @@ $('#sap-play').addEventListener('click', () => {
 });
 
 // ═════════════ pages: one route per area, a cinematic header on each ═════════════
+$('#home-ov-body').innerHTML = overviewHTML(projects);
+const SC_PORTED = [
+  ['3D world', 'The hologram core, glowing water channels, a low-poly forest with tree markers, carbon and biosphere hologram panels, the rover and robots, a year timeline and the four toggles.'],
+  ['Sim', 'The growth simulator: species, stand size, year slider, live carbon and canopy numbers, comparisons and the atlas of real places.'],
+  ['Play', 'The Grove garden game, embedded.'],
+  ['Live', 'Real weather, air quality and green space for any place, from Open-Meteo and OpenStreetMap.'],
+  ['Status', 'Mission control: what runs on one laptop, the NVIDIA verdict table and honest limits.'],
+  ['Maps', 'The diagrams: agent council, growth model and NVIDIA admission map.'],
+  ['Settings', 'Which brain answers, local first, and which switches are on.'],
+];
 const PAGES = [
   ...categories.map((c) => ({ id: c.id, view: 'cat', hash: `#/c/${c.id}`, label: c.label, blurb: c.blurb, stage: c.id, count: projects.filter((p) => p.category === c.id).length })),
+  { id: 'asimov-1', view: 'asimov', hash: '#/asimov-1', label: 'Asimov-1', blurb: 'Take the open humanoid apart in 3D, plan its print plates and read its safety policies.', stage: 'asimov' },
+  { id: 'workbench', view: 'workbench', hash: '#/workbench', label: 'Workbench', blurb: 'Our own tools, running live on open robot models: a reach checker and a gait lab.', stage: 'workbench' },
+  { id: 'sap-center', view: 'sapcenter', hash: '#/sap-center', label: 'S.A.P. Center', blurb: 'The full 3D canopy twin: forest, simulator, live weather, status and maps.', stage: 'sapcenter' },
   { id: 'catalog', view: 'catalog', hash: '#/catalog', label: 'Catalog', blurb: 'Open-source robotics projects we can build on, each with its license.', stage: 'catalog' },
   { id: 'repo-map', view: 'repo-map', hash: '#/repo-map', label: 'Repo map', blurb: 'Every folder you can open and run, with an honest status.', stage: 'repomap' },
   { id: 'roadmap', view: 'roadmap', hash: '#/roadmap', label: 'Roadmap', blurb: 'Done means merged. No dates until we can keep them.', stage: 'roadmap' },
@@ -337,11 +350,17 @@ function fillPage(page) {
       return part.length ? `<section class="origin-group ${o.tone}"><header><span class="origin-badge ${o.tone}">${esc(o.short)}</span><h3>${esc(o.group)}</h3><p>${esc(o.note)}</p></header><div class="project-grid">${part.map(cardHTML).join('')}</div></section>` : '';
     }).join('');
     document.querySelectorAll('.panel').forEach((p) => (p.hidden = p.dataset.cat !== page.id));
-    if (page.id === 'humanoids') import('./bom.js').then((m) => m.initBom());
+    $('#cat-overview').innerHTML = overviewHTML(list, page.id);
     if (page.id === 'forest') window.drawTwin?.();
     // the S.A.P. showcase leads its page; every other page shows its project grid first
     const grid = $('#project-grid'), panels = $('#panels');
     if (page.id === 'sap') { grid.before(panels); drawSap(); } else grid.after(panels);
+  }
+  if (page.view === 'asimov') import('./asimov.js').then((m) => m.initAsimovPage());
+  if (page.view === 'workbench') import('./workbench.js').then((m) => m.initWorkbench());
+  if (page.view === 'sapcenter') {
+    const f = $('#sc-iframe'); if (!f.getAttribute('src')) { f.src = assetUrl('sap-center/index.html'); f.addEventListener('load', () => ($('#sc-load').hidden = true), { once: true }); }
+    $('#sc-list').innerHTML = SC_PORTED.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('');
   }
   if (page.view !== 'cat') { const m = view.querySelector('.phead-meta'); if (m && !m.children.length) m.innerHTML = assetPill(); }
   view.querySelector('.phead').dataset.stage = page.stage;
@@ -414,7 +433,8 @@ function parse() {
   if (proj) return { project: proj, page: pageById[proj.category] };
   const c = h.match(/^#\/c\/(.+)$/);
   if (c && pageById[c[1]]?.view === 'cat') return { page: pageById[c[1]] };
-  const flat = h.match(/^#\/(catalog|repo-map|roadmap)$/);
+  if (h === '#/teardown') h = '#/asimov-1';
+  const flat = h.match(/^#\/(catalog|repo-map|roadmap|asimov-1|workbench|sap-center)$/);
   if (flat) return { page: pageById[flat[1]] };
   return { view: 'home' };
 }

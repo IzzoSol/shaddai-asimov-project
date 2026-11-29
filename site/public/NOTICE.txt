@@ -3,8 +3,10 @@ NOTICE
 
 Shaddai Asimov Project hub site. Original code in this repository is MIT licensed.
 This file is the single place where third-party material is acknowledged and where the
-licence texts that travel with it are reproduced. Nothing here is copyleft or
-non-commercial.
+licence texts that travel with it are reproduced. Nothing listed below is copyleft or
+non-commercial. The one exception is kept apart: the Asimov-1 part meshes in
+public/asimov1-meshes/ are CERN-OHL-S-2.0 (strongly reciprocal) and are not part of the MIT
+code. Their licence and notice live in that folder (LICENSE, NOTICE.md).
 
 1. Robot models (public/models/*.glb)
 -------------------------------------
@@ -54,6 +56,12 @@ MuJoCo Menagerie: A collection of high-quality simulation models for MuJoCo.
 - HyperFrames: Apache-2.0, run locally to render public/media/hub-reel.mp4. Build tool only.
 - Fonts (Rajdhani, Inter, Share Tech Mono) are loaded from Google Fonts under the SIL Open Font License 1.1.
 - SH-UI styles: from IzzoSol/shaddai-design-studio.
+- The Asimov Center (public/sap-center/) is our own MIT code. It vendors three.js r160 and its
+  examples unchanged (MIT, vendor/three/LICENSE), topojson-client 3 (ISC, Copyright 2012-2019
+  Michael Bostock, vendor/topojson-client-LICENSE) and the land-110m outline from world-atlas 2
+  (ISC, Copyright 2013-2019 Michael Bostock, vendor/world-atlas-LICENSE; underlying Natural Earth
+  data is public domain). Live data comes from Open-Meteo (free, keyless, CC BY 4.0 data) and
+  OpenStreetMap contributors (ODbL) via Overpass. Its Play tab embeds asimovrobocat.onrender.com/grove.
 
 3. Licence texts
 ----------------

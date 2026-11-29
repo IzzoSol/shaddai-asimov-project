@@ -4,7 +4,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p assets
-for f in menagerie-g1 mujoco-plot-quadruped seedling-demo menagerie-plot; do cp ../public/media/$f.png assets/; done
+rm -f assets/*.png
+for f in humanoids quadrupeds arms sim nvidia cad; do cp ../public/media/cat-$f-a.jpg assets/; done
 cp ../node_modules/gsap/dist/gsap.min.js assets/
 npx -y hyperframes@0.9.104 render . -o ../public/media/hub-reel.raw.mp4 --fps 30 --quality looks
 # web-size encode: 1280x720 H.264, faststart so it streams

@@ -4,24 +4,28 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 // Hero: a robotics lab floor. Server racks and light towers power up around three
 // sim robots (humanoid, quadruped, arm) while the camera visits each in turn. Budgeted for an Intel HD 620:
 // instancing, capped pixel ratio, bloom off on small/coarse screens, paused off-screen.
-export function initHero(canvas, { onYear, onShow } = {}) {
+export function initHero(canvas, { onShow } = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !small, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 1.75));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 0.95;
 
   const scene = new THREE.Scene();
   const bg = new THREE.Color('#03090a');
   scene.background = bg;
-  scene.fog = new THREE.FogExp2(bg, 0.045);
+  scene.fog = new THREE.FogExp2(bg, 0.03);
 
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.38;
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
   camera.position.set(0, 5, 16);
 
@@ -46,60 +50,11 @@ export function initHero(canvas, { onYear, onShow } = {}) {
   grid.position.y = 0.01;
   scene.add(grid);
 
-  // lab racks (instanced body + light bar), loose grid around the robot stations
-  const trees = [];
   const rng = mulberry(7);
-  for (let x = -16; x <= 16; x += 2.1) {
-    for (let z = -16; z <= 3; z += 2.1) {
-      if (z > -6 && Math.abs(x) < 9.5) continue; // keep the foreground clear so the robots read first
-      if (Math.hypot(x + 5, z + 1) < 2.6 || Math.hypot(x - 5, z + 1) < 2.6) continue; // humanoid + arm stations
-      trees.push({
-        x: x + (rng() - 0.5) * 1.1,
-        z: z + (rng() - 0.5) * 1.1,
-        k: 0.08 + rng() * 0.06,
-        max: 0.8 + rng() * 0.6,
-        delay: rng() * 2.5,
-        spin: rng() * Math.PI,
-      });
-    }
-  }
-  const trunkGeo = new THREE.BoxGeometry(0.9, 1, 0.6).translate(0, 0.5, 0);
-  const crownGeo = new THREE.BoxGeometry(0.92, 0.06, 0.04);
-  const trunks = new THREE.InstancedMesh(trunkGeo, new THREE.MeshStandardMaterial({ color: '#0a1a1c', metalness: 0.6, roughness: 0.45 }), trees.length);
-  const crowns = new THREE.InstancedMesh(
-    crownGeo,
-    new THREE.MeshBasicMaterial({ color: '#00e5a0' }),
-    trees.length
-  );
-  scene.add(trunks, crowns);
   const tmp = new THREE.Object3D();
-  const col = new THREE.Color();
+  void tmp;
 
-  function layoutTrees(year) {
-    trees.forEach((t, i) => {
-      const age = Math.max(0, year - t.delay);
-      const g = t.max * (1 - Math.exp(-t.k * 1.6 * age)); // racks power up and rise in sequence
-      const h = 0.05 + g * 3.4;
-      const face = Math.round(t.spin / (Math.PI / 2)) * (Math.PI / 2) * 0.15;
-      tmp.position.set(t.x, 0, t.z);
-      tmp.rotation.set(0, face, 0);
-      tmp.scale.set(1, h, 1);
-      tmp.updateMatrix();
-      trunks.setMatrixAt(i, tmp.matrix);
-      tmp.position.set(t.x, h * (0.35 + (i % 3) * 0.2), t.z + 0.31);
-      tmp.scale.set(1, 1, 1);
-      tmp.updateMatrix();
-      crowns.setMatrixAt(i, tmp.matrix);
-      col.setHSL(i % 5 === 0 ? 0.08 : 0.44, 0.9, 0.12 + g * 0.42);
-      crowns.setColorAt(i, col);
-    });
-    trunks.instanceMatrix.needsUpdate = true;
-    crowns.instanceMatrix.needsUpdate = true;
-    if (crowns.instanceColor) crowns.instanceColor.needsUpdate = true;
-  }
-
-
-  // Real, permissively licensed models (see public/models/CREDITS.md).
+  // Real, permissively licensed models (see public/NOTICE.txt).
   // Loaded lazily so the rest of the page paints first. No box or stick stand-ins.
   const robots = { g1: null, go2: null, panda: null };
   const holders = {
@@ -112,42 +67,75 @@ export function initHero(canvas, { onYear, onShow } = {}) {
   holders.go2.position.set(0, 0, -2);
   holders.panda.position.set(5, 0, -1);
   holders.panda.rotation.y = Math.PI / 2;
+  Object.values(holders).forEach((g) => g.scale.setScalar(1.3));
   scene.add(holders.g1, holders.go2, holders.panda);
 
-  // a small part + tray the Panda can move (geometry, not a stick figure)
-  const tray = new THREE.Mesh(
-    new THREE.BoxGeometry(0.62, 0.08, 0.5).translate(0, 0.04, 0),
-    new THREE.MeshStandardMaterial({ color: '#16323a', metalness: 0.4, roughness: 0.5 })
-  );
-  tray.position.set(-0.55, 0, 0.45);
+  // a sample plate and a vial the arm moves (machined shapes, not figures)
+  const tray = new THREE.Group();
+  const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.36, 0.05, 48), new THREE.MeshStandardMaterial({ color: '#10282c', metalness: 0.85, roughness: 0.3 }));
+  plate.position.y = 0.025;
+  const rimR = new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.012, 8, 64), new THREE.MeshBasicMaterial({ color: '#00ffb0' }));
+  rimR.rotation.x = Math.PI / 2; rimR.position.y = 0.052;
+  tray.add(plate, rimR);
+  tray.position.set(-0.96, 0, 0.79);
+  tray.scale.setScalar(1.7);
   holders.panda.add(tray);
   const part = new THREE.Mesh(
-    new THREE.BoxGeometry(0.08, 0.08, 0.08).translate(0, 0.04, 0),
-    new THREE.MeshStandardMaterial({ color: '#ffb547', emissive: '#5a3200', roughness: 0.4 })
+    new THREE.CapsuleGeometry(0.035, 0.1, 6, 16).translate(0, 0.085, 0),
+    new THREE.MeshStandardMaterial({ color: '#ffb547', emissive: '#7a4300', emissiveIntensity: 0.8, roughness: 0.25, metalness: 0.2 })
   );
-  part.position.set(0.45, 0, 0.2);
+  part.position.set(0.79, 0, 0.35);
+  part.scale.setScalar(1.7);
   holders.panda.add(part);
 
-  const base = import.meta.env.BASE_URL + 'models/';
   const jobs = [
-    ['g1', 'unitree_g1.glb', 2.6],
-    ['go2', 'unitree_go2.glb', 2.3],
-    ['panda', 'franka_panda.glb', 2.2],
+    ['g1', 'unitree_g1.glb', 3.4],
+    ['go2', 'unitree_go2.glb', 1.3],
+    ['panda', 'franka_panda.glb', 3.3],
   ];
-  Promise.all(jobs.map(async ([id, file, scale]) => {
-    const bot = await loadRobot(base + file);
-    bot.root.scale.setScalar(scale);
-    bot.sitOnGround();
+  Promise.all(jobs.map(async ([id, file, h]) => {
+    const bot = await loadRobot(file);
+    bot.fit(h);
     holders[id].add(bot.root);
     robots[id] = bot;
-  })).catch((err) => {
+  })).then(() => loadBackdrop()).catch((err) => {
     console.warn('Hero models failed to load; leaving the lab empty rather than drawing stand-in figures.', err);
   });
 
+  // A hall of real models behind the three stars: they rise out of the floor in sequence.
+  const backdrop = [];
+  const BG = [['lo-unitree_h1.glb', 3.2], ['lo-kinova_gen3.glb', 2.7], ['lo-booster_t1.glb', 2.6], ['lo-unitree_go1.glb', 1.2], ['lo-pal_talos.glb', 3.4],
+    ['lo-xarm7.glb', 2.5], ['lo-kuka_iiwa14.glb', 2.9], ['lo-unitree_g1.glb', 2.7], ['lo-so_arm100.glb', 1.7], ['lo-unitree_z1.glb', 1.5]];
+  async function loadBackdrop() {
+    const slots = [];
+    for (let row = 0; row < 3; row++) {
+      for (let x = -17; x <= 17; x += 3.4) {
+        const z = -6.5 - row * 4.2;
+        if (Math.abs(x) < 8 && row === 0) continue; // keep the stage clear
+        slots.push({ x: x + (rng() - 0.5) * 1.2 + (row % 2) * 1.5, z: z + (rng() - 0.5) * 1.1 });
+      }
+    }
+    const take = small ? 8 : 20;
+    for (let i = 0; i < Math.min(take, slots.length); i++) {
+      const [file, h] = BG[i % BG.length];
+      const bot = await loadRobot(file);
+      bot.fit(h);
+      const holder = new THREE.Group();
+      const pivot = new THREE.Group();
+      pivot.rotation.y = Math.PI / 2;
+      pivot.add(bot.root);
+      holder.add(pivot);
+      holder.position.set(slots[i].x, -h - 0.5, slots[i].z);
+      holder.rotation.y = -slots[i].x * 0.03;
+      scene.add(holder);
+      backdrop.push({ holder, h, delay: i * 0.18 + 1.2 });
+    }
+  }
+
   const SHOW = [
-    { name: 'UNITREE G1', cls: 'OPEN MODEL · WAVE', look: new THREE.Vector3(-5, 1.6, -1), cam: new THREE.Vector3(-3.8, 2.4, 6.2), id: 'g1' },
-    { name: 'UNITREE GO2', cls: 'OPEN MODEL · TROT', look: new THREE.Vector3(0, 0.8, -2), cam: new THREE.Vector3(1.2, 2.0, 5.8), id: 'go2' },
-    { name: 'FRANKA PANDA', cls: 'OPEN MODEL · REACH', look: new THREE.Vector3(5, 1.4, -1), cam: new THREE.Vector3(5.6, 2.4, 6.2), id: 'panda' },
+    { name: 'HUMANOID', cls: 'OPEN MODEL · WAVE', look: new THREE.Vector3(-5, 2.0, -1), cam: new THREE.Vector3(-3.8, 2.4, 6.2), id: 'g1' },
+    { name: 'QUADRUPED', cls: 'OPEN MODEL · TROT', look: new THREE.Vector3(0, 0.9, -2), cam: new THREE.Vector3(1.2, 2.0, 5.8), id: 'go2' },
+    { name: 'ARM', cls: 'OPEN MODEL · REACH', look: new THREE.Vector3(5, 1.8, -1), cam: new THREE.Vector3(5.6, 2.4, 6.2), id: 'panda' },
   ];
   let showIdx = -1;
   const camTarget = new THREE.Vector3(0, 1.6, -3);
@@ -207,7 +195,7 @@ export function initHero(canvas, { onYear, onShow } = {}) {
 
   const clock = new THREE.Clock();
   let t0 = performance.now();
-  let t = 0, lastYear = -1, scrollP = 0, fpsAcc = 0, fpsN = 0;
+  let t = 0, scrollP = 0, fpsAcc = 0, fpsN = 0;
   const api = {
     setScroll: (p) => (scrollP = p),
     start: () => { t0 = performance.now(); camera.position.set(0, 10, 28); },
@@ -219,10 +207,6 @@ export function initHero(canvas, { onYear, onShow } = {}) {
     const dt = Math.min(clock.getDelta(), 0.05);
     t += reduce ? 0 : dt;
     const real = (performance.now() - t0) / 1000;
-    const year = reduce ? 12 : Math.min(15, real * 1.1 + scrollP * 15);
-    const yi = Math.floor(year);
-    if (yi !== lastYear) { lastYear = yi; onYear?.(yi); }
-    layoutTrees(year);
 
     // Go2 walks a loop and trots
     const a = t * 0.35;
@@ -248,6 +232,11 @@ export function initHero(canvas, { onYear, onShow } = {}) {
       robots.go2.pose('home', reduce ? {} : ext(0));
     }
 
+    for (const b of backdrop) {
+      const g = reduce ? 1 : Math.min(1, Math.max(0, (real - b.delay) / 1.3));
+      const e = 1 - Math.pow(1 - g, 3);
+      b.holder.position.y = -(b.h + 0.5) * (1 - e);
+    }
     const rr = (t * 0.9) % 1;
     ring.position.x = px; ring.position.z = pz;
     ring.scale.setScalar(0.5 + rr * 7);
@@ -289,9 +278,9 @@ export function initHero(canvas, { onYear, onShow } = {}) {
         finger_joint1: grip, finger_joint2: grip,
       });
       const carried = c > 0.3 && c < 0.78;
-      if (carried) part.position.set(-0.15, 0.55 + Math.sin(c * 6) * 0.02, 0.15);
-      else if (c >= 0.78) part.position.set(tray.position.x, 0.1, tray.position.z);
-      else part.position.set(0.45, 0, 0.2);
+      if (carried) part.position.set(-0.26, 0.96 + Math.sin(c * 6) * 0.03, 0.26);
+      else if (c >= 0.78) part.position.set(tray.position.x, 0.17, tray.position.z);
+      else part.position.set(0.79, 0, 0.35);
     }
 
     const idx = reduce ? 1 : Math.floor(real / 5.5) % SHOW.length;

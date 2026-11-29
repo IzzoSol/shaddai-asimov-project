@@ -8,7 +8,7 @@ export function shouldPlayIntro() {
   const force = new URLSearchParams(location.search).has('intro');
   if (force) return true;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  if (location.hash && location.hash !== '#top') return false;
+  if (location.hash && !['#top', '#', '#/'].includes(location.hash)) return false;
   try { return !sessionStorage.getItem('asimov-intro'); } catch { return true; }
 }
 

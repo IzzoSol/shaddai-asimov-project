@@ -9,18 +9,11 @@ export const assetUrl = (p) => {
 };
 const byCat = Object.fromEntries(data.categories.map((c) => [c.id, c]));
 const catalog = Object.fromEntries(tools.map((t) => [t.name, t]));
-const ICON = {
-  humanoids: '<rect x="30" y="22" width="40" height="56" rx="8"/><rect x="42" y="34" width="16" height="10" rx="2"/><path d="M38 62h24"/>',
-  quadrupeds: '<rect x="22" y="38" width="56" height="24" rx="6"/><rect x="20" y="62" width="10" height="18" rx="2"/><rect x="36" y="62" width="10" height="18" rx="2"/><rect x="54" y="62" width="10" height="18" rx="2"/><rect x="70" y="62" width="10" height="18" rx="2"/>',
-  arms: '<rect x="18" y="70" width="36" height="14" rx="3"/><rect x="44" y="28" width="14" height="48" rx="3"/><rect x="56" y="22" width="28" height="12" rx="3"/>',
-  sim: '<path d="M14 70 50 86l36-16-36-16z"/><path d="M14 54 50 70l36-16M50 22l36 16-36 16-36-16z"/>',
-  nvidia: '<rect x="26" y="26" width="48" height="48" rx="6"/><path d="M38 26V14M50 26V14M62 26V14M38 86V74M50 86V74M62 86V74M26 38H14M26 50H14M26 62H14M86 38H74M86 50H74M86 62H74"/><rect x="40" y="40" width="20" height="20"/>',
-  cad: '<path d="M50 14 22 30v36l28 16 28-16V30z"/><path d="M22 30l28 16 28-16M50 46v36"/>',
-  health: '<path d="M30 14c14 6 22 20 20 38s-2 28 6 34M30 14v10"/><circle cx="56" cy="86" r="5"/><path d="M62 60h18"/>',
-  sap: '<rect x="18" y="18" width="64" height="64" rx="8" stroke-dasharray="6 6"/><path d="M50 38v24M38 50h24"/>',
-  forest: '<path d="M50 14 30 46h12L26 72h48L58 46h12z"/><path d="M50 72v16"/>',
+// real-model renders (see tools/thumbs.html) stand in when a project has no picture of its own
+export const thumbFor = (p) => {
+  const n = [...String(p.id)].reduce((a, c) => a + c.charCodeAt(0), 0);
+  return assetUrl(`media/cat-${p.category}-${n % 2 ? 'a' : 'b'}.jpg`);
 };
-export const icon = (cat) => `<svg class="pic" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICON[cat] || ''}</svg>`;
 const st = (k) => data.statuses[k] || { label: k, tone: '' };
 
 export function resolve(p) {
@@ -41,7 +34,7 @@ export const getProject = (id) => projects.find((p) => p.id === id);
 function media(p) {
   return p.image
     ? `<img src="${esc(assetUrl(p.image))}" alt="${esc(p.alt || p.title)}" loading="lazy" />`
-    : `<div class="ph">${icon(p.category)}</div>`;
+    : `<img class="thumb" src="${esc(thumbFor(p))}" alt="" loading="lazy" />`;
 }
 
 export function cardHTML(p) {
@@ -72,11 +65,10 @@ export function detailHTML(p) {
   if (p.upstream && !links.some((l) => l.url === p.upstream)) links.unshift({ label: `Upstream: ${p.catalog}`, url: p.upstream });
   const related = projects.filter((x) => x.category === p.category && x.id !== p.id).slice(0, 3);
   return `
-    <button class="detail-close shui-btn ghost sm" type="button" data-close>← Back to projects</button>
+    <button class="detail-close shui-btn ghost sm" type="button" data-close>← Back</button>
     <div class="detail-grid">
       <div class="detail-media">
         <div class="detail-frame">${media(p)}</div>
-        ${p.credit ? `<p class="credit">Credit: ${esc(p.credit)}</p>` : ''}
         ${p.run ? `<pre class="term"><code>${esc(p.run)}</code></pre>` : ''}
       </div>
       <div class="detail-copy">

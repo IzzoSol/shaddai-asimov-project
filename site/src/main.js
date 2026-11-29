@@ -4,11 +4,12 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { modules, roadmap } from './data/modules.js';
 import { tools } from './data/catalog.js';
-import { projects, categories, cardHTML, addCardHTML, detailHTML, getProject, icon, assetUrl } from './projects.js';
+import { projects, categories, cardHTML, detailHTML, getProject, assetUrl, thumbFor } from './projects.js';
 import { shouldPlayIntro, playIntro } from './intro.js';
 import { SPECIES, height, crown, carbonT } from './data/species.js';
 
 gsap.registerPlugin(ScrollTrigger);
+gsap.ticker.lagSmoothing(0);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!reduce) document.documentElement.classList.add('motion');
 const $ = (s, r = document) => r.querySelector(s);
@@ -67,15 +68,14 @@ reelDlg.addEventListener('close', () => reelVid.pause());
 const chapTrack = $('#chap-track');
 chapTrack.innerHTML = categories.map((c, i) => {
   const list = projects.filter((p) => p.category === c.id);
-  const img = list.find((p) => p.image);
   return `
   <article class="chap" data-cat="${c.id}">
-    <div class="chap-media">${img ? `<img src="${esc(assetUrl(img.image))}" alt="" loading="lazy" />` : `<div class="ph">${icon(c.id)}</div>`}</div>
+    <div class="chap-media"><img src="${esc(assetUrl(`media/cat-${c.id}-a.jpg`))}" alt="" loading="lazy" /></div>
     <div class="chap-body">
       <span class="chap-n">${String(i + 1).padStart(2, '0')}</span>
       <h3>${esc(c.label)}</h3>
       <p>${esc(c.blurb)}</p>
-      <footer><span class="shui-badge">${list.length} ${list.length === 1 ? 'project' : 'projects'}</span><a class="shui-btn soft sm" href="#projects" data-tab-link="${c.id}">Open ${esc(c.label)} →</a></footer>
+      <footer><span class="shui-badge">${list.length} ${list.length === 1 ? 'project' : 'projects'}</span><a class="shui-btn soft sm" href="#/c/${c.id}">Open ${esc(c.label)} →</a></footer>
     </div>
   </article>`;
 }).join('');
@@ -92,16 +92,6 @@ if (!reduce && wide.matches) {
   document.documentElement.classList.add('chap-stack');
 }
 
-// ── topbar ──
-const bar = $('#topbar');
-ScrollTrigger.create({ start: 60, onUpdate: (s) => bar.classList.toggle('solid', s.scroll() > 60) });
-const navLinks = [...document.querySelectorAll('.navrail a')];
-navLinks.forEach((a) => {
-  const sec = $(a.getAttribute('href'));
-  if (!sec) return;
-  ScrollTrigger.create({ trigger: sec, start: 'top 45%', end: 'bottom 45%', onToggle: (s) => s.isActive && navLinks.forEach((l) => l.classList.toggle('on', l === a)) });
-});
-
 // ── repo map ──
 $('#module-grid').innerHTML = modules.map((m, i) => `
   <article class="module reveal" data-tone="${m.tone}">
@@ -111,7 +101,7 @@ $('#module-grid').innerHTML = modules.map((m, i) => `
     <p>${esc(m.blurb)}</p>
     <code>${esc(m.path)}</code>
     <footer>
-      ${m.tab ? `<a class="shui-btn soft sm" href="#projects" data-tab-link="${m.tab}">Open tab</a>` : m.href?.startsWith('#') ? `<a class="shui-btn soft sm" href="${m.href}">Open section</a>` : ''}
+      ${m.tab ? `<a class="shui-btn soft sm" href="#/c/${m.tab}">Open page</a>` : m.href?.startsWith('#') ? `<a class="shui-btn soft sm" href="${m.href}">Open page</a>` : ''}
       ${m.ext ? `<a class="shui-btn ghost sm" href="${m.ext}" target="_blank" rel="noopener">Source ↗</a>` : ''}
     </footer>
   </article>`).join('');
@@ -163,6 +153,8 @@ $('#timeline').innerHTML = roadmap.map((r) => `
   </li>`).join('');
 
 
+// non-home pages animate on entry instead of on scroll
+document.querySelectorAll('.view:not(#view-home) .reveal').forEach((e) => e.classList.remove('reveal'));
 // ── scroll reveals + counters ──
 if (!reduce) {
   ScrollTrigger.batch('.reveal', {
@@ -177,7 +169,6 @@ if (!reduce) {
   });
   gsap.to('.marquee-track', { xPercent: -50, duration: 28, ease: 'none', repeat: -1 });
   gsap.utils.toArray('.frame img').forEach((img) => gsap.fromTo(img, { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: img, scrub: true } }));
-  gsap.fromTo('.timeline', { '--fill': '0%' }, { '--fill': '100%', ease: 'none', scrollTrigger: { trigger: '.timeline', start: 'top 70%', end: 'bottom 60%', scrub: true } });
 } else {
   document.documentElement.classList.add('reduced');
 }
@@ -231,62 +222,188 @@ if (sel && yrs && cnt) {
   window.drawTwin = drawTwin;
 }
 
-// ── projects: tabs, grid, per-project pages ──
-const tabsEl = $('#proj-tabs'), gridEl = $('#project-grid'), blurbEl = $('#cat-blurb');
-const TABS = [{ id: 'all', label: 'All projects', blurb: `${projects.length} projects across ${categories.length} areas. Filter with the tabs, or open a card for its page.` }, ...categories];
-let tab = 'all';
-tabsEl.innerHTML = TABS.map((t) => `<button role="tab" data-tab="${t.id}" aria-selected="${t.id === 'all'}">${esc(t.label)}${t.id === 'all' ? '' : `<small>${projects.filter((p) => p.category === t.id).length}</small>`}</button>`).join('');
 
-function setTab(id, { scroll = false } = {}) {
-  if (!TABS.some((t) => t.id === id)) id = 'all';
-  tab = id;
-  [...tabsEl.children].forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === id)));
-  const list = id === 'all' ? projects : projects.filter((p) => p.category === id);
-  blurbEl.textContent = TABS.find((t) => t.id === id).blurb;
-  gridEl.innerHTML = list.map(cardHTML).join('') + (id === 'all' ? addCardHTML() : '');
-  document.querySelectorAll('.panel').forEach((p) => (p.hidden = p.dataset.cat !== id));
-  if (id === 'humanoids') import('./bom.js').then((m) => m.initBom());
-  if (id === 'forest') window.drawTwin?.();
-  if (!reduce) gsap.from(gridEl.children, { y: 16, opacity: 0, duration: 0.45, stagger: 0.035, ease: 'power2.out', overwrite: true, clearProps: 'all' });
-  if (scroll) $('#projects').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-  ScrollTrigger.refresh();
-}
-tabsEl.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { history.replaceState(null, '', `#tab=${b.dataset.tab}`); setTab(b.dataset.tab); } });
+// ═════════════ pages: one route per area, a cinematic header on each ═════════════
+const PAGES = [
+  ...categories.map((c) => ({ id: c.id, view: 'cat', hash: `#/c/${c.id}`, label: c.label, blurb: c.blurb, stage: c.id, count: projects.filter((p) => p.category === c.id).length })),
+  { id: 'catalog', view: 'catalog', hash: '#/catalog', label: 'Catalog', blurb: 'Open-source robotics projects we can build on, each with its license.', stage: 'catalog' },
+  { id: 'repo-map', view: 'repo-map', hash: '#/repo-map', label: 'Repo map', blurb: 'Every folder you can open and run, with an honest status.', stage: 'repomap' },
+  { id: 'roadmap', view: 'roadmap', hash: '#/roadmap', label: 'Roadmap', blurb: 'Done means merged. No dates until we can keep them.', stage: 'roadmap' },
+];
+const pageById = Object.fromEntries(PAGES.map((p) => [p.id, p]));
+const numOf = (p) => String(PAGES.indexOf(p) + 1).padStart(2, '0');
+
+// area rail on every page + next-page card + full-screen menu
+const railHTML = (cur) => PAGES.map((p) => `<a href="${p.hash}" data-page="${p.id}" ${p.id === cur ? 'aria-current="page"' : ''}>${esc(p.label)}</a>`).join('');
+const nextHTML = (cur) => { const p = PAGES[(PAGES.indexOf(pageById[cur]) + 1) % PAGES.length]; return `<a href="${p.hash}"><span>Next page · ${numOf(p)}</span><b>${esc(p.label)}</b><i>→</i></a>`; };
+const menuGrid = $('#menu-grid');
+menuGrid.innerHTML = PAGES.map((p) => `
+  <a class="menu-item" href="${p.hash}" data-page="${p.id}">
+    <span class="mi-n">${numOf(p)}</span>
+    <b>${esc(p.label)}</b>
+    <p>${esc(p.blurb)}</p>
+    ${p.count != null ? `<small>${p.count} ${p.count === 1 ? 'project' : 'projects'}</small>` : ''}
+  </a>`).join('');
+const menu = $('#menu');
+const openMenu = () => { menu.hidden = false; document.body.classList.add('menu-open'); if (!reduce) gsap.fromTo('.menu-item', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.03, ease: 'power3.out' }); $('.menu-close').focus(); };
+const closeMenu = () => { menu.hidden = true; document.body.classList.remove('menu-open'); };
+$('#menu-open').addEventListener('click', openMenu);
 document.addEventListener('click', (e) => {
-  const a = e.target.closest('[data-tab-link]');
-  if (!a) return;
-  e.preventDefault();
-  history.replaceState(null, '', `#tab=${a.dataset.tabLink}`);
-  setTab(a.dataset.tabLink, { scroll: true });
+  const a = e.target.closest('[data-action]');
+  if (a?.dataset.action === 'menu') openMenu();
+  if (a?.dataset.action === 'menu-close') closeMenu();
+  if (e.target.closest('.menu-item') || e.target.closest('.brand')) closeMenu();
 });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) closeMenu(); });
 
-const detail = $('#detail'), detailInner = $('#detail-inner');
-let lastY = null, curCat = 'all';
-function route() {
-  const h = decodeURIComponent(location.hash);
-  const m = h.match(/^#\/p\/(.+)$/);
-  const p = m && getProject(m[1]);
-  if (p) {
-    if (detail.hidden) lastY = scrollY;
-    curCat = p.category;
-    detailInner.innerHTML = detailHTML(p);
-    detail.hidden = false; detail.scrollTop = 0;
-    document.body.classList.add('detail-open');
-    document.title = `${p.title} · Asimov hub`;
-  } else {
-    if (!detail.hidden) {
-      detail.hidden = true; document.body.classList.remove('detail-open');
-      document.title = 'Asimov — the open robotics hub · S.A.P.';
-      scrollTo(0, lastY);
-    }
-    const t = h.match(/^#tab=(.+)$/);
-    if (t && t[1] !== tab) setTab(t[1]);
+const bar = $('#topbar');
+ScrollTrigger.create({ start: 60, onUpdate: (s) => bar.classList.toggle('solid', s.scroll() > 60) });
+
+// the home triggers (pinned chapters, counters, parallax) sleep while another page is open
+const homeST = ScrollTrigger.getAll().filter((s) => s.vars.start !== 60);
+const views = Object.fromEntries([...document.querySelectorAll('.view')].map((v) => [v.dataset.view, v]));
+const wipe = $('#wipe');
+let stage = null, curView = null, curPage = null, timelineST = null, lastY = 0;
+
+function statusBadges(list) {
+  const tally = {};
+  list.forEach((p) => { tally[p.status] = (tally[p.status] || 0) + 1; });
+  return Object.entries(tally).map(([k, n]) => `<span class="shui-badge">${n} ${esc(k.replace(/-/g, ' '))}</span>`).join('');
+}
+
+async function mountPageStage(view, id) {
+  stage?.dispose?.(); stage = null;
+  const old = $('.stage-canvas', view);
+  if (!old) return;
+  const fresh = old.cloneNode(false);
+  old.replaceWith(fresh); // a lost WebGL context cannot be reused
+  try {
+    const { mountStage } = await import('./stage.js');
+    if (curView !== view.dataset.view) return;
+    stage = await mountStage(fresh, id);
+  } catch (err) {
+    console.warn('stage unavailable', err);
+    view.classList.add('no-webgl');
   }
 }
+
+function fillPage(page) {
+  const view = views[page.view];
+  view.querySelectorAll('.areanav').forEach((n) => (n.innerHTML = railHTML(page.id)));
+  const nx = view.querySelector('.pnext'); if (nx) nx.innerHTML = nextHTML(page.id);
+  if (page.view === 'cat') {
+    const list = projects.filter((p) => p.category === page.id);
+    $('#ph-eyebrow').textContent = `Area ${numOf(page)} of ${String(categories.length).padStart(2, '0')}`;
+    $('#ph-title').textContent = page.label;
+    $('#ph-blurb').textContent = page.blurb;
+    $('#ph-meta').innerHTML = `<span class="shui-badge">${list.length} ${list.length === 1 ? 'project' : 'projects'}</span>${statusBadges(list)}`;
+    $('#project-grid').innerHTML = list.map(cardHTML).join('');
+    document.querySelectorAll('.panel').forEach((p) => (p.hidden = p.dataset.cat !== page.id));
+    if (page.id === 'humanoids') import('./bom.js').then((m) => m.initBom());
+    if (page.id === 'forest') window.drawTwin?.();
+  }
+  view.querySelector('.phead').dataset.stage = page.stage;
+}
+
+function enterAnimation(view) {
+  if (reduce) return;
+  gsap.from(view.querySelectorAll('.phead-copy > *'), { y: 26, opacity: 0, duration: 0.8, stagger: 0.09, ease: 'expo.out', delay: 0.1 });
+  gsap.from(view.querySelectorAll('.areanav a'), { y: 10, opacity: 0, duration: 0.4, stagger: 0.02, ease: 'power2.out', delay: 0.3 });
+  const items = [...view.querySelectorAll('.pcard, .module, .tl, .tool')].slice(0, 36);
+  gsap.from(items, { y: 22, opacity: 0, duration: 0.5, stagger: 0.03, ease: 'power2.out', delay: 0.35, clearProps: 'all' });
+}
+
+function setActiveNav(id) {
+  document.querySelectorAll('.navrail a').forEach((a) => a.classList.toggle('on', a.dataset.route === id));
+}
+
+function showHome() {
+  document.title = 'Asimov — the open robotics hub · S.A.P.';
+  setActiveNav(null);
+  homeST.forEach((s) => s.enable(false));
+  ScrollTrigger.refresh();
+  hero?.resume?.();
+}
+
+function swap(next, page) {
+  const leavingHome = curView === 'home' || curView === null;
+  Object.entries(views).forEach(([k, v]) => { v.hidden = k !== next; });
+  if (leavingHome && next !== 'home') { homeST.forEach((s) => s.disable(false)); hero?.pause?.(); }
+  curView = next; curPage = page?.id || null;
+  scrollTo({ top: 0, behavior: 'instant' });
+  if (next === 'home') {
+    stage?.dispose?.(); stage = null;
+    showHome();
+  } else {
+    fillPage(page);
+    document.title = `${page.label} · Asimov hub`;
+    setActiveNav(page.id);
+    mountPageStage(views[next], page.stage);
+    if (page.view === 'roadmap') {
+      timelineST?.kill();
+      if (!reduce) timelineST = ScrollTrigger.create({ trigger: '.timeline', start: 'top 70%', end: 'bottom 60%', scrub: true, onUpdate: (s) => $('.timeline').style.setProperty('--fill', `${s.progress * 100}%`) });
+    }
+    ScrollTrigger.refresh();
+    enterAnimation(views[next]);
+  }
+}
+
+let navSeq = 0;
+async function transition(next, page) {
+  if (!curView || reduce) { swap(next, page); return; }
+  const my = ++navSeq;
+  // Web Animations run on the compositor, so the wipe stays smooth while WebGL warms up
+  wipe.style.pointerEvents = 'all';
+  await wipe.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }], { duration: 360, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' }).finished;
+  if (my === navSeq) swap(next, page);
+  await wipe.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], { duration: 480, delay: 60, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' }).finished;
+  if (my === navSeq) wipe.style.pointerEvents = 'none';
+}
+
+const detail = $('#detail'), detailInner = $('#detail-inner');
+let openProject = null;
+function parse() {
+  let h = decodeURIComponent(location.hash || '');
+  // older links
+  const tab = h.match(/^#tab=(.+)$/); if (tab) h = tab[1] === 'all' ? '#/' : `#/c/${tab[1]}`;
+  if (h === '#catalog') h = '#/catalog'; if (h === '#repomap') h = '#/repo-map'; if (h === '#roadmap') h = '#/roadmap';
+  if (h === '' || h === '#' || h === '#top' || h === '#/') return { view: 'home' };
+  const p = h.match(/^#\/p\/(.+)$/); const proj = p && getProject(p[1]);
+  if (proj) return { project: proj, page: pageById[proj.category] };
+  const c = h.match(/^#\/c\/(.+)$/);
+  if (c && pageById[c[1]]?.view === 'cat') return { page: pageById[c[1]] };
+  const flat = h.match(/^#\/(catalog|repo-map|roadmap)$/);
+  if (flat) return { page: pageById[flat[1]] };
+  return { view: 'home' };
+}
+
+function route() {
+  const r = parse();
+  closeMenu();
+  const wantView = r.page ? r.page.view : 'home';
+  const same = wantView === curView && (wantView === 'home' || r.page.id === curPage);
+  if (!same) {
+    if (r.project) swap(wantView, r.page); // deep link: no wipe under the dialog
+    else transition(wantView, r.page);
+  }
+  if (r.project) {
+    if (detail.hidden) lastY = scrollY;
+    detailInner.innerHTML = detailHTML(r.project);
+    detail.hidden = false; detail.scrollTop = 0;
+    document.body.classList.add('detail-open');
+    document.title = `${r.project.title} · Asimov hub`;
+    openProject = r.project;
+    return;
+  }
+  if (!detail.hidden) {
+    detail.hidden = true; document.body.classList.remove('detail-open');
+    if (same) scrollTo({ top: lastY, behavior: 'instant' });
+  }
+  openProject = null;
+}
 detail.addEventListener('click', (e) => {
-  if (e.target.closest('[data-close]') || e.target === detail) { location.hash = `#tab=${curCat}`; }
+  if (e.target.closest('[data-close]') || e.target === detail) location.hash = openProject ? pageById[openProject.category].hash : '#/';
 });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !detail.hidden) $('[data-close]', detail)?.click(); });
 addEventListener('hashchange', route);
-setTab((location.hash.match(/^#tab=(.+)$/) || [])[1] || 'all');
 route();

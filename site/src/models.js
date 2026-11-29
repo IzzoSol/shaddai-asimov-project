@@ -2,15 +2,23 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 
-// Load a Menagerie-derived, meshopt-compressed GLB and expose a joint poser.
-// Joints live on node.userData.mujoco_joints (glTF extras). Hinge/slide
-// offsets are applied from each node's rest pose, about the joint axis.
+// Loads a meshopt-compressed GLB and exposes a joint poser.
+// Joints live on node.userData.mujoco_joints (glTF extras). Hinge/slide values are
+// applied from each node's rest pose about the joint axis. One download per file;
+// every loadRobot() call returns an independent clone that shares geometry.
 const loader = new GLTFLoader();
 loader.setMeshoptDecoder(MeshoptDecoder);
 
-export async function loadRobot(url) {
-  const gltf = await loader.loadAsync(url);
-  const root = gltf.scene;
+export const modelUrl = (file) => `${import.meta.env.BASE_URL}models/${file}`;
+const cache = new Map();
+const gltfOf = (file) => {
+  if (!cache.has(file)) cache.set(file, loader.loadAsync(modelUrl(file)));
+  return cache.get(file);
+};
+
+export async function loadRobot(file) {
+  const gltf = await gltfOf(file);
+  const root = gltf.scene.clone(true);
   const tmpAxis = new THREE.Vector3();
 
   let meta = null;
@@ -22,44 +30,35 @@ export async function loadRobot(url) {
     if (!Array.isArray(list)) return;
     for (const j of list) {
       if (j.type !== 'hinge' && j.type !== 'slide') continue;
-      if (!o.userData._restQuat) {
-        o.userData._restQuat = o.quaternion.clone();
-        o.userData._restPos = o.position.clone();
-      }
-      joints.push({ obj: o, ...j });
+      joints.push({ obj: o, rq: o.quaternion.clone(), rp: o.position.clone(), ...j });
     }
   });
 
   const qpos0 = (meta?.qpos0 || []).slice();
   const keys = Object.fromEntries((meta?.keyframes || []).map((k) => [k.name, k.qpos]));
+  const home = (keys.home || keys.stand || keys.hover || qpos0).slice();
 
   function apply(qpos) {
     if (!qpos) return;
     for (const j of joints) {
       const v = qpos[j.qposadr];
       if (v == null) continue;
+      tmpAxis.set(j.axis[0], j.axis[1], j.axis[2]);
       if (j.type === 'hinge') {
-        j.obj.quaternion.copy(j.obj.userData._restQuat);
-        tmpAxis.set(j.axis[0], j.axis[1], j.axis[2]);
+        j.obj.quaternion.copy(j.rq);
         j.obj.rotateOnAxis(tmpAxis, v);
       } else {
-        j.obj.position.copy(j.obj.userData._restPos);
-        tmpAxis.set(j.axis[0], j.axis[1], j.axis[2]);
-        j.obj.position.addScaledVector(tmpAxis, v);
+        j.obj.position.copy(j.rp).addScaledVector(tmpAxis, v);
       }
     }
   }
+  apply(home);
 
-  // start in the author's home/stand pose when one exists
-  apply(keys.home || keys.stand || qpos0);
-
-  function byName(name) {
-    return joints.find((j) => j.name === name);
-  }
+  const byName = (name) => joints.find((j) => j.name === name);
 
   // copy a key pose, then write named hinge/slide values (absolute radians / metres)
   function pose(base, overrides) {
-    const q = (typeof base === 'string' ? keys[base] : base)?.slice() || qpos0.slice();
+    const q = (typeof base === 'string' ? keys[base] : base)?.slice() || home.slice();
     for (const [name, val] of Object.entries(overrides || {})) {
       const j = byName(name);
       if (j && j.qposadr != null) q[j.qposadr] = val;
@@ -68,11 +67,18 @@ export async function loadRobot(url) {
     return q;
   }
 
-  function sitOnGround() {
+  // scale to a target height, stand on y=0, centre on x/z
+  function fit(height) {
     root.updateWorldMatrix(true, true);
-    const box = new THREE.Box3().setFromObject(root);
-    if (Number.isFinite(box.min.y)) root.position.y -= box.min.y;
+    let b = new THREE.Box3().setFromObject(root);
+    root.scale.setScalar(height / Math.max(1e-6, b.max.y - b.min.y));
+    root.updateWorldMatrix(true, true);
+    b = new THREE.Box3().setFromObject(root);
+    root.position.x -= (b.min.x + b.max.x) / 2;
+    root.position.z -= (b.min.z + b.max.z) / 2;
+    root.position.y -= b.min.y;
+    return root.scale.x;
   }
 
-  return { root, joints, keys, qpos0, apply, pose, byName, sitOnGround };
+  return { root, joints, keys, qpos0, home, apply, pose, byName, fit };
 }

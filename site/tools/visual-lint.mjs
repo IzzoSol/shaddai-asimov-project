@@ -6,8 +6,8 @@
 //
 // The linter reads only the page contract (window.SHADDAI: ready, views, showView). The site
 // itself is not a dashboard, so this runner supplies the contract in the headless page only:
-// it wraps each section in a `<name>View` element and maps showView to the site's real
-// navigation (tabs, the project page route). Nothing in the shipped site changes.
+// it maps each `<name>View` to the real routed page container and showView to the site's
+// hash routes. Nothing in the shipped site changes.
 // Exit codes follow the design studio: 0 clean · 1 findings · 2 could not check.
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -28,23 +28,18 @@ page.on('pageerror', (e) => pageErrors.push(e.message));
 await page.goto(url, { waitUntil: 'networkidle' });
 await page.evaluate(async () => {
   await document.fonts.ready;
-  const wrap = (host, id) => { const w = document.createElement('div'); w.id = id; w.className = 'view'; while (host.firstChild) w.appendChild(host.firstChild); host.appendChild(w); return w; };
-  const tabs = [...document.querySelectorAll('#proj-tabs [data-tab]')].map((b) => b.dataset.tab);
-  wrap(document.getElementById('hero'), 'heroView');
-  wrap(document.getElementById('chapters'), 'chaptersView');
-  let inner = document.getElementById('projects');
-  tabs.forEach((t) => { inner = wrap(inner, `tab-${t}View`); });
-  ['catalog', 'repomap', 'roadmap'].forEach((s) => wrap(document.getElementById(s), `${s}View`));
-  wrap(document.getElementById('detail'), 'detailView');
-  const settle = () => new Promise((r) => setTimeout(r, 500));
+  const cats = ['humanoids', 'quadrupeds', 'arms', 'sim', 'nvidia', 'cad', 'health', 'forest', 'sap'];
+  const routes = { home: ['#/', 'view-home'], catalog: ['#/catalog', 'view-catalog'], repomap: ['#/repo-map', 'view-repo-map'], roadmap: ['#/roadmap', 'view-roadmap'], detail: ['#/p/asimov1-parts', 'detail'] };
+  cats.forEach((c) => { routes[`c-${c}`] = [`#/c/${c}`, 'view-cat']; });
+  // The linter looks views up as <name>View; point those at the real routed containers.
+  const orig = document.getElementById.bind(document);
+  document.getElementById = (id) => (id.endsWith('View') && routes[id.slice(0, -4)] ? orig(routes[id.slice(0, -4)][1]) : orig(id));
+  const settle = (ms = 1400) => new Promise((r) => setTimeout(r, ms));
   window.SHADDAI = {
     ready: true,
-    views: ['hero', 'chapters', ...tabs.map((t) => `tab-${t}`), 'catalog', 'repomap', 'roadmap', 'detail'],
+    views: Object.keys(routes),
     async showView(name) {
-      if (location.hash.startsWith('#/p/')) { location.hash = '#tab=all'; await settle(); }
-      if (name.startsWith('tab-')) { document.querySelector(`#proj-tabs [data-tab="${name.slice(4)}"]`).click(); document.getElementById('projects').scrollIntoView(); }
-      else if (name === 'detail') { location.hash = '#/p/asimov1-parts'; }
-      else document.getElementById(name).scrollIntoView();
+      location.hash = routes[name][0];
       await settle();
       document.querySelectorAll('.reveal').forEach((e) => { e.style.opacity = 1; e.style.transform = 'none'; });
       return { activated: name };

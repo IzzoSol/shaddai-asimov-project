@@ -15,7 +15,7 @@
     (function () { try {
       var q = location.search.indexOf('intro') > -1;
       var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var deep = location.hash && location.hash !== '#top';
+      var deep = location.hash && location.hash !== '#top' && location.hash !== '#/' && location.hash !== '#';
       if (q || (!rm && !deep && !sessionStorage.getItem('asimov-intro'))) document.documentElement.classList.add('intro-on');
     } catch (e) {} })();
   </script>
@@ -39,23 +39,24 @@
     </div>
     <button class="intro-skip shui-btn ghost sm" type="button">Skip intro</button>
   </div>
-  <a class="skip" href="#projects">Skip to projects</a>
+  <a class="skip" href="#main">Skip to content</a>
 
   <header class="topbar" id="topbar">
-    <a class="brand" href="#top" aria-label="Asimov home">
+    <a class="brand" href="#/" aria-label="Asimov home">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 6 19h6l-3 10h14l-3-10h6z"/></svg>
       <span>ASIMOV<em>S.A.P.</em></span>
     </a>
-    <nav class="shui-tabs navrail" aria-label="Sections">
-      <a href="#projects">Projects</a>
-      <a href="#catalog">Catalog</a>
-      <a href="#repomap">Repo map</a>
-      <a href="#roadmap">Roadmap</a>
+    <nav class="navrail" aria-label="Pages">
+      <button class="navbtn" type="button" id="menu-open" aria-haspopup="dialog" aria-controls="menu"><span aria-hidden="true"></span>All pages</button>
+      <a href="#/catalog" data-route="catalog">Catalog</a>
+      <a href="#/repo-map" data-route="repo-map">Repo map</a>
+      <a href="#/roadmap" data-route="roadmap">Roadmap</a>
     </nav>
     <a class="shui-btn soft sm gh" href="https://github.com/IzzoSol/shaddai-asimov-project" target="_blank" rel="noopener">GitHub</a>
   </header>
 
-  <main id="top">
+  <main id="main">
+  <div class="view" id="view-home" data-view="home">
     <!-- ───────────── HERO ───────────── -->
     <section class="hero" id="hero">
       <canvas id="hero-canvas" aria-hidden="true"></canvas>
@@ -65,8 +66,8 @@
         <h1 class="hero-title" data-split>Open robotics,<br/>built in the open.</h1>
         <p class="hero-sub">Asimov is the master hub for the robots we study, simulate and build: humanoids, quadrupeds, arms, simulation, NVIDIA physical AI and CAD. Every project has a status, a license and a link.</p>
         <div class="hero-cta">
-          <a class="shui-btn lg" href="#projects">Browse the projects</a>
-          <a class="shui-btn ghost lg" href="#projects" data-tab-link="humanoids">Open the Asimov-1 parts</a>
+          <button class="shui-btn lg" type="button" data-action="menu">Explore the areas</button>
+          <a class="shui-btn ghost lg" href="#/c/humanoids">Open the humanoids</a>
           <button class="reel-btn" type="button" id="reel-open"><span class="play" aria-hidden="true"></span>Watch the reel <small>0:15</small></button>
         </div>
       </div>
@@ -109,17 +110,30 @@
       </div>
     </section>
 
-    <!-- ───────────── PROJECTS ───────────── -->
-    <section class="block" id="projects">
-      <div class="block-head reveal">
-        <p class="eyebrow">01 · Projects</p>
-        <h2>One hub. Every robot we work on.</h2>
-        <p class="lede">Pick a tab. Each project card has a status that says what actually runs, a license, and a page with the details and links. New projects are added from one data file.</p>
-      </div>
-      <div class="shui-tabs cat-tabs reveal" role="tablist" id="proj-tabs" aria-label="Project categories"></div>
-      <p class="cat-blurb" id="cat-blurb"></p>
-      <div class="project-grid" id="project-grid" aria-live="polite"></div>
 
+    <section class="more" aria-label="More pages">
+      <a class="more-card" href="#/catalog"><span>Open-source catalog</span><b>32 projects</b><i>→</i></a>
+      <a class="more-card" href="#/repo-map"><span>Repo map</span><b>Where it lives</b><i>→</i></a>
+      <a class="more-card" href="#/roadmap"><span>Roadmap</span><b>Where it stands</b><i>→</i></a>
+    </section>
+  </div>
+
+    <!-- ───────────── CATEGORY PAGE (one template, nine areas) ───────────── -->
+    <div class="view" id="view-cat" data-view="cat" hidden>
+      <header class="phead" id="cat-head" data-stage="">
+        <canvas class="stage-canvas" aria-hidden="true"></canvas>
+        <div class="phead-vignette" aria-hidden="true"></div>
+        <div class="phead-copy">
+          <p class="eyebrow" id="ph-eyebrow"></p>
+          <h1 id="ph-title"></h1>
+          <p class="lede" id="ph-blurb"></p>
+          <div class="phead-meta" id="ph-meta"></div>
+        </div>
+        <div class="phead-scan" aria-hidden="true"></div>
+      </header>
+      <nav class="areanav" aria-label="All pages"></nav>
+      <section class="block page-body">
+        <div class="project-grid" id="project-grid" aria-live="polite"></div>
       <div class="panels" id="panels">
         <!-- Humanoids -->
         <div class="panel" data-cat="humanoids" hidden>
@@ -157,7 +171,7 @@
     <div class="panel-split split">
       <div class="split-media">
         <figure class="frame">
-          <img src="./media/mujoco-plot-quadruped.png" alt="MuJoCo render: a small quadruped walking between trees on a checkered plot" width="640" height="360" loading="lazy" />
+          <img src="./media/cat-quadrupeds-b.jpg" alt="Open quadruped models walking on a dark grid" width="1280" height="720" loading="lazy" />
           <figcaption><span class="shui-badge ok">CPU · tested</span> MuJoCo plot-quadruped starter, rendered on a machine with no GPU.</figcaption>
           <div class="scanline" aria-hidden="true"></div>
         </figure>
@@ -187,7 +201,7 @@
         <div class="panel" data-cat="arms" hidden>
           <div class="panel-split split">
             <div class="split-media">
-              <figure class="frame"><img src="./media/seedling-demo.png" alt="Four frames of a white robot arm picking a small seedling and placing it in a pot" width="1024" height="192" loading="lazy" /><figcaption><span class="shui-badge ok">Sim · tested</span> Reach, lift, over the pot, released. 3 of 3 episodes.</figcaption></figure>
+              <figure class="frame"><img src="./media/cat-arms-b.jpg" alt="Open robot arms on a dark grid" width="1280" height="720" loading="lazy" /><figcaption><span class="shui-badge ok">Sim · tested</span> Reach, lift, over the pot, released. 3 of 3 episodes.</figcaption></figure>
               <pre class="term"><code><span class="c"># robotics/seedling-demo</span>
 <span class="p">$</span> ./run.sh --episodes 3 --gif
 <span class="c"># scripted IK places a seedling, saves episodes</span></code></pre>
@@ -260,7 +274,7 @@
                 <svg viewBox="0 0 200 120"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M100 14 40 44v44l60 28 60-28V44z"/><path d="M40 44l60 28 60-28M100 72v44" /><path d="M70 29l60 28" stroke-dasharray="3 4" opacity=".5"/></g></svg>
               </div>
               <p>We don't show a CAD model yet because no permissively loadable mesh or GLB is committed. Asimov-1's mesh is copyleft and stays out of the MIT tree, and the Menagerie models are fetched on demand, not stored here.</p>
-              <p class="note">What we do have: the 273-part size index. <a href="#projects" data-tab-link="humanoids">Open the Asimov-1 parts explorer →</a></p>
+              <p class="note">What we do have: the 273-part size index. <a href="#/c/humanoids">Open the Asimov-1 parts explorer →</a></p>
             </div>
             <div class="cad-list">
               <h3>Where the CAD and BOMs live</h3>
@@ -308,7 +322,7 @@
               <ul class="links">
                 <li><code>sap-canopy/</code> Three.js urban and mangrove twin, plus the EduTwin explainer</li>
                 <li><code>asimov-center/</code> immersive canopy view, 15-year sim, mission control</li>
-                <li><a href="#projects" data-tab-link="quadrupeds">Quadrupeds tab</a> — a MuJoCo walker in a tree plot, on CPU</li>
+                <li><a href="#/c/quadrupeds">Quadrupeds page</a> — a MuJoCo walker in a tree plot, on CPU</li>
               </ul>
             </div>
             <div class="split-media">
@@ -331,15 +345,25 @@
           <div class="panel-head"><h3>Reserved for the full S.A.P. tech.</h3><p>This slot is held open on purpose. The project's scope is being confirmed, and nothing goes here until it is.</p></div>
         </div>
       </div>
-    </section>
+      </section>
+      <nav class="pnext" id="pnext" aria-label="Next page"></nav>
+    </div>
 
-    <!-- ───────────── CATALOG ───────────── -->
-    <section class="block" id="catalog">
-      <div class="block-head reveal">
-        <p class="eyebrow">02 · Open-source catalog</p>
-        <h2>32 projects we can build on.</h2>
-        <p class="lede">Each one was checked against its official repo and published license. Permissive licenses come first when we plan to fork; copyleft projects stay isolated.</p>
-      </div>
+    <!-- ───────────── CATALOG PAGE ───────────── -->
+    <div class="view" id="view-catalog" data-view="catalog" hidden>
+      <header class="phead" data-stage="catalog">
+        <canvas class="stage-canvas" aria-hidden="true"></canvas>
+        <div class="phead-vignette" aria-hidden="true"></div>
+        <div class="phead-copy">
+          <p class="eyebrow">Open-source catalog</p>
+          <h1>32 projects we can build on.</h1>
+          <p class="lede">Each one was checked against its official repo and published license. Permissive licenses come first when we plan to fork; copyleft projects stay isolated.</p>
+          <div class="phead-meta"></div>
+        </div>
+        <div class="phead-scan" aria-hidden="true"></div>
+      </header>
+      <nav class="areanav" aria-label="All pages"></nav>
+      <section class="block page-body">
       <div class="shui-toolbar catalog-bar reveal">
         <div class="shui-tabs" role="tablist" id="cat-tabs">
           <button role="tab" aria-selected="true" data-tier="all">All</button>
@@ -351,40 +375,68 @@
       </div>
       <div class="catalog" id="catalog-grid" aria-live="polite"></div>
       <p class="note reveal">Source: <code>docs/open-source-robotics-tools.md</code>, currently on <a href="https://github.com/IzzoSol/shaddai-asimov-project/pull/1" target="_blank" rel="noopener">pull request #1</a>. Always read a project's own license before copying anything.</p>
-    </section>
+      </section>
+      <nav class="pnext" aria-label="Next page"></nav>
+    </div>
 
-    <!-- ───────────── REPO MAP ───────────── -->
-    <section class="block" id="repomap">
-      <div class="block-head reveal">
-        <p class="eyebrow">03 · Repo map</p>
-        <h2>Where it all lives.</h2>
-        <p class="lede">Each folder is something you can open and run. The badge says where it really stands.</p>
-      </div>
-      <div class="module-grid" id="module-grid"></div>
-    </section>
+    <!-- ───────────── REPO MAP PAGE ───────────── -->
+    <div class="view" id="view-repo-map" data-view="repo-map" hidden>
+      <header class="phead" data-stage="repomap">
+        <canvas class="stage-canvas" aria-hidden="true"></canvas>
+        <div class="phead-vignette" aria-hidden="true"></div>
+        <div class="phead-copy">
+          <p class="eyebrow">Repo map</p>
+          <h1>Where it all lives.</h1>
+          <p class="lede">Each folder is something you can open and run. The badge says where it really stands.</p>
+          <div class="phead-meta"></div>
+        </div>
+        <div class="phead-scan" aria-hidden="true"></div>
+      </header>
+      <nav class="areanav" aria-label="All pages"></nav>
+      <section class="block page-body">
+        <div class="module-grid" id="module-grid"></div>
+      </section>
+      <nav class="pnext" aria-label="Next page"></nav>
+    </div>
 
-    <!-- ───────────── ROADMAP ───────────── -->
-    <section class="block" id="roadmap">
-      <div class="block-head reveal">
-        <p class="eyebrow">04 · Roadmap</p>
-        <h2>Where it stands.</h2>
-        <p class="lede">Done means merged into main. No dates until we can keep them.</p>
-      </div>
-      <ol class="timeline" id="timeline"></ol>
-    </section>
+    <!-- ───────────── ROADMAP PAGE ───────────── -->
+    <div class="view" id="view-roadmap" data-view="roadmap" hidden>
+      <header class="phead" data-stage="roadmap">
+        <canvas class="stage-canvas" aria-hidden="true"></canvas>
+        <div class="phead-vignette" aria-hidden="true"></div>
+        <div class="phead-copy">
+          <p class="eyebrow">Roadmap</p>
+          <h1>Where it stands.</h1>
+          <p class="lede">Done means merged into main. No dates until we can keep them.</p>
+          <div class="phead-meta"></div>
+        </div>
+        <div class="phead-scan" aria-hidden="true"></div>
+      </header>
+      <nav class="areanav" aria-label="All pages"></nav>
+      <section class="block page-body">
+        <ol class="timeline" id="timeline"></ol>
+      </section>
+      <nav class="pnext" aria-label="Next page"></nav>
+    </div>
   </main>
 
   <footer class="foot">
     <div>
       <p class="brand-sm">ASIMOV · Shaddai Asimov Project</p>
-      <p>MIT licensed. Third-party projects keep their own licenses. Not affiliated with NVIDIA, Menlo Research, Unitree or Franka Emika. Names are used only to describe compatibility and plans. The landing-page robots are the Unitree G1, Unitree Go2 (BSD-3-Clause) and Franka Panda (Apache-2.0) models from MuJoCo Menagerie; licences are in <a href="./models/CREDITS.md">models/CREDITS.md</a>.</p>
+      <p>MIT licensed. Third-party projects keep their own licenses. Not affiliated with NVIDIA, Menlo Research or any robot maker named here. Names are used only to describe compatibility and plans.</p>
     </div>
     <div class="foot-links">
       <a href="https://github.com/IzzoSol/shaddai-asimov-project" target="_blank" rel="noopener">Repository</a>
       <a href="https://github.com/IzzoSol/shaddai-asimov-project/blob/main/AGENTS.md" target="_blank" rel="noopener">Agent rules</a>
-      <a href="#top">Back to top ↑</a>
+      <a href="#/">Home</a>
     </div>
   </footer>
+
+  <div class="menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="All pages">
+    <button class="menu-close shui-btn ghost sm" type="button" data-action="menu-close">Close</button>
+    <div class="menu-grid" id="menu-grid"></div>
+  </div>
+  <div class="wipe" id="wipe" aria-hidden="true"></div>
 
   <div class="detail" id="detail" hidden role="dialog" aria-modal="true" aria-labelledby="detail-title">
     <div class="detail-inner" id="detail-inner"></div>
@@ -394,7 +446,7 @@
     <div class="reel-inner">
       <header><h3 id="reel-title">The hub in 15 seconds</h3><button class="shui-btn ghost sm" type="button" id="reel-close">Close</button></header>
       <video id="reel-video" src="media/hub-reel.mp4" poster="media/hub-reel.jpg" controls playsinline preload="none" width="1280" height="720"></video>
-      <p class="note">Rendered from an HTML composition with <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">HyperFrames</a> (Apache-2.0), on a laptop, no paid services. Robot images are our own sim renders. Source: <code>site/reel/</code>.</p>
+      <p class="note">Rendered locally from an HTML composition. Robot images are our own sim renders. Source: <code>site/reel/</code>.</p>
     </div>
   </dialog>
 

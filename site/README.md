@@ -1,7 +1,7 @@
 # Asimov hub site
 
-The front door to the Shaddai Asimov Project: a cinematic, tabbed hub for every
-robotics workstream in this repo, with a card and a detail page for each project.
+The front door to the Shaddai Asimov Project: a cinematic, multi-page hub for every
+robotics workstream in this repo. Every area is its own page with its own 3D scene.
 
 Live: **https://izzosol.github.io/shaddai-asimov-project/**
 
@@ -20,8 +20,9 @@ npm run lint:visual  # design-studio visual linter against the preview (needs pl
 - **SH-UI** — Izzo's design system from `IzzoSol/shaddai-design-studio`
   (`sh-ui/sh-ui.css`), vendored as `src/styles/sh-ui.css`. Buttons, tabs,
   fields, cards, badges and empty states all use its classes and tokens.
-- **Open robot models** in `public/models/` (Unitree G1, Unitree Go2, Franka Panda) from MuJoCo Menagerie, licences in `public/models/CREDITS.md`. Loaded with three.js `GLTFLoader` + MeshoptDecoder, lazily, one compressed GLB per robot.
-- **three.js** for the hero: a robotics lab floor where racks power up while
+- **Open robot models** vendored in `public/models/` (30+ permissively licensed MuJoCo Menagerie robot GLBs: Unitree G1/Go1/Go2, Franka Panda, UR5e, Kinova, Spot, ANYmal, Stretch, Berkeley Humanoid, Apptronik Apollo and more). Every licence and copyright is in the single [`public/NOTICE.txt`](public/NOTICE.txt); the pages carry no visible credit lines. Loaded with three.js `GLTFLoader` + MeshoptDecoder, lazily, one compressed GLB per robot. Copyleft and non-commercial sources are not vendored.
+- **Routes** (hash routes, work on GitHub Pages): `#/` landing · `#/c/humanoids` · `#/c/quadrupeds` · `#/c/arms` · `#/c/sim` · `#/c/nvidia` · `#/c/cad` · `#/c/health` · `#/c/forest` · `#/c/sap` · `#/catalog` · `#/repo-map` · `#/roadmap` · `#/p/<project-id>`. The router is in `src/main.js`; each area's scene is declared in `src/scenes.js` and rendered by `src/stage.js`.
+- **three.js** for the hero and every area page (`src/stage.js`, `src/scenes.js`): a robotics lab floor where racks power up while
   the camera visits a humanoid, a trotting quadruped and a pick-and-place arm,
   with bloom, plus a bounding-box viewer in the Asimov-1 parts explorer. The
   hero is code-split so the rest of the page loads first.
@@ -37,13 +38,12 @@ npm run lint:visual  # design-studio visual linter against the preview (needs pl
   ~400 KB web MP4 plus poster into `public/media/`. No account or paid service.
 - **Design-studio visual linter** — `tools/dash-visual-lint.js` vendored
   unchanged from `IzzoSol/shaddai-design-studio`. `tools/visual-lint.mjs`
-  supplies the linter's page contract in the headless page only (one view per
-  section and per project tab) and exits 0 clean / 1 findings / 2 could not check.
+  maps the linter's views to the real routed pages in the headless page only and exits 0 clean / 1 findings / 2 could not check.
 
 ## The intro
 
 Plays once per browser session, never for `prefers-reduced-motion` or deep
-links (`#tab=…`, `#/p/…`), and can be skipped with the button, Esc, Enter,
+links (`#/c/…`, `#/p/…`), and can be skipped with the button, Esc, Enter,
 Space or the mouse wheel. Add `?intro=1` to the URL to force it.
 
 ## Budget (the ThinkPad gate)
@@ -56,14 +56,13 @@ animation.
 ## Add a project
 
 Everything on the Projects grid comes from [`src/data/projects.json`](src/data/projects.json).
-Append an object and rebuild; the card, the tab count and the detail page
+Append an object and rebuild; the card, the page count and the detail page
 (`#/p/<id>`) appear automatically.
 
 ```json
 {
   "id": "my-robot", "title": "My robot", "category": "quadrupeds", "status": "reference",
   "summary": "One honest sentence.",
-  "image": "media/my-robot.png", "alt": "What the picture shows",
   "path": "robotics/my-robot/", "license": "MIT", "copyleft": false,
   "catalog": "Mini Pupper",
   "run": "cd robotics/my-robot\n./run.sh",
@@ -73,17 +72,16 @@ Append an object and rebuild; the card, the tab count and the detail page
 ```
 
 `category` must be one of the ids in `categories` (add a new category there and
-it gets its own tab). `status` is one of `live`, `tested`, `scaffold`,
+it gets its own page; add a scene for it in `src/scenes.js`). `status` is one of `live`, `tested`, `scaffold`,
 `reference`, `gated`, `kit`, `planned`, `slot` (a reserved placeholder with no claims). `catalog` can name an entry from the
-open-source catalog to pull its license, link and use text. Put images in
-`public/media/`. Say what runs and what doesn't. No invented numbers or
+open-source catalog to pull its license, link and use text. Cards use a render of the page's scene, so no image field is needed. Say what runs and what doesn't. No invented numbers or
 partnerships.
 
 ## Where the content comes from
 
 | Section | Source |
 |---|---|
-| Projects, tabs, detail pages | `src/data/projects.json` |
+| Projects, area pages, detail pages | `src/data/projects.json` |
 | Repo map, roadmap | `src/data/modules.js` (hand-written, one entry per repo folder) |
 | Asimov-1 parts explorer | `src/data/asimov1-parts.json`, compacted from `asimov-1-tech/data/parts.json` (273 parts). CERN-OHL-S-2.0 source model, so keep the notices. |
 | Catalog | `src/data/tools.raw.json`, extracted from `docs/open-source-robotics-tools.md` (PR #1). Re-extract it if that doc changes. |
@@ -91,7 +89,7 @@ partnerships.
 | Chapter reel | built from `categories` in `src/data/projects.json` |
 | Forest calculator | `src/data/species.js`, the same parameters and formulas as `sap-canopy/urban_forest_explainer.py` |
 | Video reel | `reel/index.html` (HyperFrames), rendered to `public/media/hub-reel.mp4` |
-| Robot renders | `public/media/*.png`, previews from `robotics/` on PR #1 (mujoco-starter, menagerie-plot, seedling-demo, open-duck-mini-sim, asimov1-plot). The Asimov-1 image carries its upstream credit. |
+| Area scenes and card stills | `src/scenes.js` and `public/media/cat-*.jpg` (rendered from the vendored models with `tools/thumbs.html`) |
 
 Copy rules: no invented numbers, partnerships or token claims. Every number on
-the page comes from the repo. Scope is robotics and AI tech; the Forest Twin is one tab, framed as a digital twin a field robot would walk. The S.A.P. tech tab is a reserved slot until its scope is confirmed.
+the page comes from the repo. Scope is robotics and AI tech; the Forest Twin is one page, framed as a digital twin a field robot would walk. The S.A.P. tech page is a reserved slot until its scope is confirmed.

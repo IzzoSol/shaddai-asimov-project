@@ -13,7 +13,7 @@ export const modules = [
     tab: 'sim', ext: `${REPO}/blob/main/docs/NVIDIA_STACK_VERDICT.md` },
   { id: 'catalog', n: '06', title: 'Open-source catalog', path: 'docs/open-source-robotics-tools.md', status: 'In review', tone: 'warn',
     blurb: '32 vetted robotics projects with licenses and an honest "can we run it here" tag.',
-    tab: null, href: '#catalog', ext: `${REPO}/pull/1` },
+    tab: null, href: '#/catalog', ext: `${REPO}/pull/1` },
   { id: 'forest', n: '05', title: 'Forest digital twin', path: 'sap-canopy/ · asimov-center/', status: 'Live', tone: 'ok',
     blurb: 'A plot-scale digital twin — Three.js urban and mangrove scenes, the EduTwin explainer and a 15-year canopy sim — and the field-robot path that would walk it.',
     tab: 'forest', ext: `${REPO}/tree/main/asimov-center` },

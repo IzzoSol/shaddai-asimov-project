@@ -24,9 +24,10 @@ what a 15-year canopy and carbon trajectory actually mean.
 ## The master hub
 
 This repo is the home for all of Asimov's robotics and physical-AI work. The
-site in [`site/`](site/) is the front door: a tabbed projects hub with a card
-and a page for every project, a catalog of 32 vetted open-source robotics
-tools, and a roadmap. Forests are one tab among eight, not the whole story.
+site in [`site/`](site/) is the front door, scoped to robotics and AI tech: a
+cinematic intro, a scroll-driven chapter reel, a 15-second HyperFrames video
+reel, a tabbed projects hub with a card and a page for every project, a catalog
+of 32 vetted open-source robotics tools, and a roadmap.
 
 | Tab | What's there | Status |
 |---|---|---|
@@ -37,7 +38,7 @@ tools, and a roadmap. Forests are one tab among eight, not the whole story.
 | **NVIDIA Physical AI** | Isaac Lab/Sim, GR00T, Cosmos, Jetson | GPU-gated, scripts not run |
 | **CAD & Hardware** | Asimov-1 CAD, printable designs and BOMs | Reference, copyleft flagged |
 | **Health & Assistive** | Open Source Leg (research only) | Reference |
-| **Forest Twin** | Canopy calculator, `sap-canopy/`, `asimov-center/`, Proof-of-Tree tooling | Live |
+| **S.A.P. tech** | Reserved slot for the full S.A.P. tech project, scope being confirmed | Slot |
 
 Robotics code lives in `robotics/` and the catalog in
 `docs/open-source-robotics-tools.md` ([PR #1](https://github.com/IzzoSol/shaddai-asimov-project/pull/1)).
@@ -53,11 +54,11 @@ cd site
 npm install
 npm run dev        # http://localhost:5173
 npm run build      # static output in site/dist
+npm run reel       # re-render the HyperFrames reel (optional, local, free)
 ```
 
-Izzo is a Treegens ambassador; this project is not an official Treegens
-product or partnership. We use NVIDIA's and Menlo Research's open-source work
-and are not affiliated with either.
+We use NVIDIA's and Menlo Research's open-source work and are not affiliated
+with either.
 
 ---
 

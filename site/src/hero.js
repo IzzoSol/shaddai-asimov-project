@@ -4,8 +4,8 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 
-// Hero: a plot of trees that grows over "fifteen years" while a small quadruped
-// trots a loop and a scan ring sweeps the ground. Budgeted for an Intel HD 620:
+// Hero: a robotics lab floor. Server racks and light towers power up around three
+// sim robots (humanoid, quadruped, arm) while the camera visits each in turn. Budgeted for an Intel HD 620:
 // instancing, capped pixel ratio, bloom off on small/coarse screens, paused off-screen.
 export function initHero(canvas, { onYear, onShow } = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -45,7 +45,7 @@ export function initHero(canvas, { onYear, onShow } = {}) {
   grid.position.y = 0.01;
   scene.add(grid);
 
-  // trees (instanced trunk + crown), jittered planting grid
+  // lab racks (instanced body + light bar), loose grid around the robot stations
   const trees = [];
   const rng = mulberry(7);
   for (let x = -16; x <= 16; x += 2.1) {
@@ -62,12 +62,12 @@ export function initHero(canvas, { onYear, onShow } = {}) {
       });
     }
   }
-  const trunkGeo = new THREE.CylinderGeometry(0.06, 0.1, 1, 6).translate(0, 0.5, 0);
-  const crownGeo = new THREE.IcosahedronGeometry(0.5, 0);
-  const trunks = new THREE.InstancedMesh(trunkGeo, new THREE.MeshStandardMaterial({ color: '#3b2a1c', roughness: 0.9 }), trees.length);
+  const trunkGeo = new THREE.BoxGeometry(0.9, 1, 0.6).translate(0, 0.5, 0);
+  const crownGeo = new THREE.BoxGeometry(0.92, 0.06, 0.04);
+  const trunks = new THREE.InstancedMesh(trunkGeo, new THREE.MeshStandardMaterial({ color: '#0a1a1c', metalness: 0.6, roughness: 0.45 }), trees.length);
   const crowns = new THREE.InstancedMesh(
     crownGeo,
-    new THREE.MeshStandardMaterial({ color: '#1fbf7a', emissive: '#063d27', roughness: 0.6, flatShading: true }),
+    new THREE.MeshBasicMaterial({ color: '#00e5a0' }),
     trees.length
   );
   scene.add(trunks, crowns);
@@ -77,19 +77,19 @@ export function initHero(canvas, { onYear, onShow } = {}) {
   function layoutTrees(year) {
     trees.forEach((t, i) => {
       const age = Math.max(0, year - t.delay);
-      const g = t.max * (1 - Math.exp(-t.k * 1.6 * age)); // same saturating shape as EduTwin
-      const h = 0.05 + g * 3.2;
+      const g = t.max * (1 - Math.exp(-t.k * 1.6 * age)); // racks power up and rise in sequence
+      const h = 0.05 + g * 3.4;
+      const face = Math.round(t.spin / (Math.PI / 2)) * (Math.PI / 2) * 0.15;
       tmp.position.set(t.x, 0, t.z);
-      tmp.rotation.set(0, t.spin, 0);
-      tmp.scale.set(0.6 + g, h, 0.6 + g);
+      tmp.rotation.set(0, face, 0);
+      tmp.scale.set(1, h, 1);
       tmp.updateMatrix();
       trunks.setMatrixAt(i, tmp.matrix);
-      const r = 0.15 + g * 1.25;
-      tmp.position.set(t.x, h + r * 0.55, t.z);
-      tmp.scale.set(r, r * 1.25, r);
+      tmp.position.set(t.x, h * (0.35 + (i % 3) * 0.2), t.z + 0.31);
+      tmp.scale.set(1, 1, 1);
       tmp.updateMatrix();
       crowns.setMatrixAt(i, tmp.matrix);
-      col.setHSL(0.42 - g * 0.06, 0.75, 0.28 + g * 0.12);
+      col.setHSL(i % 5 === 0 ? 0.08 : 0.44, 0.9, 0.12 + g * 0.42);
       crowns.setColorAt(i, col);
     });
     trunks.instanceMatrix.needsUpdate = true;
@@ -152,7 +152,7 @@ export function initHero(canvas, { onYear, onShow } = {}) {
   humanoid.scale.setScalar(1.5);
   scene.add(humanoid);
 
-  // arm: a three-joint desk arm reaching for a seedling and a pot
+  // arm: a three-joint desk arm doing pick-and-place: a part into a tray
   const arm = new THREE.Group();
   arm.position.set(5, 0, -1);
   arm.rotation.y = -0.6;
@@ -165,9 +165,9 @@ export function initHero(canvas, { onYear, onShow } = {}) {
   const wrist = new THREE.Group(); wrist.position.y = 0.95; elbow.add(wrist); wrist.add(seg(0.32, 0.1, dark));
   const jaw = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.06, 0.05), glow); jaw.position.set(0, 0.34, 0); wrist.add(jaw);
   [shoulder, elbow, wrist].forEach((g, i) => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.12 - i * 0.015, 12, 12), glow); g.add(b); });
-  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.2, 0.28, 16).translate(0, 0.14, 0), new THREE.MeshStandardMaterial({ color: '#b5532f', roughness: 0.8 }));
+  const pot = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.14, 0.5).translate(0, 0.07, 0), new THREE.MeshStandardMaterial({ color: '#16323a', metalness: 0.4, roughness: 0.5 }));
   pot.position.set(-1.2, 0, 0.9); arm.add(pot);
-  const seed = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.34, 8).translate(0, 0.17, 0), new THREE.MeshStandardMaterial({ color: '#35d98c', emissive: '#0a6038' }));
+  const seed = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.2, 0.2).translate(0, 0.1, 0), new THREE.MeshStandardMaterial({ color: '#ffb547', emissive: '#5a3200' }));
   arm.add(seed);
   arm.scale.setScalar(1.4);
   scene.add(arm);
@@ -192,7 +192,7 @@ export function initHero(canvas, { onYear, onShow } = {}) {
   ring.position.y = 0.03;
   scene.add(ring);
 
-  // drifting spores
+  // drifting dust in the light
   const N = small ? 260 : 600;
   const sp = new Float32Array(N * 3);
   for (let i = 0; i < N; i++) {
@@ -238,9 +238,13 @@ export function initHero(canvas, { onYear, onShow } = {}) {
   new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(canvas);
 
   const clock = new THREE.Clock();
-  const t0 = performance.now();
+  let t0 = performance.now();
   let t = 0, lastYear = -1, scrollP = 0, fpsAcc = 0, fpsN = 0;
-  const api = { setScroll: (p) => (scrollP = p) };
+  const api = {
+    setScroll: (p) => (scrollP = p),
+    // called when the intro sequence hands over: restart the power-up and fly in from far out
+    start: () => { t0 = performance.now(); camera.position.set(0, 10, 28); },
+  };
 
   function frame() {
     requestAnimationFrame(frame);
@@ -248,7 +252,7 @@ export function initHero(canvas, { onYear, onShow } = {}) {
     const dt = Math.min(clock.getDelta(), 0.05);
     t += reduce ? 0 : dt;
 
-    // year: grows 0→15 over ~14s, then holds; scroll pushes it forward
+    // power-up: racks rise over ~14s, then hold; scroll pushes it forward
     const real = (performance.now() - t0) / 1000; // wall clock, so slow GPUs still reach year 15
     const year = reduce ? 12 : Math.min(15, real * 1.1 + scrollP * 15);
     const yi = Math.floor(year);
@@ -292,7 +296,7 @@ export function initHero(canvas, { onYear, onShow } = {}) {
     hum.armL.hip.rotation.z = 0.08; hum.armL.joint.rotation.z = 0.2;
     hum.legL.joint.rotation.z = 0.02; hum.legR.joint.rotation.z = 0.02;
 
-    // arm: reach seedling → lift → over pot → release, on an 8s loop
+    // arm: reach part → lift → over tray → release, on an 8s loop
     const c = (t % 8) / 8;
     const ease = (x) => x * x * (3 - 2 * x);
     const seg3 = (a0, a1, x) => Math.min(1, Math.max(0, (x - a0) / (a1 - a0)));
@@ -304,19 +308,19 @@ export function initHero(canvas, { onYear, onShow } = {}) {
     shoulder.rotation.z = THREE.MathUtils.lerp(0.35, -0.75, reach) * (1 - back) + 0.35 * back;
     elbow.rotation.z = THREE.MathUtils.lerp(-0.9, 1.35, reach) * (1 - back) + -0.9 * back;
     wrist.rotation.z = 0.4 + Math.sin(t * 0.7) * 0.05;
-    // seedling follows the gripper while carried, otherwise rests at its start or in the pot
+    // the part follows the gripper while carried, otherwise rests at its start or in the tray
     wrist.updateWorldMatrix(true, false);
     const tip = new THREE.Vector3(0, 0.34, 0); wrist.localToWorld(tip); arm.worldToLocal(tip);
     const carried = c > 0.3 && c < 0.78;
     if (carried) seed.position.copy(tip).setY(Math.max(0.12, tip.y - 0.2));
-    else if (c >= 0.78) seed.position.set(pot.position.x, 0.2, pot.position.z);
+    else if (c >= 0.78) seed.position.set(pot.position.x, 0.14, pot.position.z);
     else seed.position.set(0.95, 0, 0.3);
 
     // showcase camera
     const idx = reduce ? 1 : Math.floor(real / 5.5) % SHOW.length;
     if (idx !== showIdx) { showIdx = idx; onShow?.(SHOW[idx].name, SHOW[idx].cls); }
     const sh = SHOW[idx];
-    const shift = camera.aspect > 1.1 ? 3.8 : 0; // keep the focused robot clear of the headline on wide screens
+    const shift = camera.aspect > 1.1 ? 4.4 : 0; // keep the focused robot clear of the headline on wide screens
     camGoal.set(sh.cam.x + mouse.x * 1.6, sh.cam.y - scrollP * 2 - mouse.y * 1, sh.cam.z - scrollP * 6);
     camTarget.set(sh.look.x - shift, sh.look.y + (camera.aspect > 1.1 ? 0 : -2.6), sh.look.z);
     camera.position.lerp(camGoal, 0.035);

@@ -29,6 +29,10 @@
     "kit": {
       "label": "Needs the kit",
       "tone": "warn"
+    },
+    "slot": {
+      "label": "Slot · being defined",
+      "tone": ""
     }
   },
   "categories": [
@@ -68,9 +72,9 @@
       "blurb": "Research-only assistive robotics. Clearly labelled, never clinical."
     },
     {
-      "id": "forest",
-      "label": "Forest Twin",
-      "blurb": "The original S.A.P. thread: canopy digital twins and Proof-of-Tree tooling."
+      "id": "sap",
+      "label": "S.A.P. tech",
+      "blurb": "A reserved slot for the full S.A.P. tech project. Its scope is being confirmed, so nothing is listed here yet."
     }
   ],
   "projects": [
@@ -666,63 +670,13 @@
       ]
     },
     {
-      "id": "forest-twin",
-      "title": "Forest digital twin",
-      "category": "forest",
-      "status": "live",
-      "summary": "Three.js urban and mangrove twin, the EduTwin explainer and a 15-year canopy sim. The calculator on this site uses the same formulas.",
-      "path": "sap-canopy/ · asimov-center/",
-      "license": "MIT",
-      "real": [
-        "EduTwin runs on an 8 GB ThinkPad with no GPU",
-        "Growth model is deterministic and shared across the explainer, the Asimov Center and this site"
-      ],
+      "id": "sap-tech",
+      "title": "The full S.A.P. tech",
+      "category": "sap",
+      "status": "slot",
+      "summary": "Reserved slot. The scope of this project is being confirmed, so there are no claims, links or numbers here yet.",
       "limits": [
-        "Illustrative averages, not site-specific predictions."
-      ],
-      "links": [
-        {
-          "label": "sap-canopy/",
-          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/main/sap-canopy"
-        },
-        {
-          "label": "asimov-center/",
-          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/main/asimov-center"
-        }
-      ],
-      "tags": [
-        "Three.js",
-        "EduTwin"
-      ]
-    },
-    {
-      "id": "proof-of-tree",
-      "title": "Proof-of-Tree tooling",
-      "category": "forest",
-      "status": "tested",
-      "summary": "Escrow with a 1% tree fund, a Proof-of-Tree claim and a payments leg that records intent and never trades.",
-      "path": "backend/ · sap-canopy/contracts/",
-      "license": "MIT",
-      "real": [
-        "84 behavioural assertions on the contracts and 65 offline assertions on the payments leg, run locally"
-      ],
-      "limits": [
-        "Izzo is a Treegens ambassador. This is not an official Treegens product or partnership.",
-        "No live tree-fund wallet is set up and no settler exists yet."
-      ],
-      "links": [
-        {
-          "label": "sap-canopy/contracts/",
-          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/main/sap-canopy/contracts"
-        },
-        {
-          "label": "backend/",
-          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/main/backend"
-        }
-      ],
-      "tags": [
-        "Solidity",
-        "treasury"
+        "Placeholder only. Content will be added once the scope is confirmed."
       ]
     }
   ]

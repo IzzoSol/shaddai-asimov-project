@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Asimov hub reel · HyperFrames composition</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  /* Same tokens as site/src/styles/site.css (SH-UI accent), so the reel matches the site. */
+  :root{--bg:#03090a;--ink:#e9efe9;--mut:#8a99a6;--acc:#00e5a0;--acc2:#3ef0e0;--line:rgba(120,150,140,.22);
+    --display:'Rajdhani','Inter',sans-serif;--body:'Inter',sans-serif;--mono:'Share Tech Mono',monospace}
+  html,body{margin:0;background:#000}
+  #root{position:relative;width:1920px;height:1080px;overflow:hidden;background:
+    radial-gradient(ellipse at 50% 120%,rgba(0,229,160,.16),transparent 60%),
+    repeating-linear-gradient(0deg,rgba(0,229,160,.045) 0 1px,transparent 1px 64px),
+    repeating-linear-gradient(90deg,rgba(0,229,160,.045) 0 1px,transparent 1px 64px),var(--bg);
+    color:var(--ink);font-family:var(--body)}
+  .scene{position:absolute;inset:0;opacity:0;visibility:hidden}
+  .bar{position:absolute;left:0;right:0;height:96px;background:#000;z-index:10}
+  .bar.t{top:0}.bar.b{bottom:0}
+  .hud{position:absolute;z-index:11;font:18px var(--mono);letter-spacing:.14em;color:var(--acc)}
+  .hud.l{left:72px;bottom:34px}.hud.r{right:72px;bottom:34px;color:var(--mut)}
+  .scan{position:absolute;left:0;right:0;top:540px;height:2px;background:linear-gradient(90deg,transparent,var(--acc),transparent);box-shadow:0 0 24px var(--acc);z-index:5}
+  /* s1: boot + mark */
+  .boot{position:absolute;left:120px;top:150px;margin:0;padding:0;list-style:none;font:22px/2 var(--mono);color:var(--acc);letter-spacing:.08em}
+  .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+  .mark{width:130px}.mark path{fill:var(--acc);filter:drop-shadow(0 0 22px rgba(0,229,160,.8))}
+  .word{margin:0;font:700 230px/.9 var(--display);letter-spacing:.16em;padding-left:.16em;display:flex;overflow:hidden}
+  .word span{display:inline-block}
+  .tag{margin:0;font:22px var(--mono);letter-spacing:.32em;text-transform:uppercase;color:var(--mut)}
+  /* chapters */
+  .chap{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:80px;padding:0 120px}
+  .chap .media{height:640px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#041010;position:relative}
+  .chap .media img{width:100%;height:100%;object-fit:cover;display:block}
+  .chap .media.strip img{object-fit:contain;background:#0b1414}
+  .chap .media .ph{width:100%;height:100%;display:grid;place-items:center;color:var(--acc)}
+  .chap .media .ph svg{width:220px;filter:drop-shadow(0 0 24px rgba(0,229,160,.6))}
+  .chap .n{font:26px var(--mono);color:var(--acc);letter-spacing:.16em}
+  .chap h2{margin:14px 0 18px;font:700 120px/.92 var(--display);text-transform:uppercase}
+  .chap p{margin:0;font-size:30px;line-height:1.45;color:var(--mut);max-width:640px}
+  .chap .badge{display:inline-block;margin-top:28px;font:20px var(--mono);letter-spacing:.12em;color:var(--acc);border:1px solid rgba(0,229,160,.4);border-radius:999px;padding:8px 18px}
+  /* facts */
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:0 120px;align-content:center}
+  .fact{border:1px solid var(--line);border-radius:20px;padding:40px 34px;background:rgba(6,20,18,.75)}
+  .fact b{display:block;font:700 130px/1 var(--display);color:var(--acc)}
+  .fact span{display:block;margin-top:14px;font-size:26px;color:var(--mut);line-height:1.35}
+  /* end */
+  .end h1{margin:0;font:700 150px/.95 var(--display);text-transform:uppercase;text-align:center}
+  .end h1 em{font-style:normal;color:#9dffd9}
+  .end .url{font:28px var(--mono);color:var(--acc);letter-spacing:.06em}
+  .end .small{font:20px var(--mono);color:var(--mut);letter-spacing:.1em}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-start="0" data-duration="15" data-width="1920" data-height="1080">
+  <div class="scan"></div>
+
+  <section class="scene" id="s1">
+    <ol class="boot"><li>&gt; asimov hub · boot</li><li>&gt; loading projects.json</li><li>&gt; sim scene: humanoid · quadruped · arm</li></ol>
+    <div class="center">
+      <svg class="mark" viewBox="0 0 32 32"><path d="M16 3 6 19h6l-3 10h14l-3-10h6z"/></svg>
+      <p class="word"><span>A</span><span>S</span><span>I</span><span>M</span><span>O</span><span>V</span></p>
+      <p class="tag">Shaddai Asimov Project · open robotics hub</p>
+    </div>
+  </section>
+
+  <section class="scene chap" id="c1"><div class="media"><img src="assets/menagerie-g1.png" alt=""></div>
+    <div><div class="n">01 / HUMANOIDS</div><h2>Humanoids</h2><p>Asimov-1 field guide: a 273-part teardown index, offline tools, a CLI and an MCP server.</p><span class="badge">LIVE · SIM ONLY</span></div></section>
+  <section class="scene chap" id="c2"><div class="media"><img src="assets/mujoco-plot-quadruped.png" alt=""></div>
+    <div><div class="n">02 / QUADRUPEDS</div><h2>Quadrupeds</h2><p>A MuJoCo walker that trots on a laptop CPU. No GPU needed.</p><span class="badge">RUNS · TESTED</span></div></section>
+  <section class="scene chap" id="c3"><div class="media strip"><img src="assets/seedling-demo.png" alt=""></div>
+    <div><div class="n">03 / ARMS</div><h2>Arms</h2><p>Sim pick-and-place episodes saved in a dataset-friendly format, LeRobot next.</p><span class="badge">SIM · TESTED</span></div></section>
+  <section class="scene chap" id="c4"><div class="media"><img src="assets/menagerie-plot.png" alt=""></div>
+    <div><div class="n">04 / SIMULATION</div><h2>Simulation</h2><p>MuJoCo and Menagerie models today. ROS 2 and Gazebo when an Ubuntu box exists.</p><span class="badge">CPU FIRST</span></div></section>
+  <section class="scene chap" id="c5"><div class="media"><div class="ph"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="26" y="26" width="48" height="48" rx="6"/><path d="M38 26V14M50 26V14M62 26V14M38 86V74M50 86V74M62 86V74M26 38H14M26 50H14M26 62H14M86 38H74M86 50H74M86 62H74"/><rect x="40" y="40" width="20" height="20"/></svg></div></div>
+    <div><div class="n">05 / PHYSICAL AI</div><h2>NVIDIA stack</h2><p>Isaac Lab, GR00T and Cosmos are planned for a GPU host. Nothing here claims they run yet.</p><span class="badge">GPU-GATED</span></div></section>
+  <section class="scene chap" id="c6"><div class="media"><div class="ph"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M50 14 22 30v36l28 16 28-16V30z"/><path d="M22 30l28 16 28-16M50 46v36"/></svg></div></div>
+    <div><div class="n">06 / CAD</div><h2>CAD &amp; hardware</h2><p>Where the CAD and BOMs live, with every license, copyleft flagged.</p><span class="badge">REFERENCE</span></div></section>
+
+  <section class="scene facts" id="s3">
+    <div class="fact"><b>273</b><span>parts indexed in the Asimov-1 teardown</span></div>
+    <div class="fact"><b>32</b><span>open-source robotics projects vetted</span></div>
+    <div class="fact"><b>11</b><span>offline robot tools, sim only</span></div>
+    <div class="fact"><b>0</b><span>GPUs needed for what runs today</span></div>
+  </section>
+
+  <section class="scene end" id="s4"><div class="center">
+    <svg class="mark" viewBox="0 0 32 32" style="width:90px"><path d="M16 3 6 19h6l-3 10h14l-3-10h6z"/></svg>
+    <h1>Open robotics,<br><em>built in the open.</em></h1>
+    <div class="url">github.com/IzzoSol/shaddai-asimov-project</div>
+    <div class="small">Illustrative sim renders · not real robot footage</div>
+  </div></section>
+
+  <div class="bar t"></div><div class="bar b"></div>
+  <div class="hud l" id="hud">ASIMOV · S.A.P.</div><div class="hud r">MADE WITH HYPERFRAMES</div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const show = (id, at, dur) => {
+      tl.set(id, { autoAlpha: 1 }, at).set(id, { autoAlpha: 0 }, at + dur);
+    };
+    // 0 – 2.6 · boot + wordmark
+    show('#s1', 0, 2.6);
+    tl.from('#s1 .boot li', { autoAlpha: 0, x: -16, duration: 0.25, stagger: 0.18 }, 0.1)
+      .fromTo('.scan', { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: 'power2.inOut' }, 0.1)
+      .to('.scan', { autoAlpha: 0, duration: 0.3 }, 1.2)
+      .to('#s1 .boot', { autoAlpha: 0, duration: 0.2 }, 0.8)
+      .from('#s1 .mark', { scale: 0.4, autoAlpha: 0, duration: 0.5, ease: 'back.out(2)' }, 0.8)
+      .from('#s1 .word span', { yPercent: 120, duration: 0.7, stagger: 0.05, ease: 'expo.out' }, 0.95)
+      .from('#s1 .tag', { autoAlpha: 0, y: 12, duration: 0.4 }, 1.5)
+      .to('#s1 .center', { scale: 1.12, autoAlpha: 0, duration: 0.4, ease: 'power2.in' }, 2.2);
+    // 2.6 – 10.4 · six chapters, 1.3s each, push-in and slide
+    ['#c1', '#c2', '#c3', '#c4', '#c5', '#c6'].forEach((id, i) => {
+      const at = 2.6 + i * 1.3;
+      show(id, at, 1.3);
+      tl.fromTo(`${id} .media`, { scale: 1.08, x: 60 }, { scale: 1, x: 0, duration: 1.3, ease: 'power2.out' }, at)
+        .from(`${id} .n`, { autoAlpha: 0, y: 14, duration: 0.3 }, at + 0.05)
+        .from(`${id} h2`, { autoAlpha: 0, y: 40, duration: 0.45, ease: 'expo.out' }, at + 0.1)
+        .from(`${id} p`, { autoAlpha: 0, y: 20, duration: 0.4 }, at + 0.25)
+        .from(`${id} .badge`, { autoAlpha: 0, scale: 0.8, duration: 0.3 }, at + 0.4);
+    });
+    // 10.4 – 12.6 · facts
+    show('#s3', 10.4, 2.2);
+    tl.from('#s3 .fact', { autoAlpha: 0, y: 50, duration: 0.5, stagger: 0.12, ease: 'expo.out' }, 10.45);
+    // 12.6 – 15 · end card
+    show('#s4', 12.6, 2.4);
+    tl.from('#s4 .mark', { autoAlpha: 0, scale: 0.5, duration: 0.4 }, 12.65)
+      .from('#s4 h1', { autoAlpha: 0, y: 40, duration: 0.6, ease: 'expo.out' }, 12.75)
+      .from('#s4 .url', { autoAlpha: 0, duration: 0.4 }, 13.2)
+      .from('#s4 .small', { autoAlpha: 0, duration: 0.4 }, 13.4)
+      .to({}, { duration: 0.01 }, 14.99);
+    window.__timelines = window.__timelines || {};
+    window.__timelines.root = tl;
+  </script>
+</div>
+</body>
+</html>

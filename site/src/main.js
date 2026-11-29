@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { modules, roadmap } from './data/modules.js';
 import { tools } from './data/catalog.js';
 import { projects, categories, cardHTML, addCardHTML, detailHTML, getProject, icon } from './projects.js';
-import { SPECIES, height, crown, carbonT } from './data/species.js';
+import { shouldPlayIntro, playIntro } from './intro.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -28,14 +28,67 @@ title.innerHTML = title.innerHTML
   .map((part) => (part.startsWith('<br') ? part : part.split(' ').filter(Boolean).map((w) => `<span class="w"><span>${w}</span></span>`).join(' ')))
   .join('');
 
-if (!reduce) {
-  gsap.timeline({ delay: 0.2 })
+function heroEntrance() {
+  if (reduce) return;
+  gsap.timeline({ delay: 0.1 })
     .from('.kicker', { y: 16, opacity: 0, duration: 0.6, ease: 'power3.out' })
     .from('.hero-title .w > span', { yPercent: 110, duration: 1, stagger: 0.06, ease: 'expo.out' }, '-=0.3')
     .from('.hero-sub', { y: 20, opacity: 0, duration: 0.8, ease: 'power3.out' }, '-=0.6')
     .from('.hero-cta > *', { y: 16, opacity: 0, duration: 0.6, stagger: 0.08, ease: 'power3.out' }, '-=0.5')
     .from('.hud > div', { x: 20, opacity: 0, duration: 0.6, stagger: 0.08 }, '-=0.5');
+}
+if (!reduce) {
   gsap.to('.hero-copy', { yPercent: -18, opacity: 0.15, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+}
+
+// ── cinematic intro → shutter opens on the live hero ──
+const introEl = $('#intro');
+if (introEl && shouldPlayIntro()) {
+  playIntro(introEl, {
+    labels: categories.filter((c) => c.id !== 'sap').map((c) => c.label),
+    onReveal: () => { hero?.start?.(); heroEntrance(); },
+  });
+} else {
+  introEl?.remove();
+  document.documentElement.classList.remove('intro-on');
+  heroEntrance();
+}
+
+// ── reel (HyperFrames render) ──
+const reelDlg = $('#reel'), reelVid = $('#reel-video');
+$('#reel-open').addEventListener('click', () => { reelDlg.showModal(); reelVid.play().catch(() => {}); });
+const closeReel = () => { reelVid.pause(); reelDlg.close(); };
+$('#reel-close').addEventListener('click', closeReel);
+reelDlg.addEventListener('click', (e) => { if (e.target === reelDlg) closeReel(); });
+reelDlg.addEventListener('close', () => reelVid.pause());
+
+// ── chapters: scroll-driven horizontal reel of every category ──
+const chapTrack = $('#chap-track');
+chapTrack.innerHTML = categories.map((c, i) => {
+  const list = projects.filter((p) => p.category === c.id);
+  const img = list.find((p) => p.image);
+  return `
+  <article class="chap" data-cat="${c.id}">
+    <div class="chap-media">${img ? `<img src="${esc(img.image)}" alt="" loading="lazy" />` : `<div class="ph">${icon(c.id)}</div>`}</div>
+    <div class="chap-body">
+      <span class="chap-n">${String(i + 1).padStart(2, '0')}</span>
+      <h3>${esc(c.label)}</h3>
+      <p>${esc(c.blurb)}</p>
+      <footer><span class="shui-badge">${list.length} ${list.length === 1 ? 'project' : 'projects'}</span><a class="shui-btn soft sm" href="#projects" data-tab-link="${c.id}">Open ${esc(c.label)} →</a></footer>
+    </div>
+  </article>`;
+}).join('');
+const wide = matchMedia('(min-width: 900px)');
+if (!reduce && wide.matches) {
+  const dist = () => chapTrack.scrollWidth - chapTrack.parentElement.clientWidth;
+  gsap.to(chapTrack, {
+    x: () => -dist(), ease: 'none',
+    scrollTrigger: { trigger: '#chapters', pin: '.chap-pin', start: 'top top', end: () => `+=${dist()}`, scrub: 0.6, invalidateOnRefresh: true,
+      onUpdate: (s) => $('.chap-progress span').style.transform = `scaleX(${s.progress})` },
+  });
+  gsap.utils.toArray('.chap').forEach((el) => gsap.from(el.querySelector('.chap-media'), { scale: 1.15, ease: 'none', scrollTrigger: { trigger: '#chapters', start: 'top top', end: 'bottom bottom', scrub: true } }));
+} else {
+  document.documentElement.classList.add('chap-stack');
 }
 
 // ── topbar ──
@@ -58,7 +111,7 @@ $('#module-grid').innerHTML = modules.map((m, i) => `
     <code>${esc(m.path)}</code>
     <footer>
       ${m.tab ? `<a class="shui-btn soft sm" href="#projects" data-tab-link="${m.tab}">Open tab</a>` : m.href?.startsWith('#') ? `<a class="shui-btn soft sm" href="${m.href}">Open section</a>` : ''}
-      <a class="shui-btn ghost sm" href="${m.ext}" target="_blank" rel="noopener">Source ↗</a>
+      ${m.ext ? `<a class="shui-btn ghost sm" href="${m.ext}" target="_blank" rel="noopener">Source ↗</a>` : ''}
     </footer>
   </article>`).join('');
 // pointer-tracked glow on cards
@@ -108,51 +161,6 @@ $('#timeline').innerHTML = roadmap.map((r) => `
     <p>${esc(r.body)}</p>
   </li>`).join('');
 
-// ── forest twin calculator ──
-const sel = $('#species'), yrs = $('#years'), cnt = $('#count');
-sel.innerHTML = Object.keys(SPECIES).map((s) => `<option>${s}</option>`).join('');
-const chart = $('#twin-chart'), ctx = chart.getContext('2d');
-function fmt(n, d = 1) { return n.toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d }); }
-function drawTwin() {
-  const p = SPECIES[sel.value], y = +yrs.value, n = +cnt.value;
-  $('#years-out').textContent = y; $('#count-out').textContent = n;
-  const h = height(y, p);
-  $('#st-h').textContent = fmt(h);
-  $('#st-c').textContent = fmt(crown(h, p));
-  $('#st-co2').textContent = fmt(carbonT(h, p) * n, 1);
-
-  const W = chart.width, H = chart.height, pad = 34;
-  ctx.clearRect(0, 0, W, H);
-  ctx.font = '11px "Share Tech Mono", monospace';
-  ctx.strokeStyle = 'rgba(120,150,140,.18)'; ctx.fillStyle = '#6f8a80';
-  for (let i = 0; i <= 5; i++) {
-    const yy = pad + ((H - pad * 2) * i) / 5;
-    ctx.beginPath(); ctx.moveTo(pad, yy); ctx.lineTo(W - 10, yy); ctx.stroke();
-    ctx.fillText(String(Math.round(25 - i * 5)), 6, yy + 4);
-  }
-  ctx.fillText('m', 6, pad - 14);
-  ctx.fillText('year 0', pad, H - 10); ctx.fillText('15', W - 26, H - 10);
-  const X = (a) => pad + ((W - pad - 10) * a) / 15, Y = (m) => H - pad - ((H - pad * 2) * m) / 25;
-  // other species, faint
-  Object.values(SPECIES).forEach((q) => {
-    ctx.beginPath();
-    for (let a = 0; a <= 15; a += 0.25) { const m = height(a, q); a ? ctx.lineTo(X(a), Y(m)) : ctx.moveTo(X(a), Y(m)); }
-    ctx.strokeStyle = 'rgba(0,229,160,.12)'; ctx.lineWidth = 1; ctx.stroke();
-  });
-  // chosen species, filled up to year
-  const grad = ctx.createLinearGradient(0, pad, 0, H - pad);
-  grad.addColorStop(0, 'rgba(0,229,160,.35)'); grad.addColorStop(1, 'rgba(0,229,160,0)');
-  ctx.beginPath(); ctx.moveTo(X(0), Y(0));
-  for (let a = 0; a <= y; a += 0.25) ctx.lineTo(X(a), Y(height(a, p)));
-  ctx.lineTo(X(y), Y(0)); ctx.closePath(); ctx.fillStyle = grad; ctx.fill();
-  ctx.beginPath();
-  for (let a = 0; a <= 15; a += 0.25) { const m = height(a, p); a ? ctx.lineTo(X(a), Y(m)) : ctx.moveTo(X(a), Y(m)); }
-  ctx.strokeStyle = '#00e5a0'; ctx.lineWidth = 2; ctx.stroke();
-  ctx.beginPath(); ctx.arc(X(y), Y(h), 5, 0, Math.PI * 2); ctx.fillStyle = '#eafff6'; ctx.fill();
-  ctx.beginPath(); ctx.arc(X(y), Y(h), 10, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(0,229,160,.5)'; ctx.stroke();
-}
-[sel, yrs, cnt].forEach((el) => el.addEventListener('input', drawTwin));
-drawTwin();
 
 // ── scroll reveals + counters ──
 if (!reduce) {
@@ -189,7 +197,6 @@ function setTab(id, { scroll = false } = {}) {
   gridEl.innerHTML = list.map(cardHTML).join('') + (id === 'all' ? addCardHTML() : '');
   document.querySelectorAll('.panel').forEach((p) => (p.hidden = p.dataset.cat !== id));
   if (id === 'humanoids') import('./bom.js').then((m) => m.initBom());
-  if (id === 'forest') drawTwin();
   if (!reduce) gsap.from(gridEl.children, { y: 16, opacity: 0, duration: 0.45, stagger: 0.035, ease: 'power2.out', overwrite: true, clearProps: 'all' });
   if (scroll) $('#projects').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   ScrollTrigger.refresh();

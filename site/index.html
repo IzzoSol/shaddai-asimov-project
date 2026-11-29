@@ -4,14 +4,41 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Asimov — the open robotics hub · S.A.P.</title>
-  <meta name="description" content="The master hub for the Shaddai Asimov Project: humanoids, quadrupeds, arms, simulation, NVIDIA physical AI, CAD, assistive robotics and a forest digital twin, with a vetted catalog of open-source robotics code." />
+  <meta name="description" content="The master hub for the Shaddai Asimov Project: humanoids, quadrupeds, arms, simulation, NVIDIA physical AI, CAD and assistive robotics, with a vetted catalog of open-source robotics code." />
   <meta name="theme-color" content="#03090a" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 3 6 19h6l-3 10h14l-3-10h6z' fill='%2300e5a0'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    // decide before first paint whether the intro covers the page (logic mirrors src/intro.js)
+    (function () { try {
+      var q = location.search.indexOf('intro') > -1;
+      var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var deep = location.hash && location.hash !== '#top';
+      if (q || (!rm && !deep && !sessionStorage.getItem('asimov-intro'))) document.documentElement.classList.add('intro-on');
+    } catch (e) {} })();
+  </script>
 </head>
 <body>
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-shutter t"></div><div class="intro-shutter b"></div>
+    <div class="intro-bar t"></div><div class="intro-bar b"></div>
+    <ol class="intro-boot">
+      <li>&gt; asimov hub · boot</li>
+      <li>&gt; loading projects.json</li>
+      <li>&gt; sim scene: humanoid · quadruped · arm</li>
+      <li>&gt; status: open source first</li>
+    </ol>
+    <div class="intro-scan"></div>
+    <div class="intro-cut"></div>
+    <div class="intro-center">
+      <svg class="intro-mark" viewBox="0 0 32 32"><path d="M16 3 6 19h6l-3 10h14l-3-10h6z"/></svg>
+      <p class="intro-word"><span>A</span><span>S</span><span>I</span><span>M</span><span>O</span><span>V</span></p>
+      <p class="intro-tag">Shaddai Asimov Project · open robotics hub</p>
+    </div>
+    <button class="intro-skip shui-btn ghost sm" type="button">Skip intro</button>
+  </div>
   <a class="skip" href="#projects">Skip to projects</a>
 
   <header class="topbar" id="topbar">
@@ -36,10 +63,11 @@
       <div class="hero-copy">
         <p class="kicker"><span class="dot"></span> Shaddai Asimov Project · master hub</p>
         <h1 class="hero-title" data-split>Open robotics,<br/>built in the open.</h1>
-        <p class="hero-sub">Asimov is the master hub for the robots we study, simulate and build: humanoids, quadrupeds, arms, simulation, CAD, and one forest twin that started it all. Every project has a status, a license and a link.</p>
+        <p class="hero-sub">Asimov is the master hub for the robots we study, simulate and build: humanoids, quadrupeds, arms, simulation, NVIDIA physical AI and CAD. Every project has a status, a license and a link.</p>
         <div class="hero-cta">
           <a class="shui-btn lg" href="#projects">Browse the projects</a>
           <a class="shui-btn ghost lg" href="#projects" data-tab-link="humanoids">Open the Asimov-1 parts</a>
+          <button class="reel-btn" type="button" id="reel-open"><span class="play" aria-hidden="true"></span>Watch the reel <small>0:15</small></button>
         </div>
       </div>
       <div class="hud" aria-hidden="true">
@@ -64,9 +92,21 @@
     <!-- ───────────── FACTS ───────────── -->
     <section class="facts" aria-label="Checked facts from the repo">
       <div class="fact reveal"><b data-count="32">32</b><span>open-source robotics projects vetted, each with a license</span><code>docs/open-source-robotics-tools.md</code></div>
-      <div class="fact reveal"><b data-count="84">84</b><span>behavioural assertions on the tree-fund contracts</span><code>sap-canopy/contracts</code></div>
-      <div class="fact reveal"><b data-count="65">65</b><span>offline assertions on the payments leg</span><code>backend/ · npm test</code></div>
+      <div class="fact reveal"><b data-count="25">25</b><span>degrees of freedom on the open Asimov-1 humanoid we document</span><code>asimov-1-tech/</code></div>
+      <div class="fact reveal"><b data-count="11">11</b><span>offline robot tools, sim only, Python standard library</span><code>asimov-1-tech/tools</code></div>
       <div class="fact reveal"><b data-count="273">273</b><span>parts indexed in the Asimov-1 teardown reference</span><code>asimov-1-tech/data</code></div>
+    </section>
+
+    <!-- ───────────── CHAPTERS (scroll-driven reel) ───────────── -->
+    <section class="chapters" id="chapters" aria-label="The hub, chapter by chapter">
+      <div class="chap-pin">
+        <div class="chap-head">
+          <p class="eyebrow">The hub, chapter by chapter</p>
+          <h2>Every area, one scroll.</h2>
+        </div>
+        <div class="chap-viewport"><div class="chap-track" id="chap-track"></div></div>
+        <div class="chap-progress" aria-hidden="true"><span></span></div>
+      </div>
     </section>
 
     <!-- ───────────── PROJECTS ───────────── -->
@@ -129,7 +169,7 @@
       <div class="split-copy">
         <p class="eyebrow">Quadruped lab</p>
         <h2>A walking robot in a tree plot, on a laptop.</h2>
-        <p class="">The first build is small on purpose: an original MIT-licensed quadruped in MuJoCo that trots between trees. It's the sketch of a Proof-of-Tree inspection robot, a machine that walks a planting and looks at what's actually growing.</p>
+        <p class="">The first build is small on purpose: an original MIT-licensed quadruped in MuJoCo that trots between trees. It's the smallest useful step: a body, a gait and a camera, all on CPU.</p>
         <ol class="steps">
           <li><b>Now</b> Run the plot quadruped. It's in the repo and works on CPU.</li>
           <li><b>Next</b> Swap in a real model from MuJoCo Menagerie, like Mini Pupper or Berkeley Humanoid Lite.</li>
@@ -169,7 +209,7 @@
 
         <!-- Simulation -->
         <div class="panel" data-cat="sim" hidden>
-          <div class="panel-head"><h3>Simulate on CPU now.</h3><p>The default simulator is MuJoCo, which runs on the same laptop that runs EduTwin. ROS 2 and Gazebo need an Ubuntu box.</p></div>
+          <div class="panel-head"><h3>Simulate on CPU now.</h3><p>The default simulator is MuJoCo, which runs on the same 8 GB laptop as everything else here. ROS 2 and Gazebo need an Ubuntu box.</p></div>
           <div class="lanes lanes-2">
             <div class="lane">
               <h3><span class="lamp ok"></span>Runs here today</h3>
@@ -242,50 +282,9 @@
           <div class="panel-head"><h3>Assistive robotics, research only.</h3><p>The Open Source Leg is a research prosthetic platform from the University of Michigan's Neurobionics Lab. We track it as a reference and imagine explainable rehab-motion logs. It is not a medical device, and nothing here makes a clinical claim.</p></div>
         </div>
 
-        <!-- Forest -->
-        <div class="panel" data-cat="forest" hidden>
-          <!-- ───────────── FOREST TWIN ───────────── -->
-    <div class="panel-split split rev">
-      <div class="split-copy">
-        <p class="eyebrow">Forest digital twin &amp; Proof-of-Tree</p>
-        <h2 class="">See what fifteen years of canopy means.</h2>
-        <p class="">Tree-planting programs fund and verify trees. Simulation stacks model cities. S.A.P. sits in between: a fast, private explainer that shows a community what a planting could grow into. The numbers below use the same growth formula as <code>sap-canopy/urban_forest_explainer.py</code>.</p>
-        <div class="twin-controls">
-          <label class="shui-label" for="species">Species</label>
-          <select class="shui-field" id="species"></select>
-          <div class="row2">
-            <div>
-              <label class="shui-label" for="years">Years after planting · <span id="years-out">10</span></label>
-              <input type="range" id="years" min="1" max="15" value="10" />
-            </div>
-            <div>
-              <label class="shui-label" for="count">Trees · <span id="count-out">100</span></label>
-              <input type="range" id="count" min="10" max="1000" step="10" value="100" />
-            </div>
-          </div>
-        </div>
-        <p class="caveat">Illustrative averages, not site-specific predictions.</p>
-        <ul class="links">
-          <li><code>sap-canopy/</code> Three.js urban and mangrove twin, plus the EduTwin explainer</li>
-          <li><code>asimov-center/</code> immersive canopy view, 15-year sim, mission control</li>
-          <li><code>sap-canopy/contracts/</code> escrow with a 1% tree fund and a Proof-of-Tree claim, tested locally</li>
-        </ul>
-      </div>
-      <div class="split-media">
-        <div class="twin-panel shui-card">
-          <header><h3>Plot projection</h3><span class="shui-badge">illustrative</span></header>
-          <div class="twin-stats">
-            <div><b id="st-h">–</b><span>height per tree (m)</span></div>
-            <div><b id="st-c">–</b><span>crown area per tree (m²)</span></div>
-            <div><b id="st-co2">–</b><span>carbon proxy for the plot (tCO₂e)</span></div>
-          </div>
-          <canvas id="twin-chart" width="560" height="260" aria-label="Height over time for the chosen species"></canvas>
-        </div>
-        <p class="note">Izzo is a Treegens ambassador. This project isn't an official Treegens product or partnership, and no live tree-fund wallet is set up yet.</p>
-      </div>
-    </div>
-
-    
+        <!-- S.A.P. tech (reserved) -->
+        <div class="panel" data-cat="sap" hidden>
+          <div class="panel-head"><h3>Reserved for the full S.A.P. tech.</h3><p>This slot is held open on purpose. The project's scope is being confirmed, and nothing goes here until it is.</p></div>
         </div>
       </div>
     </section>
@@ -334,7 +333,7 @@
   <footer class="foot">
     <div>
       <p class="brand-sm">ASIMOV · Shaddai Asimov Project</p>
-      <p>MIT licensed. Third-party projects keep their own licenses. Not affiliated with NVIDIA, Menlo Research or Treegens. Names are used only to describe compatibility and plans.</p>
+      <p>MIT licensed. Third-party projects keep their own licenses. Not affiliated with NVIDIA or Menlo Research. Names are used only to describe compatibility and plans.</p>
     </div>
     <div class="foot-links">
       <a href="https://github.com/IzzoSol/shaddai-asimov-project" target="_blank" rel="noopener">Repository</a>
@@ -346,6 +345,14 @@
   <div class="detail" id="detail" hidden role="dialog" aria-modal="true" aria-labelledby="detail-title">
     <div class="detail-inner" id="detail-inner"></div>
   </div>
+
+  <dialog class="reel" id="reel" aria-labelledby="reel-title">
+    <div class="reel-inner">
+      <header><h3 id="reel-title">The hub in 15 seconds</h3><button class="shui-btn ghost sm" type="button" id="reel-close">Close</button></header>
+      <video id="reel-video" src="media/hub-reel.mp4" poster="media/hub-reel.jpg" controls playsinline preload="none" width="1280" height="720"></video>
+      <p class="note">Rendered from an HTML composition with <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">HyperFrames</a> (Apache-2.0), on a laptop, no paid services. Robot images are our own sim renders. Source: <code>site/reel/</code>.</p>
+    </div>
+  </dialog>
 
   <script type="module" src="/src/main.js"></script>
 </body>

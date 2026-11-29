@@ -12,7 +12,7 @@ const ICON = {
   nvidia: '<rect x="26" y="26" width="48" height="48" rx="6"/><path d="M38 26V14M50 26V14M62 26V14M38 86V74M50 86V74M62 86V74M26 38H14M26 50H14M26 62H14M86 38H74M86 50H74M86 62H74"/><rect x="40" y="40" width="20" height="20"/>',
   cad: '<path d="M50 14 22 30v36l28 16 28-16V30z"/><path d="M22 30l28 16 28-16M50 46v36"/>',
   health: '<path d="M30 14c14 6 22 20 20 38s-2 28 6 34M30 14v10"/><circle cx="56" cy="86" r="5"/><path d="M62 60h18"/>',
-  forest: '<path d="M50 14 30 46h12L26 72h48L58 46h12z"/><path d="M50 72v16"/>',
+  sap: '<rect x="18" y="18" width="64" height="64" rx="8" stroke-dasharray="6 6"/><path d="M50 38v24M38 50h24"/>',
 };
 export const icon = (cat) => `<svg class="pic" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICON[cat] || ''}</svg>`;
 const st = (k) => data.statuses[k] || { label: k, tone: '' };

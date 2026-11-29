@@ -3,12 +3,14 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "The S.A.P. / Asimov master hub site: robotics lab, simulation, forest digital twin, open-source catalog, roadmap.",
+  "description": "The Asimov master hub site: robotics and AI projects, Asimov-1 parts explorer, simulation, open-source catalog, roadmap.",
   "license": "MIT",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview --port 4173"
+    "preview": "vite preview --port 4173",
+    "reel": "./reel/render.sh",
+    "lint:visual": "node tools/visual-lint.mjs --url http://localhost:4173/"
   },
   "dependencies": {
     "gsap": "^3.15.1",

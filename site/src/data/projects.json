@@ -444,14 +444,19 @@
       "id": "opendog-v3",
       "title": "OpenDogV3",
       "category": "quadrupeds",
-      "status": "reference",
+      "status": "tested",
       "summary": "A larger, fully printable quadruped with CAD, a bill of materials and ODrive-based control. A workshop build.",
       "path": "robotics/opendog-v3/",
       "catalog": "OpenDogV3",
       "limits": [
-        "Not a one-command sim. You read the repo and plan a parts order before building."
+        "Not a one-command sim. You read the repo and plan a parts order before building.",
+        "The sizing tool is a planning estimate: robot, motor and reduction numbers are approximate guesses and the motors are generic example classes, not products; idealised ground forces, straight-line trot, steady-state thermal only; nothing is built yet"
       ],
       "links": [
+        {
+          "label": "robotics/opendog-v3-actuators/ (actuator sizing)",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/feat/robotics-rotation/robotics/opendog-v3-actuators"
+        },
         {
           "label": "Upstream: XRobots/openDogV3",
           "url": "https://github.com/XRobots/openDogV3"
@@ -460,6 +465,9 @@
       "tags": [
         "printable",
         "BOM"
+      ],
+      "real": [
+        "Built by us (original code): robotics/opendog-v3-actuators/ sizes the 12 joint actuators for a ~20 kg printable quadruped from leg statics and a trot cycle, sweeps BLDC motor classes with belt/cycloid reductions, checks peak/RMS current, speed at bus voltage and winding temperature, estimates battery runtime and writes a CSV actuator list (self-test 13/13, unittest 7/7)"
       ]
     },
     {

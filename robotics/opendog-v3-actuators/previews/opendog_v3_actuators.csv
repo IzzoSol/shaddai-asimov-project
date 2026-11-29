@@ -1,0 +1,5 @@
+"# PLANNING ESTIMATE - approximate guesses, example motor classes (not products), no prices"
+joint,qty,motor_class_example,reduction,ratio,eff_guess,peak_joint_torque_nm,out_torque_at_i_max_nm,peak_current_a,rms_current_a,winding_c_est,speed_margin_rad_s,actuator_mass_kg_guess
+abd,4,example-5065-270kv,belt-2stage,20,0.9,12.1,27.6,21.9,11.4,45,541,0.77
+hip,4,example-5065-270kv,belt-2stage,20,0.9,9.9,27.6,17.9,5.9,34,462,0.77
+knee,4,example-8308-90kv,belt-2stage,20,0.9,33.3,66.2,20.0,9.4,62,88,0.97

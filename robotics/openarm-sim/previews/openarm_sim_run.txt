@@ -1,0 +1,107 @@
+{
+ "force_set_N": 15.0,
+ "contact_time_s": 0.717,
+ "force_rms_err_N": 0.6198316481454041,
+ "force_max_err_N": 2.4173485380122095,
+ "force_mean_N": 15.021769655731692,
+ "contact_loss_frac": 0.0,
+ "path_rms_err_mm": 7.443271715924964,
+ "path_max_err_mm": 13.392924377560156,
+ "wiped_path_m": 0.570605413949987,
+ "orient_max_err_deg": 3.2429867598121542,
+ "peak_tau_frac": [
+  0.3,
+  0.093,
+  0.065,
+  0.214,
+  0.091,
+  0.123,
+  0.058
+ ],
+ "peak_tau_Nm": [
+  12.02,
+  3.71,
+  1.75,
+  5.77,
+  0.63,
+  0.86,
+  0.41
+ ],
+ "peak_qd_frac": [
+  0.314,
+  0.174,
+  0.14,
+  0.539,
+  0.079,
+  0.087,
+  0.082
+ ],
+ "torque_sat_frac": 0.0,
+ "steps": 6018,
+ "mass_error": 0.08,
+ "mu": 0.3,
+ "k_contact": 20000.0,
+ "fails": [],
+ "ok": true
+}
+
+sweep: force set point (N) x surface stiffness (N/m) -> rms err N / peak torque use / ok
+k=  5000  F= 5: 0.64/ 30%/ok  F=15: 0.64/ 30%/ok  F=30: 0.63/ 30%/ok  F=60: 0.63/ 55%/ok
+k= 20000  F= 5: 0.63/ 30%/ok  F=15: 0.62/ 30%/ok  F=30: 0.60/ 30%/ok  F=60: 0.57/ 54%/ok
+k=100000  F= 5: 0.63/ 32%/ok  F=15: 0.62/ 31%/ok  F=30: 0.59/ 31%/ok  F=60: 0.55/ 54%/ok
+exit 0
+
+--- stress: 150 N press
+{
+ "force_set_N": 150.0,
+ "contact_time_s": 0.717,
+ "force_rms_err_N": 77.00703939643151,
+ "force_max_err_N": 102.78709604167149,
+ "force_mean_N": 79.09986421994462,
+ "contact_loss_frac": 0.0,
+ "path_rms_err_mm": 149.33168130492209,
+ "path_max_err_mm": 226.81467414998693,
+ "wiped_path_m": 0.37599014785575413,
+ "orient_max_err_deg": 107.71245544968161,
+ "peak_tau_frac": [
+  1.0,
+  0.732,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  0.723
+ ],
+ "peak_tau_Nm": [
+  40.0,
+  29.27,
+  27.0,
+  27.0,
+  7.0,
+  7.0,
+  5.06
+ ],
+ "peak_qd_frac": [
+  2.605,
+  1.636,
+  6.841,
+  3.615,
+  0.877,
+  2.655,
+  2.379
+ ],
+ "torque_sat_frac": 0.5716417910447761,
+ "steps": 4020,
+ "mass_error": 0.08,
+ "mu": 0.3,
+ "k_contact": 20000.0,
+ "fails": [
+  "force RMS error 77.01 N > 1.50 N",
+  "torque limit hit on 57.2% of steps",
+  "joint speed limit exceeded"
+ ],
+ "ok": false
+}
+exit 1
+
+--- no force loop (feed-forward only), 25% model error, half loop: force RMS error 5.76 N (vs 0.62 N with the PI loop at 8%), from --self-test

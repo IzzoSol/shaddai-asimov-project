@@ -578,22 +578,29 @@
       "id": "openarm",
       "title": "OpenArm",
       "category": "arms",
-      "status": "reference",
+      "status": "tested",
       "summary": "A fully open, humanoid-scale arm for contact-rich work. A bigger step up from desk-scale SO-ARM100.",
       "path": "robotics/openarm/",
       "catalog": "OpenArm",
       "limits": [
         "CAD may be large, so our fetch skips LFS files.",
-        "No demo in the repo yet."
+        "openarm-sim: link lengths, masses and joint limits are guesses, not official OpenArm values; point contact, ideal torque actuators, single fixed arm; not tested on hardware."
       ],
       "links": [
         {
           "label": "Upstream: enactic/openarm",
           "url": "https://github.com/enactic/openarm"
+        },
+        {
+          "label": "robotics/openarm-sim/ (feat/robotics-rotation)",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/feat/robotics-rotation/robotics/openarm-sim"
         }
       ],
       "tags": [
         "hardware"
+      ],
+      "real": [
+        "Built by us: robotics/openarm-sim/ is a 7-DoF arm model (guessed sizes) with IK, Newton-Euler dynamics and a force-controlled wiping task on CPU. It held a 15 N press within 0.62 N RMS while wiping a figure-8, with no contact loss and 30% peak torque use. 9/9 self-test, 7/7 unit tests."
       ]
     },
     {

@@ -95,7 +95,8 @@
       "real": [
         "273 parts across 26 links, split into head, torso, pelvis and both arms and legs",
         "Part size, finish and a hardware flag for every entry",
-        "Offline robot tools, a CLI and a read-only MCP server in the same folder"
+        "Offline robot tools, a CLI and a read-only MCP server in the same folder",
+        "Print-bed planner: which printable parts fit a given bed and a plate-count estimate per assembly (tools/12_print_bed_planner.py)"
       ],
       "limits": [
         "The mesh file (asimov.bin) is not in the repo, so there is no shape viewer. The explorer draws each part's bounding box, not its real geometry.",

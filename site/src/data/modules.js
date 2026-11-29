@@ -17,9 +17,9 @@ export const modules = [
   { id: 'forest', n: '05', title: 'Forest digital twin', path: 'sap-canopy/ · asimov-center/', status: 'Live', tone: 'ok',
     blurb: 'A plot-scale digital twin — Three.js urban and mangrove scenes, the EduTwin explainer and a 15-year canopy sim — and the field-robot path that would walk it.',
     tab: 'forest', ext: `${REPO}/tree/main/asimov-center` },
-  { id: 'sap', n: '07', title: 'S.A.P. tech', path: 'to be confirmed', status: 'Slot', tone: '',
-    blurb: 'A reserved slot for the full S.A.P. tech project. Its scope is being confirmed, so there is nothing to show yet.',
-    tab: 'sap', ext: null },
+  { id: 'sap', n: '07', title: 'S.A.P. — the full program', path: 'sap-canopy/ · backend/ · docs/', status: 'Live', tone: 'ok',
+    blurb: 'Our own green-initiative stack in three legs: the EduTwin explainer and canopy twin, a treasury that records fee routing without custody, and escrow contracts. Tests behind each leg, honest limits on the page.',
+    tab: 'sap', ext: `${REPO}/blob/main/README.md` },
 ];
 
 export const roadmap = [

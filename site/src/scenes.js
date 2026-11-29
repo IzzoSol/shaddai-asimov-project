@@ -3,6 +3,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { loadRobot } from './models.js';
 import { modules } from './data/modules.js';
+import growth from './data/sap-growth.json';
 
 // One entry per page header. build(ctx) adds real models and props and returns
 // { update(t, dt) } for per-frame motion. Configuration only; the engine is stage.js.
@@ -300,13 +301,97 @@ export const SCENES = {
     },
   },
 
-  // ───────── S.A.P.: a reserved bay, a dormant outline under a light ─────────
+  // ───────── S.A.P.: a one-hectare plot grows for fifteen years on the program's own calibrated curve ─────────
   sap: {
-    accent: '#7cffd0', fog: 0.036, exposure: 1, cam: { r: 11, y: 2.6, ty: 1.7, swing: 0.2 }, shift: 0.14,
+    accent: '#7cffd0', bg: '#02080a', fog: 0.034, exposure: 0.95, cam: { r: 14, y: 4, ty: 1.3, swing: 0.2 }, shift: 0.14, seed: 9, thumbT: 11,
+    terrain: { amp: 2.6, flat: 20, low: '#020b07', high: '#0a2a1c', size: 90, seg: 120 },
     build(ctx) {
-      ctx.pedestal(0, -0.6, 1.8); ctx.pedestal(-6, -3, 1.2); ctx.pedestal(6, -3, 1.2);
-      ctx.cone(0, -0.6, 10, 3, ctx.accent, 0.16);
-      ctx.pending.push(cloudTwin(ctx, { m: 'lo-booster_t1.glb', h: 3.4, x: 0, z: -0.6, y: 0.22, count: 26000, a: '#2fae8c', b: '#d6fff3', size: 0.04, alpha: 0.28 }));
+      const cols = 9, rows = 5, gap = 1.7, cz = -4.4;
+      const n = cols * rows;
+      // a mangrove: stilt roots, a trunk and a lumpy crown, painted by height
+      const paint = (g, c1, c2) => {
+        const p = g.attributes.position, col = new Float32Array(p.count * 3), A = new THREE.Color(c1), B = new THREE.Color(c2), C = new THREE.Color();
+        let lo = 1e9, hi = -1e9; for (let i = 0; i < p.count; i++) { lo = Math.min(lo, p.getY(i)); hi = Math.max(hi, p.getY(i)); }
+        for (let i = 0; i < p.count; i++) { C.copy(A).lerp(B, (p.getY(i) - lo) / (hi - lo + 1e-6)); col.set([C.r, C.g, C.b], i * 3); }
+        g.setAttribute('color', new THREE.BufferAttribute(col, 3)); return g;
+      };
+      const roots = [];
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * TAU;
+        const r = new THREE.CylinderGeometry(0.02, 0.05, 0.9, 5).translate(0, 0.45, 0).rotateZ(0.5).rotateY(a).translate(Math.cos(a) * 0.12, 0, Math.sin(a) * 0.12);
+        roots.push(paint(r, '#150c08', '#33210f'));
+      }
+      const trunk = paint(new THREE.CylinderGeometry(0.06, 0.1, 1.1, 6).translate(0, 0.9, 0), '#1b110a', '#2e1d10');
+      const crown = (x, y, z, r) => {
+        const g = new THREE.IcosahedronGeometry(r, 1).toNonIndexed(); const q = g.attributes.position;
+        for (let i = 0; i < q.count; i += 3) { const k = 0.8 + ctx.rng() * 0.4; for (let j = 0; j < 3; j++) q.setXYZ(i + j, q.getX(i + j) * k, q.getY(i + j) * k * 0.78, q.getZ(i + j) * k); }
+        return paint(g.translate(x, y, z), '#06311f', '#1fb06a');
+      };
+      const parts = [...roots, trunk, crown(0, 1.75, 0, 0.62), crown(0.38, 1.5, 0.14, 0.44), crown(-0.34, 1.55, -0.2, 0.46)].map((g) => (g.index ? g.toNonIndexed() : g));
+      const geo = mergeGeometries(parts);
+      const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82, flatShading: true });
+      const mesh = new THREE.InstancedMesh(geo, mat, n);
+      const col = new THREE.Color();
+      const spots = [];
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const i = r * cols + c;
+        spots.push({ x: (c - (cols - 1) / 2) * gap + (ctx.rng() - 0.5) * 0.35, z: cz + (r - (rows - 1) / 2) * gap * 1.15 + (ctx.rng() - 0.5) * 0.35, k: 0.82 + ctx.rng() * 0.3, yaw: ctx.rng() * TAU });
+        col.setHSL(0.4 + ctx.rng() * 0.05, 0.55, 0.45 + ctx.rng() * 0.2); mesh.setColorAt(i, col);
+      }
+      ctx.scene.add(mesh); ctx.track(geo); ctx.track(mat);
+      // the plot boundary, a thin glowing frame on the ground
+      const W = cols * gap + 0.6, D = rows * gap * 1.15 + 0.6;
+      const frame = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([[-W / 2, 0.06, cz - D / 2], [W / 2, 0.06, cz - D / 2], [W / 2, 0.06, cz + D / 2], [-W / 2, 0.06, cz + D / 2]].map((v) => new THREE.Vector3(...v))), new THREE.LineBasicMaterial({ color: ctx.accent, transparent: true, opacity: 0.8 }));
+      ctx.scene.add(frame); ctx.track(frame.geometry); ctx.track(frame.material);
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshBasicMaterial({ color: '#0b3b2a', transparent: true, opacity: 0.35, depthWrite: false }));
+      floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0.04, cz); ctx.scene.add(floor); ctx.track(floor.geometry); ctx.track(floor.material);
+      ctx.cone(0, cz, 12, 6, '#9affc4', 0.07);
+
+      // the readout card: real numbers from sap-canopy/forest_edutwin/data/growth_reference.csv
+      const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 320;
+      const g = cv.getContext('2d');
+      const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+      const cmat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, toneMapped: false });
+      const cgeo = new THREE.PlaneGeometry(4.2, 1.31);
+      const card = new THREE.Mesh(cgeo, cmat); card.position.set(0, 4.3, cz - 3.4); ctx.scene.add(card); ctx.track(cgeo); ctx.track(cmat); ctx.track(tex);
+      let shown = -1;
+      const drawCard = (yr) => {
+        const lo = Math.min(14, Math.floor(yr)), f = yr - lo, mg = growth.mangrove;
+        const cp = mg.canopy[lo] + (mg.canopy[lo + 1] - mg.canopy[lo]) * f, co = mg.co2e[lo] + (mg.co2e[lo + 1] - mg.co2e[lo]) * f;
+        g.fillStyle = '#04100d'; g.fillRect(0, 0, 1024, 320);
+        const gr = g.createLinearGradient(0, 0, 1024, 320); gr.addColorStop(0, 'rgba(0,229,160,.26)'); gr.addColorStop(1, 'rgba(0,229,160,0)'); g.fillStyle = gr; g.fillRect(0, 0, 1024, 320);
+        g.strokeStyle = '#00e5a0'; g.lineWidth = 5; g.strokeRect(8, 8, 1008, 304);
+        g.fillStyle = '#00e5a0'; g.font = '600 30px "Share Tech Mono", monospace'; g.fillText('MANGROVE · 1 HECTARE', 36, 62);
+        g.fillStyle = '#eafff6'; g.font = '700 116px Rajdhani, sans-serif'; g.fillText(`YEAR ${Math.round(yr)}`, 36, 176);
+        g.font = '700 58px Rajdhani, sans-serif'; g.fillText(`${cp.toFixed(1)}% canopy`, 560, 120); g.fillText(`${co.toFixed(0)} t CO₂e`, 560, 186);
+        g.fillStyle = '#8fb3a6'; g.font = '24px "Share Tech Mono", monospace'; g.fillText('Illustrative averages, not site-specific predictions.', 36, 282);
+        g.fillStyle = 'rgba(0,229,160,.25)'; g.fillRect(36, 210, 952, 8); g.fillStyle = '#00e5a0'; g.fillRect(36, 210, 952 * (yr / 15), 8);
+        tex.needsUpdate = true;
+      };
+
+      spawn(ctx, { m: 'unitree_go2.glb', h: 1.0, x: 0, z: cz + 4.4, mo: 'trot', gait: 7, path: { cx: 0, cz: cz + 4.6, rx: 5.2, rz: 0.7, w: 0.3 } });
+      spawn(ctx, { m: 'anymal_c.glb', h: 1.6, x: 0, z: cz - 4.2, phase: 2, mo: 'trot', gait: 6, path: { cx: 0, cz: cz - 4.4, rx: 5, rz: 0.6, w: -0.26 } });
+      spawn(ctx, {
+        m: 'skydio_x2.glb', h: 0.8, x: 0, z: 0, y: 4, mo: 'custom',
+        fn(bot, t, rec) { const a = t * 0.33; rec.holder.position.set(Math.cos(a) * 7.4, 4.1 + Math.sin(a * 2) * 0.25, cz + Math.sin(a) * 5); rec.holder.rotation.set(0.1, -a + Math.PI, 0.12); },
+      });
+      const o = new THREE.Object3D();
+      return {
+        update(t) {
+          const yr = Math.min(15, (t % 22) * 1.0);
+          const canopy = (() => { const lo = Math.min(14, Math.floor(yr)), f = yr - lo, c = growth.mangrove.canopy; return (c[lo] + (c[lo + 1] - c[lo]) * f) / 100; })();
+          spots.forEach((sp, i) => {
+            const k = Math.min(1, Math.max(0, canopy * sp.k * 1.12));
+            const sc = 0.14 + 0.95 * Math.pow(k, 0.8);
+            o.position.set(sp.x, ctx.heightAt(sp.x, sp.z), sp.z); o.rotation.set(0, sp.yaw, 0); o.scale.setScalar(sc); o.updateMatrix();
+            mesh.setMatrixAt(i, o.matrix);
+          });
+          mesh.instanceMatrix.needsUpdate = true;
+          const q = Math.round(yr * 2);
+          if (q !== shown) { shown = q; drawCard(yr); }
+          card.quaternion.copy(ctx.camera.quaternion);
+        },
+      };
     },
   },
 

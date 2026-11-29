@@ -53,6 +53,10 @@ screens and drops itself if the frame rate falls under 40 fps, and the render
 loop pauses when the hero is off-screen. `prefers-reduced-motion` turns off the
 animation.
 
+## Origin markers
+
+Every project has an `origin`: `own` (built by us), `mixed` (our code or data on a third-party model or dataset) or `third` (someone else's project we track). Cards and detail pages show it, and each area page groups its projects under those headings. Third-party 3D robot models are labelled as outside assets in each page header and their licences live in `public/NOTICE.txt`. New code and scenes here are written from scratch; open-source projects are used as reference only.
+
 ## Add a project
 
 Everything on the Projects grid comes from [`src/data/projects.json`](src/data/projects.json).
@@ -92,4 +96,4 @@ partnerships.
 | Area scenes and card stills | `src/scenes.js` and `public/media/cat-*.jpg` (rendered from the vendored models with `tools/thumbs.html`) |
 
 Copy rules: no invented numbers, partnerships or token claims. Every number on
-the page comes from the repo. Scope is robotics and AI tech; the Forest Twin is one page, framed as a digital twin a field robot would walk. The S.A.P. tech page is a reserved slot until its scope is confirmed.
+the page comes from the repo. Scope is robotics and AI tech; the Forest Twin is one page, framed as a digital twin a field robot would walk. The S.A.P. page is the program's own showcase and its six project pages.

@@ -14,6 +14,8 @@ export const thumbFor = (p) => {
   const n = [...String(p.id)].reduce((a, c) => a + c.charCodeAt(0), 0);
   return assetUrl(`media/cat-${p.category}-${n % 2 ? 'a' : 'b'}.jpg`);
 };
+export const origins = data.origins;
+export const originOf = (p) => origins[p.origin] || origins.third;
 const st = (k) => data.statuses[k] || { label: k, tone: '' };
 
 export function resolve(p) {
@@ -42,7 +44,7 @@ export function cardHTML(p) {
   return `
   <article class="pcard" data-id="${esc(p.id)}">
     <a class="pcard-link" href="#/p/${esc(p.id)}" aria-label="${esc(p.title)} details">
-      <div class="pcard-media">${media(p)}<span class="pcat">${esc(byCat[p.category]?.label || p.category)}</span></div>
+      <div class="pcard-media">${media(p)}<span class="pcat">${esc(byCat[p.category]?.label || p.category)}</span><span class="porigin ${originOf(p).tone}">${esc(originOf(p).short)}</span></div>
       <div class="pcard-body">
         <div class="pcard-top"><span class="shui-badge ${s.tone}">${esc(s.label)}</span>${p.copyleft ? '<span class="shui-badge warn">copyleft</span>' : ''}</div>
         <h4>${esc(p.title)}</h4>
@@ -74,7 +76,7 @@ export function detailHTML(p) {
       <div class="detail-copy">
         <p class="eyebrow">${esc(cat?.label || p.category)}</p>
         <h2 id="detail-title">${esc(p.title)}</h2>
-        <div class="pcard-top"><span class="shui-badge ${s.tone}">${esc(s.label)}</span>${p.copyleft ? '<span class="shui-badge warn">copyleft</span>' : ''}${(p.tags || []).map((t) => `<span class="shui-badge">${esc(t)}</span>`).join('')}</div>
+        <div class="pcard-top"><span class="origin-badge ${originOf(p).tone}" title="${esc(originOf(p).note)}">${esc(originOf(p).label)}</span><span class="shui-badge ${s.tone}">${esc(s.label)}</span>${p.copyleft ? '<span class="shui-badge warn">copyleft</span>' : ''}${(p.tags || []).map((t) => `<span class="shui-badge">${esc(t)}</span>`).join('')}</div>
         <p class="lede">${esc(p.summary)}</p>
         ${p.use ? `<p class="usecase"><b>What Asimov can use it for.</b> ${esc(p.use)}</p>` : ''}
         ${p.real?.length ? `<h4>What works</h4>${list(p.real)}` : ''}
@@ -82,6 +84,7 @@ export function detailHTML(p) {
         ${p.policies?.length ? `<h4>The 7+1 field policies</h4><p class="note">A small policy framework proposed for Asimov-1, in response to Menlo's public ask for community policies. These are our work, not Menlo products.</p><ul class="policy-list">${p.policies.map((x) => `<li><div><b>${esc(x.name)}</b> <span class="shui-badge">${esc(x.status)}</span></div><p>${esc(x.summary)}</p></li>`).join('')}</ul>` : ''}
         ${p.limits?.length ? `<h4>Honest limits</h4>${list(p.limits)}` : ''}
         <dl class="facts-dl">
+          <div><dt>Origin</dt><dd>${esc(originOf(p).label)}. ${esc(originOf(p).note)}</dd></div>
           ${p.license ? `<div><dt>License</dt><dd class="${p.copyleft ? 'cl' : ''}">${esc(p.license)}</dd></div>` : ''}
           ${p.path ? `<div><dt>In the repo</dt><dd><code>${esc(p.path)}</code></dd></div>` : ''}
         </dl>

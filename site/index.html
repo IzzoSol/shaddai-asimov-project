@@ -339,10 +339,61 @@
           </div>
         </div>
 
-        <!-- S.A.P. tech (reserved) -->
+        <!-- S.A.P. showcase -->
+        <div class="panel sap-panel" data-cat="sap" hidden>
+          <div class="panel-head"><h3>Three legs, one program.</h3><p>S.A.P. is the Shaddai Asimov Project: a green-initiative stack we wrote ourselves. It is built to run on an 8 GB ThinkPad with no GPU, no cloud and no keys. Everything below comes from this repository.</p></div>
+          <div class="sap-legs">
+            <article class="shui-card sap-leg"><header><h3>01 · Education</h3><span class="origin-badge own">Built by us</span></header>
+              <b class="sap-big">88.07%</b><span class="sap-cap">mangrove canopy at year 15, 1 hectare</span>
+              <p>EduTwin is a deterministic growth model with a Gradio explainer, and a Three.js canopy twin on a Leaflet map. A local model may only narrate numbers it is handed.</p>
+              <code>sap-canopy/</code></article>
+            <article class="shui-card sap-leg"><header><h3>02 · Payments</h3><span class="origin-badge own">Built by us</span></header>
+              <b class="sap-big">10000 bps</b><span class="sap-cap">the policy must sum to exactly this</span>
+              <p>One fee policy, an integer-cent ledger and a transparency report. The treasury records intent. It cannot trade and it does not take custody.</p>
+              <code>backend/ · docs/SAP_TREASURY.md</code></article>
+            <article class="shui-card sap-leg"><header><h3>03 · Contracts</h3><span class="origin-badge own">Built by us</span></header>
+              <b class="sap-big">99 / 1</b><span class="sap-cap">winner share / tree-fund share of a bounty</span>
+              <p>AgentPay escrows a bounty and TreeNFT mints a claim for the winner. No route moves escrowed funds to an arbitrary address, and the tests assert it.</p>
+              <code>sap-canopy/contracts/</code></article>
+          </div>
 
-        <div class="panel" data-cat="sap" hidden>
-          <div class="panel-head"><h3>Reserved for the full S.A.P. tech.</h3><p>This slot is held open on purpose. The project's scope is being confirmed, and nothing goes here until it is.</p></div>
+          <div class="sap-explorer shui-card">
+            <header><h3>Canopy and carbon explorer</h3><span class="shui-badge">1 hectare · calibrated reference curves</span></header>
+            <div class="sap-ex-body">
+              <div class="sap-ex-chart"><canvas id="sap-chart" width="900" height="420" aria-label="Canopy cover by year for mangrove restoration and urban street canopy"></canvas></div>
+              <div class="sap-ex-side">
+                <label class="shui-label" for="sap-year">Years after planting · <span id="sap-year-out">15</span></label>
+                <input type="range" id="sap-year" min="0" max="15" value="15" />
+                <div class="sap-play"><button class="shui-btn soft sm" id="sap-play" type="button">Play 0 → 15</button></div>
+                <div class="sap-read mg"><span>Mangrove restoration</span><b id="sap-mg-c">–</b><i id="sap-mg-t">–</i></div>
+                <div class="sap-read ur"><span>Urban street canopy</span><b id="sap-ur-c">–</b><i id="sap-ur-t">–</i></div>
+                <p class="caveat">Illustrative averages, not site-specific predictions. Data: <code>sap-canopy/forest_edutwin/data/growth_reference.csv</code></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sap-two">
+            <div class="shui-card sap-fee">
+              <header><h3>The published fee policy</h3><span class="shui-badge">default, basis points</span></header>
+              <div class="fee-bar" role="img" aria-label="Fee split: 40 percent tree fund, 40 percent liquidity, 20 percent platform">
+                <span style="--w:40" class="f1"><b>40%</b>Tree fund</span><span style="--w:40" class="f2"><b>40%</b>$ASIMOV liquidity</span><span style="--w:20" class="f3"><b>20%</b>Platform</span>
+              </div>
+              <p>4000 / 4000 / 2000 bps. The service refuses a policy that does not sum to 10000. The remainder after flooring lands in platform, so no cent is lost or invented.</p>
+              <pre class="term"><code>GET /api/sap/policy
+GET /api/sap/treasury/report</code></pre>
+            </div>
+            <div class="shui-card sap-not">
+              <header><h3>Deliberately not done</h3><span class="shui-badge warn">honest limits</span></header>
+              <ul>
+                <li>No custody. A human-reviewed settler is the only thing that may move money, and none exists yet.</li>
+                <li>No route can place a trade. Fee routing over x402 is off by default.</li>
+                <li>Contracts are not deployed. The deployment checklist is open.</li>
+                <li>Credits and real money stay in separate ledgers.</li>
+                <li>No price ticker and no forecasts. Every number is an illustrative average.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="note sap-foot">Verified on this branch: the backend suite ran 76 tests, all passing, with no network and no secrets.</p>
         </div>
       </div>
       </section>
@@ -357,7 +408,7 @@
         <div class="phead-copy">
           <p class="eyebrow">Open-source catalog</p>
           <h1>32 projects we can build on.</h1>
-          <p class="lede">Each one was checked against its official repo and published license. Permissive licenses come first when we plan to fork; copyleft projects stay isolated.</p>
+          <p class="lede">All third-party projects, each checked against its official repo and published license. Permissive licenses come first when we plan to fork; copyleft projects stay isolated.</p>
           <div class="phead-meta"></div>
         </div>
         <div class="phead-scan" aria-hidden="true"></div>
@@ -423,7 +474,7 @@
   <footer class="foot">
     <div>
       <p class="brand-sm">ASIMOV · Shaddai Asimov Project</p>
-      <p>MIT licensed. Third-party projects keep their own licenses. Not affiliated with NVIDIA, Menlo Research or any robot maker named here. Names are used only to describe compatibility and plans.</p>
+      <p>Original code and data here are MIT licensed. Third-party projects, 3D robot models and datasets are marked as such and keep their own licences (<a href="./NOTICE.txt" target="_blank" rel="noopener">NOTICE</a>). Not affiliated with NVIDIA, Menlo Research or any robot maker named here. Names are used only to describe compatibility and plans.</p>
     </div>
     <div class="foot-links">
       <a href="https://github.com/IzzoSol/shaddai-asimov-project" target="_blank" rel="noopener">Repository</a>

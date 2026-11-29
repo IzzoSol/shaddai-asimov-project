@@ -1,5 +1,5 @@
 {
-  "_readme": "Add a project by appending an object to \"projects\". Required: id, title, category (one of the ids in \"categories\"), status (one of the keys in \"statuses\"), summary. Optional: license, copyleft, path (repo folder), catalog (name of an entry in the open-source catalog, pulls its license/link/use text), run (shell snippet), real[] (what works), limits[] (honest limits), links[{label,url}], tags[]. No invented numbers or partnerships.",
+  "_readme": "Add a project by appending an object to \"projects\". Required: id, title, category (one of the ids in \"categories\"), status (one of the keys in \"statuses\"), summary. Optional: origin (\"own\" = built by us, \"mixed\" = our work on third-party assets, \"third\" = a third-party project we track),  license, copyleft, path (repo folder), catalog (name of an entry in the open-source catalog, pulls its license/link/use text), run (shell snippet), real[] (what works), limits[] (honest limits), links[{label,url}], tags[]. No invented numbers or partnerships.",
   "repo": "https://github.com/IzzoSol/shaddai-asimov-project",
   "statuses": {
     "live": {
@@ -78,8 +78,8 @@
     },
     {
       "id": "sap",
-      "label": "S.A.P. tech",
-      "blurb": "A reserved slot for the full S.A.P. tech project. Its scope is being confirmed, so nothing is listed here yet."
+      "label": "S.A.P.",
+      "blurb": "The Shaddai Asimov Project: a local-first forest explainer, a transparent treasury and escrow contracts. Original work, with its tests."
     }
   ],
   "projects": [
@@ -117,7 +117,8 @@
         "teardown",
         "copyleft"
       ],
-      "tab": "humanoids"
+      "tab": "humanoids",
+      "origin": "mixed"
     },
     {
       "id": "asimov1-tech",
@@ -247,7 +248,8 @@
         "tools",
         "knowledge",
         "copyleft"
-      ]
+      ],
+      "origin": "own"
     },
     {
       "id": "asimov1-plot",
@@ -281,7 +283,8 @@
         "MuJoCo",
         "kinematic",
         "copyleft"
-      ]
+      ],
+      "origin": "mixed"
     },
     {
       "id": "unitree-g1",
@@ -312,7 +315,8 @@
       "tags": [
         "MuJoCo",
         "Menagerie"
-      ]
+      ],
+      "origin": "mixed"
     },
     {
       "id": "berkeley-humanoid",
@@ -340,7 +344,8 @@
       "tags": [
         "MuJoCo",
         "Menagerie"
-      ]
+      ],
+      "origin": "mixed"
     },
     {
       "id": "unitree-go2",
@@ -370,7 +375,8 @@
       "tags": [
         "MuJoCo",
         "Menagerie"
-      ]
+      ],
+      "origin": "mixed"
     },
     {
       "id": "open-duck-mini",
@@ -398,7 +404,8 @@
         "MuJoCo",
         "biped",
         "buildable"
-      ]
+      ],
+      "origin": "third"
     },
     {
       "id": "opendog-v3",
@@ -420,7 +427,8 @@
       "tags": [
         "printable",
         "BOM"
-      ]
+      ],
+      "origin": "third"
     },
     {
       "id": "mini-pupper",
@@ -443,7 +451,8 @@
       "tags": [
         "ROS 2",
         "buy-or-build"
-      ]
+      ],
+      "origin": "third"
     },
     {
       "id": "seedling-arm",
@@ -477,7 +486,8 @@
         "LeRobot",
         "dataset",
         "MuJoCo"
-      ]
+      ],
+      "origin": "mixed"
     },
     {
       "id": "lerobot",
@@ -501,7 +511,8 @@
       "tags": [
         "Hugging Face",
         "imitation learning"
-      ]
+      ],
+      "origin": "mixed"
     },
     {
       "id": "openarm",
@@ -523,7 +534,8 @@
       ],
       "tags": [
         "hardware"
-      ]
+      ],
+      "origin": "third"
     },
     {
       "id": "mujoco-plot-starter",
@@ -553,7 +565,8 @@
       "tags": [
         "MuJoCo",
         "CPU"
-      ]
+      ],
+      "origin": "own"
     },
     {
       "id": "menagerie-plot",
@@ -580,7 +593,8 @@
       "tags": [
         "MuJoCo",
         "Menagerie"
-      ]
+      ],
+      "origin": "mixed"
     },
     {
       "id": "genesis",
@@ -601,7 +615,8 @@
       ],
       "tags": [
         "simulator"
-      ]
+      ],
+      "origin": "third"
     },
     {
       "id": "isaac-lab",
@@ -629,7 +644,8 @@
       "tags": [
         "GPU",
         "RL"
-      ]
+      ],
+      "origin": "third"
     },
     {
       "id": "gr00t",
@@ -654,7 +670,8 @@
       "tags": [
         "GPU",
         "foundation model"
-      ]
+      ],
+      "origin": "third"
     },
     {
       "id": "cosmos",
@@ -676,7 +693,8 @@
       "tags": [
         "GPU",
         "world model"
-      ]
+      ],
+      "origin": "third"
     },
     {
       "id": "jetson",
@@ -698,7 +716,8 @@
       "tags": [
         "Jetson",
         "edge"
-      ]
+      ],
+      "origin": "third"
     },
     {
       "id": "asimov1-cad",
@@ -729,7 +748,8 @@
         "CAD",
         "copyleft",
         "kit"
-      ]
+      ],
+      "origin": "third"
     },
     {
       "id": "printable-designs",
@@ -760,7 +780,8 @@
         "printable",
         "BOM",
         "FreeCAD"
-      ]
+      ],
+      "origin": "third"
     },
     {
       "id": "open-source-leg",
@@ -785,7 +806,8 @@
       "tags": [
         "assistive",
         "research"
-      ]
+      ],
+      "origin": "third"
     },
     {
       "id": "forest-twin",
@@ -816,17 +838,224 @@
         "Three.js",
         "EduTwin",
         "field robots"
+      ],
+      "origin": "own"
+    },
+    {
+      "id": "sap-program",
+      "title": "S.A.P. — Shaddai Asimov Project",
+      "category": "sap",
+      "status": "live",
+      "origin": "own",
+      "summary": "A green-initiative stack in three legs: a local-first forest explainer, a transparent payments leg and escrow contracts that pay for tree planting. It is built to run on an 8 GB ThinkPad with no GPU, no cloud and no keys.",
+      "path": "README.md · AGENTS.md",
+      "license": "MIT",
+      "real": [
+        "Education leg: EduTwin explainer and a Three.js canopy twin in sap-canopy/",
+        "Payments leg: fee-routing policy and treasury report in backend/ (76 backend tests pass, run on this branch)",
+        "Contracts leg: AgentPay and TreeNFT in Solidity 0.8.24, with a ganache behaviour suite",
+        "Every user-facing number carries the caveat: Illustrative averages, not site-specific predictions."
+      ],
+      "limits": [
+        "The payments leg records intent. No settler exists yet, so no on-chain leg executes.",
+        "The contracts are not deployed; the deployment checklist is still open.",
+        "Treegens ships sponsorship claims, not tree geometry, so every derived tree value is flagged as derived."
+      ],
+      "links": [
+        {
+          "label": "Repository README",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/blob/main/README.md"
+        },
+        {
+          "label": "Agent rules",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/blob/main/AGENTS.md"
+        }
+      ],
+      "tags": [
+        "local-first",
+        "8 GB",
+        "three legs"
       ]
     },
     {
-      "id": "sap-tech",
-      "title": "The full S.A.P. tech",
+      "id": "sap-edutwin",
+      "title": "EduTwin forest explainer",
       "category": "sap",
-      "status": "slot",
-      "summary": "Reserved slot. The scope of this project is being confirmed, so there are no claims, links or numbers here yet.",
+      "status": "live",
+      "origin": "own",
+      "summary": "A deterministic 15-year canopy and carbon model with a Gradio explainer. The curves are calibrated year by year against digitised reference graphs, and a local model may narrate only the numbers it is handed.",
+      "path": "sap-canopy/forest_edutwin/",
+      "license": "MIT",
+      "run": "cd sap-canopy/forest_edutwin\npip install -r requirements.txt\npython app.py   # http://127.0.0.1:7860",
+      "real": [
+        "Mangrove at year 15: 88.07% canopy, 426.25 t CO2e per hectare",
+        "Urban street canopy at year 15: 45.55% canopy, 126.16 t CO2e per hectare",
+        "Runs offline on 8 GB; the Ollama narration is optional",
+        "The calibration data is in data/growth_reference.csv and charts can be re-rendered with tools/render_demo.py"
+      ],
       "limits": [
-        "Placeholder only. Content will be added once the scope is confirmed."
+        "Illustrative averages, not site-specific predictions.",
+        "Ollama narration was not run for this site."
+      ],
+      "links": [
+        {
+          "label": "forest_edutwin/",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/main/sap-canopy/forest_edutwin"
+        }
+      ],
+      "tags": [
+        "Gradio",
+        "Python",
+        "calibrated"
+      ]
+    },
+    {
+      "id": "sap-canopy-twin",
+      "title": "Canopy digital twin",
+      "category": "sap",
+      "status": "live",
+      "origin": "mixed",
+      "summary": "A Three.js twin where each funded claim becomes an instanced grove on a Leaflet map, with the map and the 3D camera synced both ways. Plot-twin props are NVIDIA SimReady assets converted to GLB; the code is ours.",
+      "path": "sap-canopy/",
+      "license": "MIT (code). SimReady assets keep their NVIDIA licence.",
+      "run": "cd sap-canopy\npython -m http.server 8000   # http://localhost:8000/index.html",
+      "real": [
+        "About 5,200 instanced trees at most, in 2 draw calls",
+        "About 5,000 clustered map markers",
+        "Pixel ratio capped at 1.75 for integrated graphics",
+        "Derived tree values are flagged derived: true"
+      ],
+      "limits": [
+        "Loads Leaflet and three.js from a CDN and map tiles online.",
+        "Illustrative averages, not site-specific predictions."
+      ],
+      "links": [
+        {
+          "label": "sap-canopy/",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/main/sap-canopy"
+        }
+      ],
+      "tags": [
+        "Three.js",
+        "Leaflet",
+        "SimReady"
+      ]
+    },
+    {
+      "id": "sap-treasury",
+      "title": "Treasury and fee routing",
+      "category": "sap",
+      "status": "tested",
+      "origin": "own",
+      "summary": "One published fee policy in basis points, an integer-cent ledger and a transparency report. The treasury records what should happen and never moves money itself.",
+      "path": "backend/ · docs/SAP_TREASURY.md",
+      "license": "MIT",
+      "run": "cd backend\nnpm install\nnpm test\nnpm start   # GET /api/sap/policy",
+      "real": [
+        "Default split 4000 / 4000 / 2000 bps: tree fund, $ASIMOV liquidity, platform. It must sum to exactly 10000 or the service refuses it",
+        "No lost cents: the remainder lands in platform",
+        "Settlements are idempotent on attributionId",
+        "Real money (integer cents) and credits are kept in separate ledgers and never mixed",
+        "76 backend tests passed when run on this branch"
+      ],
+      "limits": [
+        "Every on-chain leg is intent-only. A human-reviewed settler is the only thing that may move money, and none exists yet.",
+        "No route can trade. The x402 fee path is off by default.",
+        "This page describes a policy. It is not an offer and not a price forecast."
+      ],
+      "links": [
+        {
+          "label": "Treasury document",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/blob/main/docs/SAP_TREASURY.md"
+        }
+      ],
+      "tags": [
+        "policy",
+        "ledger",
+        "no custody"
+      ]
+    },
+    {
+      "id": "sap-contracts",
+      "title": "AgentPay and TreeNFT contracts",
+      "category": "sap",
+      "status": "scaffold",
+      "origin": "own",
+      "summary": "Escrow for agent bounties. The winner is paid 99% and receives a TreeNFT claim; the other 1% is booked into the tree fund for an authorised settler to release.",
+      "path": "sap-canopy/contracts/",
+      "license": "MIT",
+      "run": "cd sap-canopy/contracts\nnpm install\nnpm run build\nnpm test",
+      "real": [
+        "Solidity 0.8.24 with OpenZeppelin SafeERC20",
+        "No route moves escrowed funds to an arbitrary address, and that is asserted in the tests",
+        "Six flaws in the original spec were found and fixed, each documented inline"
+      ],
+      "limits": [
+        "Not deployed. The deployment checklist in the contracts README is open.",
+        "Foundry is not installed on the build machine, so the Forge suites are only type-checked. The ganache suite is what executes.",
+        "A Solana program is not written."
+      ],
+      "links": [
+        {
+          "label": "contracts README",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/blob/main/sap-canopy/contracts/README.md"
+        }
+      ],
+      "tags": [
+        "Solidity",
+        "escrow",
+        "tests"
+      ]
+    },
+    {
+      "id": "sap-nvidia-verdict",
+      "title": "NVIDIA stack verdict",
+      "category": "sap",
+      "status": "reference",
+      "origin": "mixed",
+      "summary": "A written verdict for every NVIDIA repo proposed: adopt it only if it runs on the ThinkPad or is instruction-only. Our decisions, on third-party tools.",
+      "path": "docs/NVIDIA_STACK_VERDICT.md",
+      "license": "MIT (the document). NVIDIA tools keep their own licences.",
+      "real": [
+        "NVIDIA/skills adopted: 48 of 437, with 23 that run without a GPU and 25 kept instruction-only",
+        "Isaac-ROS recorded as not now, with four failing gates: no NVIDIA GPU, about 8 GB RAM, no ROS 2, Windows"
+      ],
+      "limits": [
+        "Instruction-only skills are described that way. Nothing here was run on a GPU."
+      ],
+      "links": [
+        {
+          "label": "Verdict table",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/blob/main/docs/NVIDIA_STACK_VERDICT.md"
+        }
+      ],
+      "tags": [
+        "verdicts",
+        "gates"
       ]
     }
-  ]
+  ],
+  "origins": {
+    "own": {
+      "label": "Original · built by us",
+      "short": "Built by us",
+      "tone": "own",
+      "group": "Original work · built by us",
+      "note": "Written and designed in this repository."
+    },
+    "mixed": {
+      "label": "Our work on third-party assets",
+      "short": "Ours + third-party",
+      "tone": "mixed",
+      "group": "Our work on third-party assets",
+      "note": "Our code or data, built on an outside model or dataset that keeps its own licence."
+    },
+    "third": {
+      "label": "Third-party",
+      "short": "Third-party",
+      "tone": "third",
+      "group": "Third-party projects we track",
+      "note": "Someone else’s project. It keeps its own licence and we do not claim it."
+    }
+  }
 }

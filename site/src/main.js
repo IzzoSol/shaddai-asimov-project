@@ -4,8 +4,9 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { modules, roadmap } from './data/modules.js';
 import { tools } from './data/catalog.js';
-import { projects, categories, cardHTML, detailHTML, getProject, assetUrl, thumbFor } from './projects.js';
+import { projects, categories, cardHTML, detailHTML, getProject, assetUrl, thumbFor, origins } from './projects.js';
 import { shouldPlayIntro, playIntro } from './intro.js';
+import sapData from './data/sap-growth.json';
 import { SPECIES, height, crown, carbonT } from './data/species.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -47,7 +48,7 @@ if (!reduce) {
 const introEl = $('#intro');
 if (introEl && shouldPlayIntro()) {
   playIntro(introEl, {
-    labels: categories.filter((c) => c.id !== 'sap').map((c) => c.label),
+    labels: categories.map((c) => c.label),
     onReveal: () => { hero?.start?.(); heroEntrance(); },
   });
 } else {
@@ -223,6 +224,38 @@ if (sel && yrs && cnt) {
 }
 
 
+// S.A.P. explorer: the calibrated reference curves, one year at a time
+const sapYear = $('#sap-year');
+function drawSap() {
+  const cv = $('#sap-chart'); if (!cv) return;
+  const y = +sapYear.value, g = cv.getContext('2d'), W = cv.width, H = cv.height;
+  const L = 64, R = 24, T = 24, B = 52, X = (a) => L + (a / 15) * (W - L - R), Y = (v) => T + (1 - v / 100) * (H - T - B);
+  g.clearRect(0, 0, W, H);
+  g.font = '20px "Share Tech Mono", monospace'; g.lineWidth = 1;
+  for (let v = 0; v <= 100; v += 20) { g.strokeStyle = 'rgba(0,229,160,.12)'; g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(W - R, Y(v)); g.stroke(); g.fillStyle = '#7fa597'; g.fillText(`${v}%`, 8, Y(v) + 6); }
+  for (let a = 0; a <= 15; a += 5) { g.fillStyle = '#7fa597'; g.fillText(`Y${a}`, X(a) - 14, H - 18); }
+  const series = [['mangrove', '#00e5a0'], ['urban', '#5aa9ff']];
+  series.forEach(([k, col]) => {
+    const c = sapData[k].canopy;
+    g.beginPath(); c.slice(0, y + 1).forEach((v, a) => (a ? g.lineTo(X(a), Y(v)) : g.moveTo(X(a), Y(v))));
+    g.lineTo(X(y), Y(0)); g.lineTo(X(0), Y(0)); g.closePath();
+    const gr = g.createLinearGradient(0, T, 0, H - B); gr.addColorStop(0, col + '55'); gr.addColorStop(1, col + '00'); g.fillStyle = gr; g.fill();
+    g.beginPath(); c.forEach((v, a) => (a ? g.lineTo(X(a), Y(v)) : g.moveTo(X(a), Y(v)))); g.strokeStyle = col + '44'; g.lineWidth = 2; g.stroke();
+    g.beginPath(); c.slice(0, y + 1).forEach((v, a) => (a ? g.lineTo(X(a), Y(v)) : g.moveTo(X(a), Y(v)))); g.strokeStyle = col; g.lineWidth = 4; g.stroke();
+    g.beginPath(); g.arc(X(y), Y(c[y]), 8, 0, Math.PI * 2); g.fillStyle = '#eafff6'; g.fill();
+    g.beginPath(); g.arc(X(y), Y(c[y]), 15, 0, Math.PI * 2); g.strokeStyle = col; g.lineWidth = 2; g.stroke();
+  });
+  $('#sap-year-out').textContent = y;
+  $('#sap-mg-c').textContent = `${sapData.mangrove.canopy[y].toFixed(1)}% canopy`; $('#sap-mg-t').textContent = `${sapData.mangrove.co2e[y].toFixed(0)} t CO₂e`;
+  $('#sap-ur-c').textContent = `${sapData.urban.canopy[y].toFixed(1)}% canopy`; $('#sap-ur-t').textContent = `${sapData.urban.co2e[y].toFixed(0)} t CO₂e`;
+}
+let sapTimer = 0;
+sapYear.addEventListener('input', () => { clearInterval(sapTimer); drawSap(); });
+$('#sap-play').addEventListener('click', () => {
+  clearInterval(sapTimer); sapYear.value = 0; drawSap();
+  sapTimer = setInterval(() => { if (+sapYear.value >= 15) return clearInterval(sapTimer); sapYear.value = +sapYear.value + 1; drawSap(); }, 420);
+});
+
 // ═════════════ pages: one route per area, a cinematic header on each ═════════════
 const PAGES = [
   ...categories.map((c) => ({ id: c.id, view: 'cat', hash: `#/c/${c.id}`, label: c.label, blurb: c.blurb, stage: c.id, count: projects.filter((p) => p.category === c.id).length })),
@@ -265,6 +298,7 @@ const views = Object.fromEntries([...document.querySelectorAll('.view')].map((v)
 const wipe = $('#wipe');
 let stage = null, curView = null, curPage = null, timelineST = null, lastY = 0;
 
+const assetPill = () => `<a class="shui-badge asset-pill" href="${assetUrl('NOTICE.txt')}" target="_blank" rel="noopener" title="The 3D robot models in this scene are third-party assets under their own licences.">3D robot models: third-party assets · licences ↗</a>`;
 function statusBadges(list) {
   const tally = {};
   list.forEach((p) => { tally[p.status] = (tally[p.status] || 0) + 1; });
@@ -296,12 +330,20 @@ function fillPage(page) {
     $('#ph-eyebrow').textContent = `Area ${numOf(page)} of ${String(categories.length).padStart(2, '0')}`;
     $('#ph-title').textContent = page.label;
     $('#ph-blurb').textContent = page.blurb;
-    $('#ph-meta').innerHTML = `<span class="shui-badge">${list.length} ${list.length === 1 ? 'project' : 'projects'}</span>${statusBadges(list)}`;
-    $('#project-grid').innerHTML = list.map(cardHTML).join('');
+    $('#ph-meta').innerHTML = `<span class="shui-badge">${list.length} ${list.length === 1 ? 'project' : 'projects'}</span>${statusBadges(list)}${assetPill()}`;
+    // our own work first, then our work on outside assets, then the outside projects
+    $('#project-grid').innerHTML = Object.entries(origins).map(([k, o]) => {
+      const part = list.filter((p) => (p.origin || 'third') === k);
+      return part.length ? `<section class="origin-group ${o.tone}"><header><span class="origin-badge ${o.tone}">${esc(o.short)}</span><h3>${esc(o.group)}</h3><p>${esc(o.note)}</p></header><div class="project-grid">${part.map(cardHTML).join('')}</div></section>` : '';
+    }).join('');
     document.querySelectorAll('.panel').forEach((p) => (p.hidden = p.dataset.cat !== page.id));
     if (page.id === 'humanoids') import('./bom.js').then((m) => m.initBom());
     if (page.id === 'forest') window.drawTwin?.();
+    // the S.A.P. showcase leads its page; every other page shows its project grid first
+    const grid = $('#project-grid'), panels = $('#panels');
+    if (page.id === 'sap') { grid.before(panels); drawSap(); } else grid.after(panels);
   }
+  if (page.view !== 'cat') { const m = view.querySelector('.phead-meta'); if (m && !m.children.length) m.innerHTML = assetPill(); }
   view.querySelector('.phead').dataset.stage = page.stage;
 }
 

@@ -21,3 +21,11 @@ Order: asimov1-parts, asimov1-tech, asimov1-plot, unitree-g1, berkeley-humanoid,
 - **Limits:** thigh/shank/ankle lengths are PROPOSAL (scaled from 1.2 m height), sagittal plane only; Menlo publishes no joint-speed limits so speeds are reported, not judged.
 - **Next step:** expose as `asimov1 legik` in the CLI/MCP, and feed tool 04 step plans through the IK to flag infeasible gaits.
 - Status unchanged: live.
+
+### 2026-11-28 10:05 PM ET — asimov1-plot (Asimov-1 in the plot)
+- **Built:** `asimov-1-tech/tools/14_plot_choreography.py` (stdlib only, CPU, SIM ONLY). Plans the plot show as data before rendering: a gaze solver that turns a tree/point target into waist yaw + neck yaw/pitch (neck first with a 5° margin, waist covers the rest, targets past neck+waist reach are rejected, never clamped), a keyframe show (look at each reachable tree, right-arm wave), minimum-jerk 50 Hz blending, an optional per-joint speed cap that stretches segments using the min-jerk peak-speed formula, fail-closed checks of every sample against `data/joints.json`, a JSON timeline export, and a top-down plot + joint-trace PNG.
+- **Files:** `asimov-1-tech/tools/14_plot_choreography.py`, `asimov-1-tech/previews/plot_choreography.png`, `asimov-1-tech/README.md`, `site/src/data/projects.json` (asimov1-plot real[]/limits, asimov1-tech tool/test counts), this log.
+- **Runs:** yes. `--self-test` → 14/14. Default show with `--max-speed 90`: 3 of 4 trees reachable (tree behind-right at −149° yaw rejected), 13 keyframes, 6 segments retimed, 17.6 s / 882 ticks, peak joint speed 90.0 deg/s (cap held). `python3 tests/run_all.py` → 27/27.
+- **Limits:** eye height and joint ranges are PROPOSAL; joints.json names/signs are not mapped to the upstream MJCF yet, so `robotics/asimov1-plot/run.py` (on another branch) does not read the timeline yet; kinematic only, no balance or dynamics.
+- **Next step:** add a name/sign map to the MJCF joints and let the plot runner replay the exported timeline instead of its hard-coded sine wave.
+- Status unchanged: tested.

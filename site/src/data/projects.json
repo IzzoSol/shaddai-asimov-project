@@ -125,17 +125,17 @@
       "title": "Asimov-1 Tech",
       "category": "humanoids",
       "status": "live",
-      "summary": "An independent builder's reference for Menlo Research's open Asimov-1 humanoid: verified specs, a 273-part teardown, 13 offline tools, a 75-entry knowledge base, a proposed 7+1 field-policy set, plus a CLI and a read-only MCP server. Not affiliated with or endorsed by Menlo.",
+      "summary": "An independent builder's reference for Menlo Research's open Asimov-1 humanoid: verified specs, a 273-part teardown, 14 offline tools, a 75-entry knowledge base, a proposed 7+1 field-policy set, plus a CLI and a read-only MCP server. Not affiliated with or endorsed by Menlo.",
       "path": "asimov-1-tech/",
       "license": "MIT (this folder). Menlo hardware/code: CERN-OHL-S-2.0 / GPL-2.0",
       "copyleft": true,
       "run": "cd asimov-1-tech\npython3 cli/asimov1.py spec\npython3 cli/asimov1.py ask \"What is Asimov-1 and how big is it?\"\npython3 tests/run_all.py",
       "real": [
         "No dependencies beyond Python 3. No API keys. No network needed.",
-        "13 standalone tools in tools/, standard library only. Each one labels itself LIVE, SIM ONLY or PROPOSAL. All 13 self-tests passed.",
+        "14 standalone tools in tools/, standard library only. Each one labels itself LIVE, SIM ONLY or PROPOSAL. All 14 self-tests passed.",
         "CLI (cli/asimov1.py) and a zero-dependency stdio MCP server expose the same data, read-only.",
         "Facts-first Q&A over a 75-entry knowledge base (27 sources); 16/16 knowledge self-tests passed, including a required UNKNOWN.",
-        "python3 tests/run_all.py reported 26/26 checks passed on this checkout (tool self-tests, knowledge, CLI smoke, MCP stdio).",
+        "python3 tests/run_all.py reported 27/27 checks passed on this checkout (tool self-tests, knowledge, CLI smoke, MCP stdio).",
         "tools/13_leg_kinematics.py: closed-form sagittal leg FK/IK, fail-closed against the proposed joint limits, 50 Hz cycloid swing trajectory with FK round-trip error under 1e-9 m (SIM ONLY; link lengths are PROPOSAL). Preview: previews/leg_swing_kinematics.png."
       ],
       "limits": [
@@ -264,12 +264,14 @@
       "copyleft": true,
       "run": "cd robotics/asimov1-plot\n./run.sh   # fetches the sim model, writes a PNG and GIF",
       "real": [
-        "Runs on CPU and renders a frame sequence"
+        "Runs on CPU and renders a frame sequence",
+        "Built by us (MIT): asimov-1-tech/tools/14_plot_choreography.py plans the plot show as data on CPU with no MuJoCo needed: tree gaze solver (neck first, waist for the rest, unreachable trees rejected), min-jerk 50 Hz timeline, optional speed cap that retimes segments, 14/14 self-tests. Preview: asimov-1-tech/previews/plot_choreography.png."
       ],
       "limits": [
         "Motion is kinematic (we set joint angles directly). It is not a physics or balance demo.",
         "Upstream lists a locomotion policy on its roadmap. We don't claim one.",
-        "The model is fetched on demand into a gitignored folder and is never committed."
+        "The model is fetched on demand into a gitignored folder and is never committed.",
+        "The choreography planner uses our PROPOSAL joint ranges and a PROPOSAL eye height; joint names/signs are not yet mapped to the upstream MJCF, so run.py does not consume its timeline yet."
       ],
       "links": [
         {

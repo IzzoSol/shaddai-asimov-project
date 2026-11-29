@@ -2,7 +2,7 @@
 
 A builder's reference for **Asimov-1**, the open humanoid robot by
 [Menlo Research](https://menlo.ai): verified specifications, a 273-part
-teardown index, thirteen offline robot tools, a 75-entry robotics knowledge
+teardown index, fourteen offline robot tools, a 75-entry robotics knowledge
 base, and a proposed set of 7+1 small "field policies" — all readable
 three ways: as a **static site**, through a **CLI**, and through an
 **MCP server**.
@@ -17,11 +17,11 @@ or endorsed by Menlo Research. Menlo owns the Asimov-1 design; see
 |---|---|---|
 | `site/` | The field-policy page as a static site: teardown, the 7+1 policies, Teach It, emulator, setup help | Reference |
 | `data/` | The single source of truth — `specs.json`, `joints.json`, `policies.json`, `parts.json` (273 parts / 26 links), `knowledge.json` (75 entries / 27 sources) | Verified facts, dated |
-| `tools/` | Thirteen standalone Python tools (stdlib only): joint-limit checker, mass/balance, policy simulator, gait planner, teach-it library, emulator, black-box log, tool-wrist spec, dream scheduler, fall detector, motion governor, print-bed planner (`12_print_bed_planner.py`), sagittal leg FK/IK + 50 Hz swing trajectory (`13_leg_kinematics.py`, SIM ONLY); previews in `previews/` | Mixed — each tool labels itself |
+| `tools/` | Fourteen standalone Python tools (stdlib only): joint-limit checker, mass/balance, policy simulator, gait planner, teach-it library, emulator, black-box log, tool-wrist spec, dream scheduler, fall detector, motion governor, print-bed planner (`12_print_bed_planner.py`), sagittal leg FK/IK + 50 Hz swing trajectory (`13_leg_kinematics.py`, SIM ONLY), tree-plot choreography planner: gaze solver + min-jerk 50 Hz timeline (`14_plot_choreography.py`, SIM ONLY); previews in `previews/` | Mixed — each tool labels itself |
 | `knowledge/` | Facts-first Q&A over the knowledge base (`qa.py`) + a robotics timeline | Working |
 | `mcp/` | A zero-dependency MCP server (stdio) exposing the data to any MCP client | Working, read-only |
 | `cli/` | `asimov1` command-line access to the same data | Working |
-| `tests/` | One command runs the whole battery: `python3 tests/run_all.py` | 26/26 checks |
+| `tests/` | One command runs the whole battery: `python3 tests/run_all.py` | 27/27 checks |
 
 ## Honesty labels
 

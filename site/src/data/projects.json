@@ -513,12 +513,14 @@
       "run": "cd robotics/seedling-demo\n./run.sh --episodes 3 --gif",
       "real": [
         "Sim runs on CPU. 3 of 3 episodes placed the seedling in the pot.",
-        "Episodes saved as joint state, action and optional camera frames"
+        "Episodes saved as joint state, action and optional camera frames",
+        "Built by us: grasp physics + varied-demo tool in robotics/so-arm-grasp/. 38 of 40 varied episodes placed the seedling; the 2 failures were missed grasps. 10/10 self-test, 7/7 unit tests."
       ],
       "limits": [
         "The grasp is a kinematic shortcut: while closed, the seedling is carried at the tool point.",
         "The 'policy' is scripted IK, so there is no human variation yet.",
-        "The LeRobot conversion script is a scaffold. It has not been run."
+        "The LeRobot conversion script is a scaffold. It has not been run.",
+        "so-arm-grasp: arm sizes, masses, servo limits and friction are guesses; point Coulomb friction, kinematic arm, not tested on hardware."
       ],
       "links": [
         {
@@ -528,6 +530,10 @@
         {
           "label": "Upstream: SO-ARM100",
           "url": "https://github.com/TheRobotStudio/SO-ARM100"
+        },
+        {
+          "label": "robotics/so-arm-grasp/ (feat/robotics-rotation)",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/feat/robotics-rotation/robotics/so-arm-grasp"
         }
       ],
       "tags": [

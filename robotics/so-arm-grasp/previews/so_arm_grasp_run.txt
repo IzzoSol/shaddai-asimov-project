@@ -1,0 +1,22 @@
+{
+ "episodes": 40,
+ "success": 38,
+ "rate": 0.95,
+ "fail_counts": {
+  "miss": 2
+ },
+ "min_grip_margin_N": 1.0788321264925258,
+ "peak_tau_Nm": 0.6352391510297164,
+ "peak_joint_speed": 3.392534161987726
+}
+ep  0 speed 0.79 OK 
+ep  1 speed 1.13 OK 
+ep  2 speed 1.08 OK 
+ep  3 speed 1.17 OK 
+ep  4 speed 1.01 OK 
+ep  5 speed 1.18 OK 
+ep  6 speed 0.79 OK 
+ep  7 speed 1.09 OK 
+ep  8 speed 1.14 OK 
+ep  9 speed 0.96 OK 
+wrote previews/so_arm_grasp.png

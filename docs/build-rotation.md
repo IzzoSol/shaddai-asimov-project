@@ -125,3 +125,25 @@ Order: asimov1-parts, asimov1-tech, asimov1-plot, unitree-g1, berkeley-humanoid,
 - **Limits:** single-body planar scenes only; ref2d is 2D with point/corner contacts and an exact-flip restitution; one 1 ms step and default solver settings per engine; Genesis timings include per-step Python state reads, and there are no GPU or batched runs, so the speed comparison is not fair to Genesis; material values are illustrative and not validated against real drops.
 - **Next step:** calibrate MuJoCo/Genesis solref to a measured restitution; add a dt sweep (0.5–4 ms) and a multi-body plot scene (the quadruped MJCF from `mujoco-plot-quadruped/` in both engines, comparing contact forces and gait speed); give ref2d a reduced-coordinate or symplectic joint so its pendulum drift drops below 1%.
 - Status: reference → tested.
+
+### 2026-11-29 12:17 PM ET — isaac-lab (Isaac Lab & Isaac Sim)
+- **Built:** `robotics/cpu-rl-lab/` (numpy only, CPU, SIM ONLY, original code, MIT). This is our own small CPU stand-in for the GPU RL workflow; it is not Isaac Lab and runs no NVIDIA code.
+  - `vecenv.py` is a batched env: N planar 2-link arms step as one array. It has auto-reset with `final_obs` kept for time-out bootstrapping, observation, reward and termination managers (terminated vs truncated), and per-reset domain randomization of link mass and joint friction.
+  - `ppo.py` is our numpy PPO: MLP with hand-written backprop, Adam, running observation normalization, GAE, clipped surrogate and lr decay.
+  - The task is reach-and-settle (≤3 cm, <0.1 m/s at 2 s) to seedlings planted in three plot rows. Baselines are random torques and a scripted IK + joint-PD controller.
+  - The run also measures robustness under randomization, CPU throughput at N = 1…1024 and a MuJoCo cross-check of the arm dynamics, and writes its own PNG.
+- **Files:** `robotics/cpu-rl-lab/cpu_rl_lab.py`, `robotics/cpu-rl-lab/vecenv.py`, `robotics/cpu-rl-lab/ppo.py`, `robotics/cpu-rl-lab/tests/test_cpu_rl_lab.py`, `robotics/cpu-rl-lab/README.md`, `robotics/cpu-rl-lab/previews/cpu_rl_lab.png`, `robotics/cpu-rl-lab/previews/cpu_rl_lab_run.txt`, `site/src/data/projects.json` (isaac-lab real[]/limits/link; status stays gated), this log.
+- **Runs:** yes.
+  - Tests: `--self-test` → 10/10 (vectorized == single-env stepping bit-for-bit, auto-reset, free-arm energy drift 4e-4, GAE == hand computation, PPO clipped-loss gradient == finite difference to 6.5e-11, MLP backprop == FD, IK hits every seedling, DR varies mass/friction, 40 iterations raise return −79 → −44, dynamics vs MuJoCo 3.1e-3 rad). `python3 tests/test_cpu_rl_lab.py` → 13/13 (MuJoCo test skips without mujoco).
+  - Training (seed 1): 64 envs × 64 steps × 300 iterations = 1.23 M env steps in 30.6 s (~40 k steps/s incl. updates). Whole run 33 s.
+  - Learning curve: training success 0.00 → 0.45 (0.31 M steps) → 0.80 (0.62 M) → 0.89 (1.23 M); return −85 → +28.
+  - Held-out off-grid seedlings, 256 episodes each, success for policy / scripted IK-PD / random:
+    - nominal: 0.94 / 0.98 / 0.00
+    - train DR: 0.94 / 0.98 / 0.00
+    - wide DR (mass ×0.5–1.5, friction ×0–4): 0.93 / 0.96 / 0.00
+    - links 2× heavy: 0.73 / 0.66 / 0.00
+  - Grid seedlings: 0.89 / 0.97 / 0.00.
+  - CPU env steps/s: N=1 5.1 k, N=16 81 k, N=64 296 k, N=256 769 k, N=1024 1.31 M. With policy sampling: N=64 150 k, N=256 313 k.
+- **Limits:** this is our CPU stand-in, not Isaac Lab or Isaac Sim. No GPU, no Isaac APIs or USD assets, and the reviewed `setup_isaac_lab.sh` is still not run (it is also not present on this branch). The arm is a planar 2-DOF toy: no contacts, no gravity, guessed physical values. The policy is still below a tuned IK-PD controller in-distribution and only beats it at 2× mass. Results are from one seed, with lr/γ picked from three short trials. Throughput is for single-threaded numpy on this 8-core box and is not comparable to GPU sims.
+- **Next step:** batch the MuJoCo plot quadruped (N `MjData`) behind the same env API with a heading-command task and reuse `ppo.py`; run 3 seeds. On a Linux + NVIDIA GPU box, run the gated setup script and port the reach task to an Isaac Lab manager-based env for an equal-steps comparison.
+- Status: gated (Isaac itself not run); CPU stand-in → tested.

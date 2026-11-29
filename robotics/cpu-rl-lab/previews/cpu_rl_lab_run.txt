@@ -1,0 +1,51 @@
+# python3 cpu_rl_lab.py --png previews/cpu_rl_lab.png   (2026-11-29, CPU only, 8 cores, single-threaded numpy)
+# numpy 2.5.5, mujoco 4.0.1 (dynamics cross-check only), Python 3.13.5; seed 1
+  iter   10  steps    40960  return  -66.96  success 0.00  vloss 2.32  clipfrac 0.14  std [0.57 0.59]    1.1s
+  iter   20  steps    81920  return  -43.48  success 0.00  vloss 1.16  clipfrac 0.20  std [0.51 0.55]    2.1s
+  iter   30  steps   122880  return  -28.61  success 0.02  vloss 1.44  clipfrac 0.15  std [0.47 0.48]    3.1s
+  iter   40  steps   163840  return  -22.57  success 0.08  vloss 0.98  clipfrac 0.16  std [0.42 0.42]    4.2s
+  iter   50  steps   204800  return  -14.58  success 0.21  vloss 3.04  clipfrac 0.17  std [0.39 0.37]    5.2s
+  iter   60  steps   245760  return   -9.12  success 0.23  vloss 1.93  clipfrac 0.20  std [0.35 0.31]    6.3s
+  iter   70  steps   286720  return   -4.79  success 0.40  vloss 2.30  clipfrac 0.14  std [0.33 0.27]    7.3s
+  iter   80  steps   327680  return   -0.56  success 0.46  vloss 2.99  clipfrac 0.22  std [0.29 0.24]    8.3s
+  iter   90  steps   368640  return   -1.27  success 0.55  vloss 2.43  clipfrac 0.23  std [0.28 0.22]    9.4s
+  iter  100  steps   409600  return    5.53  success 0.61  vloss 2.25  clipfrac 0.25  std [0.25 0.2 ]   10.4s
+  iter  110  steps   450560  return    9.51  success 0.70  vloss 2.23  clipfrac 0.21  std [0.24 0.18]   11.4s
+  iter  120  steps   491520  return    7.72  success 0.74  vloss 2.76  clipfrac 0.23  std [0.22 0.17]   12.4s
+  iter  130  steps   532480  return   11.70  success 0.78  vloss 1.79  clipfrac 0.20  std [0.21 0.15]   13.4s
+  iter  140  steps   573440  return   13.20  success 0.81  vloss 2.31  clipfrac 0.26  std [0.2  0.14]   14.4s
+  iter  150  steps   614400  return   14.46  success 0.80  vloss 2.18  clipfrac 0.23  std [0.19 0.14]   15.4s
+  iter  160  steps   655360  return   13.93  success 0.81  vloss 1.83  clipfrac 0.25  std [0.19 0.13]   16.4s
+  iter  170  steps   696320  return   18.42  success 0.87  vloss 1.78  clipfrac 0.19  std [0.18 0.12]   17.4s
+  iter  180  steps   737280  return   17.27  success 0.79  vloss 1.45  clipfrac 0.25  std [0.18 0.11]   18.4s
+  iter  190  steps   778240  return   13.36  success 0.79  vloss 2.25  clipfrac 0.20  std [0.17 0.11]   19.4s
+  iter  200  steps   819200  return   22.91  success 0.84  vloss 1.13  clipfrac 0.18  std [0.16 0.1 ]   20.4s
+  iter  210  steps   860160  return   20.15  success 0.88  vloss 1.68  clipfrac 0.21  std [0.16 0.1 ]   21.4s
+  iter  220  steps   901120  return   22.83  success 0.91  vloss 1.38  clipfrac 0.23  std [0.15 0.1 ]   22.4s
+  iter  230  steps   942080  return   19.05  success 0.86  vloss 1.15  clipfrac 0.17  std [0.15 0.1 ]   23.4s
+  iter  240  steps   983040  return   24.21  success 0.91  vloss 2.89  clipfrac 0.18  std [0.15 0.1 ]   24.5s
+  iter  250  steps  1024000  return   19.44  success 0.89  vloss 1.40  clipfrac 0.14  std [0.15 0.1 ]   25.5s
+  iter  260  steps  1064960  return   23.47  success 0.89  vloss 2.00  clipfrac 0.16  std [0.14 0.09]   26.5s
+  iter  270  steps  1105920  return   25.60  success 0.88  vloss 2.01  clipfrac 0.15  std [0.14 0.09]   27.5s
+  iter  280  steps  1146880  return   19.95  success 0.87  vloss 0.96  clipfrac 0.13  std [0.14 0.09]   28.5s
+  iter  290  steps  1187840  return   24.30  success 0.90  vloss 3.16  clipfrac 0.10  std [0.14 0.09]   29.6s
+  iter  300  steps  1228800  return   28.20  success 0.89  vloss 0.70  clipfrac 0.08  std [0.13 0.09]   30.6s
+train: 1228800 env steps in 30.6 s (40135 steps/s incl. PPO updates)
+learning curve (env steps: mean return / success of the last 256 finished episodes):
+      8192: return  -85.34  success 0.00
+    159744: return  -23.84  success 0.07
+    311296: return    0.37  success 0.45
+    618496: return   14.46  success 0.80
+    925696: return   18.46  success 0.86
+   1228800: return   28.20  success 0.89
+held-out off-grid seedlings, 256 episodes each: success / mean return / median final dist (mm)
+  nominal (no DR)  policy 0.94/  27.6/    9  scripted 0.98/  32.4/    0  random 0.00/ -82.8/  786
+  train DR         policy 0.94/  27.4/    9  scripted 0.98/  32.5/    0  random 0.00/ -82.2/  769
+  wide DR          policy 0.93/  24.9/   10  scripted 0.96/  30.2/    1  random 0.00/ -81.5/  791
+  heavy tip x2     policy 0.73/  -0.7/   12  scripted 0.66/  -2.3/    3  random 0.00/ -81.7/  729
+grid seedlings, train DR: policy 0.89  scripted 0.97  random 0.00
+CPU env steps/s (N envs, zero action): N=1: 5,126  N=16: 80,840  N=64: 296,232  N=256: 768,958  N=1024: 1,314,837
+CPU env+policy steps/s (sampling): N=1: 3,996  N=64: 149,533  N=256: 313,409
+dynamics vs MuJoCo (friction off, same torques, 1 s): max joint-angle diff 3.05e-03 rad
+wrote previews/cpu_rl_lab.png
+# wall 33093 ms (whole run: train + evals + throughput + MuJoCo check)

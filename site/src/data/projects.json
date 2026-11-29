@@ -717,7 +717,8 @@
       "license": "Isaac Lab: BSD-3-Clause. Isaac Sim: Apache-2.0 plus NVIDIA's additional license",
       "limits": [
         "Needs Linux and an NVIDIA GPU. Our script refuses to run without them, and we only verified that refusal.",
-        "Isaac Sim carries extra NVIDIA terms."
+        "Isaac Sim carries extra NVIDIA terms.",
+        "cpu-rl-lab is our CPU stand-in, not Isaac Lab or Isaac Sim: a planar 2-DOF toy arm with no contacts, numpy only, no GPU and no Isaac APIs. The learned policy is still a bit below a tuned scripted controller; one seed."
       ],
       "links": [
         {
@@ -727,11 +728,18 @@
         {
           "label": "IsaacSim",
           "url": "https://github.com/isaac-sim/IsaacSim"
+        },
+        {
+          "label": "robotics/cpu-rl-lab/ (feat/robotics-rotation)",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/feat/robotics-rotation/robotics/cpu-rl-lab"
         }
       ],
       "tags": [
         "GPU",
         "RL"
+      ],
+      "real": [
+        "Built by us: robotics/cpu-rl-lab/ is our own CPU stand-in for the GPU RL loop: 64 batched planar 2-link arms with auto-reset, observation/reward/termination managers and mass/friction randomization, trained with our numpy PPO to reach seedlings in plot rows. 1.23 M env steps in ~31 s on CPU; held-out success 0.94 (scripted IK-PD 0.98, random 0.00), 0.93 under wide randomization, 0.73 vs 0.66 scripted with 2x heavier links. 10/10 self-test, 13/13 unit tests."
       ]
     },
     {

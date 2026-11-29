@@ -125,25 +125,25 @@
       "title": "Asimov-1 Tech",
       "category": "humanoids",
       "status": "live",
-      "summary": "An independent builder's reference for Menlo Research's open Asimov-1 humanoid: verified specs, a 273-part teardown, 11 offline tools, a 75-entry knowledge base, a proposed 7+1 field-policy set, plus a CLI and a read-only MCP server. Not affiliated with or endorsed by Menlo.",
+      "summary": "An independent builder's reference for Menlo Research's open Asimov-1 humanoid: verified specs, a 273-part teardown, 13 offline tools, a 75-entry knowledge base, a proposed 7+1 field-policy set, plus a CLI and a read-only MCP server. Not affiliated with or endorsed by Menlo.",
       "path": "asimov-1-tech/",
       "license": "MIT (this folder). Menlo hardware/code: CERN-OHL-S-2.0 / GPL-2.0",
       "copyleft": true,
       "run": "cd asimov-1-tech\npython3 cli/asimov1.py spec\npython3 cli/asimov1.py ask \"What is Asimov-1 and how big is it?\"\npython3 tests/run_all.py",
       "real": [
         "No dependencies beyond Python 3. No API keys. No network needed.",
-        "11 standalone tools in tools/, standard library only. Each one labels itself LIVE, SIM ONLY or PROPOSAL. All 11 self-tests passed.",
+        "13 standalone tools in tools/, standard library only. Each one labels itself LIVE, SIM ONLY or PROPOSAL. All 13 self-tests passed.",
         "CLI (cli/asimov1.py) and a zero-dependency stdio MCP server expose the same data, read-only.",
         "Facts-first Q&A over a 75-entry knowledge base (27 sources); 16/16 knowledge self-tests passed, including a required UNKNOWN.",
-        "python3 tests/run_all.py reported 24/24 checks passed on this checkout (tool self-tests, knowledge, CLI smoke, MCP stdio)."
+        "python3 tests/run_all.py reported 26/26 checks passed on this checkout (tool self-tests, knowledge, CLI smoke, MCP stdio).",
+        "tools/13_leg_kinematics.py: closed-form sagittal leg FK/IK, fail-closed against the proposed joint limits, 50 Hz cycloid swing trajectory with FK round-trip error under 1e-9 m (SIM ONLY; link lengths are PROPOSAL). Preview: previews/leg_swing_kinematics.png."
       ],
       "limits": [
         "This is an independent community project, not affiliated with or endorsed by Menlo Research.",
         "Joint limits in data/joints.json are a PROPOSAL — Menlo has not published official limits. Checkers fail closed: unknown or out-of-range values are rejected, never silently clamped.",
         "Menlo publishes no runtime or walking-speed figure, so none is stated here.",
         "Get-up / safe-fall is SIM ONLY and blocked on hardware by a DAMP fault latch. No dance policy exists.",
-        "Nothing in this folder commands real hardware.",
-        "The folder README still says ten tools and 23/23 checks; the tree now has 11 tools, and the battery we ran was 24/24."
+        "Nothing in this folder commands real hardware."
       ],
       "contents": [
         {
@@ -153,7 +153,7 @@
         },
         {
           "path": "tools/",
-          "what": "11 standalone Python tools (stdlib only), including the motion governor",
+          "what": "13 standalone Python tools (stdlib only), including the motion governor",
           "status": "Mixed — each tool labels itself"
         },
         {
@@ -179,7 +179,7 @@
         {
           "path": "tests/",
           "what": "python3 tests/run_all.py runs the whole battery",
-          "status": "24/24 checks passed"
+          "status": "26/26 checks passed"
         }
       ],
       "policies": [

@@ -615,15 +615,21 @@
       "license": "Our model and code: MIT. MuJoCo: Apache-2.0",
       "run": "cd robotics/mujoco-starter\n./run.sh   # writes preview.png and a GIF, no GPU",
       "real": [
-        "Tested on CPU, no GPU needed"
+        "Tested on CPU, no GPU needed",
+        "Built by us: robotics/mujoco-plot-quadruped/ tunes a CPG trot with a CPU-only CEM optimizer in MuJoCo and runs a tree-row inspection mission (stop and scan at each tree). Optimized gait: 8/8 randomized missions finished, 48/48 scans OK, 0.70 m/s, cost of transport 1.06; the hand-set first-guess trot fell in 8/8. 12/12 self-test, 8/8 unit tests."
       ],
       "limits": [
-        "A hand-built gait for a toy model, not a trained policy."
+        "mujoco-starter (PR #1): a hand-built gait for a toy model, not a trained policy.",
+        "mujoco-plot-quadruped: toy model with guessed sizes, masses and gains; 2-DoF legs, flat ground, trees are visual only and a scan is a logged stop; one optimizer seed; not tested on hardware."
       ],
       "links": [
         {
           "label": "robotics/mujoco-starter/ (PR #1)",
           "url": "https://github.com/IzzoSol/shaddai-asimov-project/pull/1"
+        },
+        {
+          "label": "robotics/mujoco-plot-quadruped/ (feat/robotics-rotation)",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/feat/robotics-rotation/robotics/mujoco-plot-quadruped"
         },
         {
           "label": "MuJoCo",

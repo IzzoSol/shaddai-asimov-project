@@ -1,0 +1,47 @@
+CEM: 10 iters x 24 samples, 2 training conditions, short 2-tree stop-and-scan episodes
+  cem iter  1: best +0.190  pop mean -3.864
+  cem iter  2: best +0.311  pop mean -1.492
+  cem iter  3: best +0.340  pop mean -0.086
+  cem iter  4: best +0.367  pop mean +0.216
+  cem iter  5: best +0.382  pop mean +0.341
+  cem iter  6: best +0.387  pop mean +0.363
+  cem iter  7: best +0.389  pop mean +0.372
+  cem iter  8: best +0.391  pop mean +0.377
+  cem iter  9: best +0.394  pop mean +0.381
+  cem iter 10: best +0.394  pop mean +0.382
+params   freq_hz  hip_amp  knee_lift  lift_phase  hip_off  knee_off
+baseline 2.000  0.250  0.500  0.000  0.000  0.000   objective -4.939
+optimized2.741  0.221  0.178  -0.742  -0.036  0.171   objective +0.394
+
+Straight lane, 6 s, nominal plot (no stops):
+gait        fell  speed m/s     CoT  lane rms m  tilt rms deg
+baseline    True      0.029    8.95       0.092         19.54
+optimized  False      0.699    1.04       0.002          1.18
+
+Inspection mission: 6 tree pairs, stop + 1 s scan at each; 8 trials (trial 1 nominal, others friction 0.6-1.2, mass x0.85-1.15, start yaw +-10 deg)
+metric                      baseline   optimized
+falls /8                           8           0
+complete /8                        0           8
+scans_ok /48                       3          48
+x_reached_m_median             0.998       5.998
+speed_mps_median                 nan       0.696
+cot_median                       nan       1.061
+lane_rms_m_median                nan       0.008
+tilt_rms_deg_median              nan       1.250
+mission_time_s_median            nan      19.845
+
+Scan log (optimized, nominal trial):
+  tree 1: t= 3.31 s  x_err=-0.001 m  lane_y=+0.000 m  sway 0.87 deg  lean 0.8 deg  SCAN OK
+  tree 2: t= 6.66 s  x_err=+0.019 m  lane_y=-0.002 m  sway 0.71 deg  lean 0.8 deg  SCAN OK
+  tree 3: t= 9.95 s  x_err=+0.005 m  lane_y=+0.002 m  sway 0.90 deg  lean 0.8 deg  SCAN OK
+  tree 4: t=13.29 s  x_err=+0.021 m  lane_y=+0.003 m  sway 0.70 deg  lean 0.8 deg  SCAN OK
+  tree 5: t=16.58 s  x_err=+0.008 m  lane_y=-0.001 m  sway 0.88 deg  lean 0.8 deg  SCAN OK
+  tree 6: t=19.87 s  x_err=-0.010 m  lane_y=-0.003 m  sway 0.89 deg  lean 1.0 deg  SCAN OK
+
+CPU time: optimize 37.2 s (241 candidates), total 40.7 s
+wrote previews/plot_quadruped.png
+
+real	0m41.420s
+user	0m42.109s
+sys	0m0.076s
+exit 0

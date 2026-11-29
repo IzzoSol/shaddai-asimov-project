@@ -474,15 +474,19 @@
       "id": "mini-pupper",
       "title": "Mini Pupper",
       "category": "quadrupeds",
-      "status": "reference",
+      "status": "tested",
       "summary": "A small ROS and RL quadruped platform. The permissive pick when we want something to fork.",
       "path": "robotics/mini-pupper/",
       "catalog": "Mini Pupper",
       "limits": [
-        "No sim demo in the repo yet.",
+        "The servo-level trot sim is original and approximate: masses, leg lengths and servo specs are guesses, legs are massless, open-loop trot on flat ground only; not validated on a real robot or a physics engine.",
         "Pupper V3 is GPL-3.0, so we point to Mini Pupper first."
       ],
       "links": [
+        {
+          "label": "robotics/mini-pupper-sim/ (servo-level trot sim)",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/feat/robotics-rotation/robotics/mini-pupper-sim"
+        },
         {
           "label": "Upstream: mangdangroboticsclub/mini_pupper",
           "url": "https://github.com/mangdangroboticsclub/mini_pupper"
@@ -491,6 +495,9 @@
       "tags": [
         "ROS 2",
         "buy-or-build"
+      ],
+      "real": [
+        "Built by us (original code): robotics/mini-pupper-sim/ simulates a ~0.56 kg 12-servo quadruped trotting (3D rigid trunk, spring-damper contact with Coulomb friction, 50 Hz hobby-servo model with deadband, speed limit and backlash) and sweeps servo quality; default trot stays up at 55% of commanded speed, walking stops at 4 deg deadband (self-test 16/16, unittest 7/7)"
       ]
     },
     {

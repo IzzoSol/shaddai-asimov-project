@@ -546,24 +546,32 @@
       "id": "lerobot",
       "title": "LeRobot data path",
       "category": "arms",
-      "status": "scaffold",
-      "summary": "Turn the seedling episodes into a LeRobotDataset, then train a small policy. Written, not run yet.",
+      "status": "tested",
+      "summary": "Turn the seedling episodes into a LeRobot-style dataset, then train a small policy on CPU and score it in sim.",
       "path": "robotics/seedling-demo/to_lerobot.py",
       "catalog": "LeRobot",
       "limits": [
-        "Needs the PyTorch stack, so it hasn't been run on the ThinkPad.",
+        "The PyTorch to_lerobot.py script still hasn't been run on the ThinkPad.",
         "The LeRobotDataset API moves between releases, so expect to adjust the script.",
-        "It never pushes to the Hub unless you pass --push."
+        "It never pushes to the Hub unless you pass --push.",
+        "lerobot-bc: the export follows the v2 layout but has not been loaded by the lerobot package; the numpy policy is weaker than nearest-demo replay; kinematic sim only."
       ],
       "links": [
         {
           "label": "LeRobot docs",
           "url": "https://huggingface.co/docs/lerobot"
+        },
+        {
+          "label": "robotics/lerobot-bc/ (feat/robotics-rotation)",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/feat/robotics-rotation/robotics/lerobot-bc"
         }
       ],
       "tags": [
         "Hugging Face",
         "imitation learning"
+      ],
+      "real": [
+        "Built by us: robotics/lerobot-bc/ writes a LeRobot v2-style dataset (validated) and trains a numpy behavior-cloning policy on CPU. The policy placed 10 of 30 held-out seedlings; replaying the nearest demo placed 15. 8/8 self-test, 6/6 unit tests."
       ]
     },
     {

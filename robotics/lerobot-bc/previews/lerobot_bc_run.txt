@@ -1,0 +1,19 @@
+{
+ "train_demos": 120,
+ "used_demos": 114,
+ "frames": 17588,
+ "export": "data/chunk-{episode_chunk:03d}/episode_{episode_index:06d}.jsonl",
+ "export_problems": [],
+ "final_mse_norm": 0.029080432256267465,
+ "policy_success": 10,
+ "test_layouts": 30,
+ "policy_fail_counts": {
+  "missed_pot": 7,
+  "miss": 7,
+  "never_closed": 5,
+  "never_released": 1
+ },
+ "replay_baseline_success": 15,
+ "median_grasp_lat_mm": 6.01,
+ "median_place_err_mm": 9.73
+}

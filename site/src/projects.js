@@ -13,6 +13,7 @@ const ICON = {
   cad: '<path d="M50 14 22 30v36l28 16 28-16V30z"/><path d="M22 30l28 16 28-16M50 46v36"/>',
   health: '<path d="M30 14c14 6 22 20 20 38s-2 28 6 34M30 14v10"/><circle cx="56" cy="86" r="5"/><path d="M62 60h18"/>',
   sap: '<rect x="18" y="18" width="64" height="64" rx="8" stroke-dasharray="6 6"/><path d="M50 38v24M38 50h24"/>',
+  forest: '<path d="M50 14 30 46h12L26 72h48L58 46h12z"/><path d="M50 72v16"/>',
 };
 export const icon = (cat) => `<svg class="pic" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICON[cat] || ''}</svg>`;
 const st = (k) => data.statuses[k] || { label: k, tone: '' };
@@ -80,6 +81,8 @@ export function detailHTML(p) {
         <p class="lede">${esc(p.summary)}</p>
         ${p.use ? `<p class="usecase"><b>What Asimov can use it for.</b> ${esc(p.use)}</p>` : ''}
         ${p.real?.length ? `<h4>What works</h4>${list(p.real)}` : ''}
+        ${p.contents?.length ? `<h4>In the folder</h4><div class="bom-scroll"><table class="shui-table contents-table"><thead><tr><th>Path</th><th>What it is</th><th>Status</th></tr></thead><tbody>${p.contents.map((c) => `<tr><td><code>${esc(c.path)}</code></td><td>${esc(c.what)}</td><td>${esc(c.status)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+        ${p.policies?.length ? `<h4>The 7+1 field policies</h4><p class="note">A small policy framework proposed for Asimov-1, in response to Menlo's public ask for community policies. These are our work, not Menlo products.</p><ul class="policy-list">${p.policies.map((x) => `<li><div><b>${esc(x.name)}</b> <span class="shui-badge">${esc(x.status)}</span></div><p>${esc(x.summary)}</p></li>`).join('')}</ul>` : ''}
         ${p.limits?.length ? `<h4>Honest limits</h4>${list(p.limits)}` : ''}
         <dl class="facts-dl">
           ${p.license ? `<div><dt>License</dt><dd class="${p.copyleft ? 'cl' : ''}">${esc(p.license)}</dd></div>` : ''}

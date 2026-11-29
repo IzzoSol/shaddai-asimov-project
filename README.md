@@ -24,20 +24,21 @@ what a 15-year canopy and carbon trajectory actually mean.
 ## The master hub
 
 This repo is the home for all of Asimov's robotics and physical-AI work. The
-site in [`site/`](site/) is the front door, scoped to robotics and AI tech: a
+site in [`site/`](site/) is the front door, scoped to robotics and AI tech (the forest twin sits here as a field-robot world, one tab among the others): a
 cinematic intro, a scroll-driven chapter reel, a 15-second HyperFrames video
 reel, a tabbed projects hub with a card and a page for every project, a catalog
 of 32 vetted open-source robotics tools, and a roadmap.
 
 | Tab | What's there | Status |
 |---|---|---|
-| **Humanoids** | Asimov-1 parts explorer (273 parts), Asimov-1 / Unitree G1 / Berkeley Humanoid in the plot | Live / tested in sim |
+| **Humanoids** | Asimov-1 Tech (builder's reference on main: 11 tools, CLI, MCP, knowledge base, 7+1 policies; 24/24 checks), parts explorer (273 parts), Asimov-1 / Unitree G1 / Berkeley Humanoid in the plot | Live / tested in sim |
 | **Quadrupeds** | Unitree Go2, Open Duck Mini, OpenDogV3, Mini Pupper | Tested in sim / reference |
 | **Arms & Manipulation** | SO-ARM100 "place a seedling" sim, LeRobot path, OpenArm | Sim tested, LeRobot scaffold not run |
 | **Simulation** | MuJoCo plot starters, Menagerie, Genesis | Tested on CPU / reference |
 | **NVIDIA Physical AI** | Isaac Lab/Sim, GR00T, Cosmos, Jetson | GPU-gated, scripts not run |
 | **CAD & Hardware** | Asimov-1 CAD, printable designs and BOMs | Reference, copyleft flagged |
 | **Health & Assistive** | Open Source Leg (research only) | Reference |
+| **Forest Twin** | Plot-scale digital twin and EduTwin calculator, framed as the world a field robot would inspect | Live |
 | **S.A.P. tech** | Reserved slot for the full S.A.P. tech project, scope being confirmed | Slot |
 
 Robotics code lives in `robotics/` and the catalog in

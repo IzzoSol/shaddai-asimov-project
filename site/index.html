@@ -123,11 +123,11 @@
       <div class="panels" id="panels">
         <!-- Humanoids -->
         <div class="panel" data-cat="humanoids" hidden>
-          <div class="panel-head"><h3>Asimov-1, up close</h3><p>Asimov-1 is an open 25-DoF humanoid designed by Menlo Research. Our folder is an independent field guide: specs, a teardown index, offline tools, a CLI and an MCP server. We're not affiliated with or endorsed by Menlo.</p></div>
+          <div class="panel-head"><h3>Asimov-1, up close</h3><p>Asimov-1 is an open 25-DoF humanoid designed by Menlo Research. The <code>asimov-1-tech/</code> folder on main is an independent field guide: verified specs, a 273-part teardown, 11 offline tools, a 75-entry knowledge base, a proposed 7+1 field-policy set, a CLI and an MCP server. We're not affiliated with or endorsed by Menlo. <a href="#/p/asimov1-tech">Open the Asimov-1 Tech project →</a></p></div>
           <div class="a1-grid">
             <div class="shui-card"><header><h3>Teardown</h3><span class="shui-badge ok">Reference</span></header><p>273 parts across 26 links, dated and sourced, in <code>data/parts.json</code>.</p></div>
-            <div class="shui-card"><header><h3>11 robot tools</h3><span class="shui-badge ok">Live · sim only</span></header><p>Joint-limit checker, mass and balance, gait planner, fall detector and more. Python standard library only. Nothing commands real hardware.</p></div>
-            <div class="shui-card"><header><h3>CLI + MCP</h3><span class="shui-badge ok">Working</span></header><p>The same data from <code>asimov1</code> on the command line or any MCP client, read-only.</p></div>
+            <div class="shui-card"><header><h3>11 robot tools</h3><span class="shui-badge ok">Live · sim only</span></header><p>Joint-limit checker, mass and balance, gait planner, fall detector, motion governor and more. Python standard library only. Each tool labels itself. Nothing commands real hardware.</p></div>
+            <div class="shui-card"><header><h3>CLI + MCP + tests</h3><span class="shui-badge ok">Working</span></header><p>The same data from <code>asimov1</code> on the command line or any MCP client, read-only. <code>python3 tests/run_all.py</code> reported 24/24 checks passed.</p></div>
             <div class="shui-card"><header><h3>Joint limits</h3><span class="shui-badge warn">Proposal</span></header><p>Menlo hasn't published official limits, so ours are a working proposal and the checkers fail closed.</p></div>
           </div>
           <div class="bom" id="bom">
@@ -282,7 +282,51 @@
           <div class="panel-head"><h3>Assistive robotics, research only.</h3><p>The Open Source Leg is a research prosthetic platform from the University of Michigan's Neurobionics Lab. We track it as a reference and imagine explainable rehab-motion logs. It is not a medical device, and nothing here makes a clinical claim.</p></div>
         </div>
 
+
+        <!-- Forest Twin -->
+        <div class="panel" data-cat="forest" hidden>
+          <div class="panel-split split rev">
+            <div class="split-copy">
+              <p class="eyebrow">Forest digital twin</p>
+              <h2>See what fifteen years of canopy means, then walk it.</h2>
+              <p>This tab is a plot-scale digital twin: a fast explainer that shows how a planting could grow, and the kind of world a field robot would inspect. The numbers below use the same growth formula as <code>sap-canopy/urban_forest_explainer.py</code>. A CPU quadruped already trots a tree plot in the Quadrupeds tab.</p>
+              <div class="twin-controls">
+                <label class="shui-label" for="species">Species</label>
+                <select class="shui-field" id="species"></select>
+                <div class="row2">
+                  <div>
+                    <label class="shui-label" for="years">Years after planting · <span id="years-out">10</span></label>
+                    <input type="range" id="years" min="1" max="15" value="10" />
+                  </div>
+                  <div>
+                    <label class="shui-label" for="count">Trees · <span id="count-out">100</span></label>
+                    <input type="range" id="count" min="10" max="1000" step="10" value="100" />
+                  </div>
+                </div>
+              </div>
+              <p class="caveat">Illustrative averages, not site-specific predictions.</p>
+              <ul class="links">
+                <li><code>sap-canopy/</code> Three.js urban and mangrove twin, plus the EduTwin explainer</li>
+                <li><code>asimov-center/</code> immersive canopy view, 15-year sim, mission control</li>
+                <li><a href="#projects" data-tab-link="quadrupeds">Quadrupeds tab</a> — a MuJoCo walker in a tree plot, on CPU</li>
+              </ul>
+            </div>
+            <div class="split-media">
+              <div class="twin-panel shui-card">
+                <header><h3>Plot projection</h3><span class="shui-badge">illustrative</span></header>
+                <div class="twin-stats">
+                  <div><b id="st-h">–</b><span>height per tree (m)</span></div>
+                  <div><b id="st-c">–</b><span>crown area per tree (m²)</span></div>
+                  <div><b id="st-co2">–</b><span>carbon proxy for the plot (tCO₂e)</span></div>
+                </div>
+                <canvas id="twin-chart" width="560" height="260" aria-label="Height over time for the chosen species"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- S.A.P. tech (reserved) -->
+
         <div class="panel" data-cat="sap" hidden>
           <div class="panel-head"><h3>Reserved for the full S.A.P. tech.</h3><p>This slot is held open on purpose. The project's scope is being confirmed, and nothing goes here until it is.</p></div>
         </div>

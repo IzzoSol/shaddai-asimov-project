@@ -6,7 +6,7 @@ export const modules = [
     blurb: 'A CPU MuJoCo quadruped that trots through a tree plot, plus run notes and a fetch script for the robots we plan to build.',
     tab: 'quadrupeds', ext: `${REPO}/pull/1` },
   { id: 'asimov1', n: '03', title: 'Asimov-1 Tech', path: 'asimov-1-tech/', status: 'Live', tone: 'ok',
-    blurb: 'Independent builder reference for the open Asimov-1 humanoid: teardown index, offline tools, CLI and MCP server.',
+    blurb: 'Independent builder reference for the open Asimov-1 humanoid: verified specs, 273-part teardown, 11 offline tools, 75-entry knowledge base, 7+1 field policies, CLI and MCP server. 24/24 checks passed.',
     tab: 'humanoids', ext: `${REPO}/tree/main/asimov-1-tech` },
   { id: 'sim', n: '04', title: 'Simulation & physical AI', path: 'docs/NVIDIA_STACK_VERDICT.md', status: 'Planning', tone: '',
     blurb: 'What runs on the laptop today, what waits for ROS 2, and the NVIDIA tools queued for a GPU host.',
@@ -14,13 +14,17 @@ export const modules = [
   { id: 'catalog', n: '06', title: 'Open-source catalog', path: 'docs/open-source-robotics-tools.md', status: 'In review', tone: 'warn',
     blurb: '32 vetted robotics projects with licenses and an honest "can we run it here" tag.',
     tab: null, href: '#catalog', ext: `${REPO}/pull/1` },
+  { id: 'forest', n: '05', title: 'Forest digital twin', path: 'sap-canopy/ · asimov-center/', status: 'Live', tone: 'ok',
+    blurb: 'A plot-scale digital twin — Three.js urban and mangrove scenes, the EduTwin explainer and a 15-year canopy sim — and the field-robot path that would walk it.',
+    tab: 'forest', ext: `${REPO}/tree/main/asimov-center` },
   { id: 'sap', n: '07', title: 'S.A.P. tech', path: 'to be confirmed', status: 'Slot', tone: '',
     blurb: 'A reserved slot for the full S.A.P. tech project. Its scope is being confirmed, so there is nothing to show yet.',
     tab: 'sap', ext: null },
 ];
 
 export const roadmap = [
-  { state: 'done', label: 'Done', title: 'Asimov-1 Tech reference', body: 'Teardown index, offline robot tools, CLI and MCP server for the open humanoid.' },
+  { state: 'done', label: 'Done', title: 'Asimov-1 Tech reference', body: 'Builder\'s reference on main: 11 offline tools, CLI, MCP, 75-entry knowledge base, 7+1 field policies. 24/24 checks passed.' },
+  { state: 'done', label: 'Done', title: 'Forest digital twin and EduTwin', body: 'A plot-scale canopy twin and explainer, the kind of world a field robot would inspect.' },
   { state: 'review', label: 'In review', title: 'Robotics catalog + MuJoCo starter', body: '32 vetted projects and a CPU quadruped walking a tree plot. Pull request #1.' },
   { state: 'review', label: 'In review', title: 'This hub site', body: 'Cinematic hub on SH-UI: an intro sequence, a scroll-driven chapter reel, a HyperFrames video reel and a page for every entry in projects.json.' },
   { state: 'next', label: 'Next', title: 'A real robot in the plot', body: 'Swap the starter body for a MuJoCo Menagerie model and keep it CPU-friendly.' },

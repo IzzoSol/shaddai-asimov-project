@@ -84,10 +84,11 @@ partnerships.
 | Repo map, roadmap | `src/data/modules.js` (hand-written, one entry per repo folder) |
 | Asimov-1 parts explorer | `src/data/asimov1-parts.json`, compacted from `asimov-1-tech/data/parts.json` (273 parts). CERN-OHL-S-2.0 source model, so keep the notices. |
 | Catalog | `src/data/tools.raw.json`, extracted from `docs/open-source-robotics-tools.md` (PR #1). Re-extract it if that doc changes. |
+| Asimov-1 Tech project | `src/data/projects.json` entry `asimov1-tech`, sourced from `asimov-1-tech/` on main (tools, CLI, MCP, knowledge, policies, tests) |
 | Chapter reel | built from `categories` in `src/data/projects.json` |
+| Forest calculator | `src/data/species.js`, the same parameters and formulas as `sap-canopy/urban_forest_explainer.py` |
 | Video reel | `reel/index.html` (HyperFrames), rendered to `public/media/hub-reel.mp4` |
 | Robot renders | `public/media/*.png`, previews from `robotics/` on PR #1 (mujoco-starter, menagerie-plot, seedling-demo, open-duck-mini-sim, asimov1-plot). The Asimov-1 image carries its upstream credit. |
 
 Copy rules: no invented numbers, partnerships or token claims. Every number on
-the page comes from the repo. Scope is robotics and AI tech only; the S.A.P.
-tech tab is a reserved slot until its scope is confirmed.
+the page comes from the repo. Scope is robotics and AI tech; the Forest Twin is one tab, framed as a digital twin a field robot would walk. The S.A.P. tech tab is a reserved slot until its scope is confirmed.

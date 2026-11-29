@@ -6,6 +6,7 @@ import { modules, roadmap } from './data/modules.js';
 import { tools } from './data/catalog.js';
 import { projects, categories, cardHTML, addCardHTML, detailHTML, getProject, icon } from './projects.js';
 import { shouldPlayIntro, playIntro } from './intro.js';
+import { SPECIES, height, crown, carbonT } from './data/species.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -182,6 +183,54 @@ if (!reduce) {
 }
 
 
+
+// ── forest twin calculator ──
+const sel = $('#species'), yrs = $('#years'), cnt = $('#count');
+if (sel && yrs && cnt) {
+  sel.innerHTML = Object.keys(SPECIES).map((s) => `<option>${s}</option>`).join('');
+  const chart = $('#twin-chart'), ctx = chart.getContext('2d');
+  function fmt(n, d = 1) { return n.toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d }); }
+  function drawTwin() {
+    const p = SPECIES[sel.value], y = +yrs.value, n = +cnt.value;
+    $('#years-out').textContent = y; $('#count-out').textContent = n;
+    const h = height(y, p);
+    $('#st-h').textContent = fmt(h);
+    $('#st-c').textContent = fmt(crown(h, p));
+    $('#st-co2').textContent = fmt(carbonT(h, p) * n, 1);
+
+    const W = chart.width, H = chart.height, pad = 34;
+    ctx.clearRect(0, 0, W, H);
+    ctx.font = '11px "Share Tech Mono", monospace';
+    ctx.strokeStyle = 'rgba(120,150,140,.18)'; ctx.fillStyle = '#6f8a80';
+    for (let i = 0; i <= 5; i++) {
+      const yy = pad + ((H - pad * 2) * i) / 5;
+      ctx.beginPath(); ctx.moveTo(pad, yy); ctx.lineTo(W - 10, yy); ctx.stroke();
+      ctx.fillText(String(Math.round(25 - i * 5)), 6, yy + 4);
+    }
+    ctx.fillText('m', 6, pad - 14);
+    ctx.fillText('year 0', pad, H - 10); ctx.fillText('15', W - 26, H - 10);
+    const X = (a) => pad + ((W - pad - 10) * a) / 15, Y = (m) => H - pad - ((H - pad * 2) * m) / 25;
+    Object.values(SPECIES).forEach((q) => {
+      ctx.beginPath();
+      for (let a = 0; a <= 15; a += 0.25) { const m = height(a, q); a ? ctx.lineTo(X(a), Y(m)) : ctx.moveTo(X(a), Y(m)); }
+      ctx.strokeStyle = 'rgba(0,229,160,.12)'; ctx.lineWidth = 1; ctx.stroke();
+    });
+    const grad = ctx.createLinearGradient(0, pad, 0, H - pad);
+    grad.addColorStop(0, 'rgba(0,229,160,.35)'); grad.addColorStop(1, 'rgba(0,229,160,0)');
+    ctx.beginPath(); ctx.moveTo(X(0), Y(0));
+    for (let a = 0; a <= y; a += 0.25) ctx.lineTo(X(a), Y(height(a, p)));
+    ctx.lineTo(X(y), Y(0)); ctx.closePath(); ctx.fillStyle = grad; ctx.fill();
+    ctx.beginPath();
+    for (let a = 0; a <= 15; a += 0.25) { const m = height(a, p); a ? ctx.lineTo(X(a), Y(m)) : ctx.moveTo(X(a), Y(m)); }
+    ctx.strokeStyle = '#00e5a0'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(X(y), Y(h), 5, 0, Math.PI * 2); ctx.fillStyle = '#eafff6'; ctx.fill();
+    ctx.beginPath(); ctx.arc(X(y), Y(h), 10, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(0,229,160,.5)'; ctx.stroke();
+  }
+  [sel, yrs, cnt].forEach((el) => el.addEventListener('input', drawTwin));
+  drawTwin();
+  window.drawTwin = drawTwin;
+}
+
 // ── projects: tabs, grid, per-project pages ──
 const tabsEl = $('#proj-tabs'), gridEl = $('#project-grid'), blurbEl = $('#cat-blurb');
 const TABS = [{ id: 'all', label: 'All projects', blurb: `${projects.length} projects across ${categories.length} areas. Filter with the tabs, or open a card for its page.` }, ...categories];
@@ -197,6 +246,7 @@ function setTab(id, { scroll = false } = {}) {
   gridEl.innerHTML = list.map(cardHTML).join('') + (id === 'all' ? addCardHTML() : '');
   document.querySelectorAll('.panel').forEach((p) => (p.hidden = p.dataset.cat !== id));
   if (id === 'humanoids') import('./bom.js').then((m) => m.initBom());
+  if (id === 'forest') window.drawTwin?.();
   if (!reduce) gsap.from(gridEl.children, { y: 16, opacity: 0, duration: 0.45, stagger: 0.035, ease: 'power2.out', overwrite: true, clearProps: 'all' });
   if (scroll) $('#projects').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   ScrollTrigger.refresh();

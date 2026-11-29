@@ -72,6 +72,11 @@
       "blurb": "Research-only assistive robotics. Clearly labelled, never clinical."
     },
     {
+      "id": "forest",
+      "label": "Forest Twin",
+      "blurb": "A plot-scale digital twin and the field robots that would walk it. Growth numbers are illustrative averages, not site-specific predictions."
+    },
+    {
       "id": "sap",
       "label": "S.A.P. tech",
       "blurb": "A reserved slot for the full S.A.P. tech project. Its scope is being confirmed, so nothing is listed here yet."
@@ -113,6 +118,136 @@
         "copyleft"
       ],
       "tab": "humanoids"
+    },
+    {
+      "id": "asimov1-tech",
+      "title": "Asimov-1 Tech",
+      "category": "humanoids",
+      "status": "live",
+      "summary": "An independent builder's reference for Menlo Research's open Asimov-1 humanoid: verified specs, a 273-part teardown, 11 offline tools, a 75-entry knowledge base, a proposed 7+1 field-policy set, plus a CLI and a read-only MCP server. Not affiliated with or endorsed by Menlo.",
+      "path": "asimov-1-tech/",
+      "license": "MIT (this folder). Menlo hardware/code: CERN-OHL-S-2.0 / GPL-2.0",
+      "copyleft": true,
+      "run": "cd asimov-1-tech\npython3 cli/asimov1.py spec\npython3 cli/asimov1.py ask \"What is Asimov-1 and how big is it?\"\npython3 tests/run_all.py",
+      "real": [
+        "No dependencies beyond Python 3. No API keys. No network needed.",
+        "11 standalone tools in tools/, standard library only. Each one labels itself LIVE, SIM ONLY or PROPOSAL. All 11 self-tests passed.",
+        "CLI (cli/asimov1.py) and a zero-dependency stdio MCP server expose the same data, read-only.",
+        "Facts-first Q&A over a 75-entry knowledge base (27 sources); 16/16 knowledge self-tests passed, including a required UNKNOWN.",
+        "python3 tests/run_all.py reported 24/24 checks passed on this checkout (tool self-tests, knowledge, CLI smoke, MCP stdio)."
+      ],
+      "limits": [
+        "This is an independent community project, not affiliated with or endorsed by Menlo Research.",
+        "Joint limits in data/joints.json are a PROPOSAL — Menlo has not published official limits. Checkers fail closed: unknown or out-of-range values are rejected, never silently clamped.",
+        "Menlo publishes no runtime or walking-speed figure, so none is stated here.",
+        "Get-up / safe-fall is SIM ONLY and blocked on hardware by a DAMP fault latch. No dance policy exists.",
+        "Nothing in this folder commands real hardware.",
+        "The folder README still says ten tools and 23/23 checks; the tree now has 11 tools, and the battery we ran was 24/24."
+      ],
+      "contents": [
+        {
+          "path": "data/",
+          "what": "Single source of truth: specs, proposed joint limits, policies, 273 parts / 26 links, 75 knowledge entries / 27 sources",
+          "status": "Verified facts, dated"
+        },
+        {
+          "path": "tools/",
+          "what": "11 standalone Python tools (stdlib only), including the motion governor",
+          "status": "Mixed — each tool labels itself"
+        },
+        {
+          "path": "knowledge/",
+          "what": "Facts-first Q&A (qa.py) and a robotics timeline",
+          "status": "Working"
+        },
+        {
+          "path": "cli/",
+          "what": "asimov1 command-line access to the same data",
+          "status": "Working"
+        },
+        {
+          "path": "mcp/",
+          "what": "Zero-dependency MCP server over stdio, read-only",
+          "status": "Working"
+        },
+        {
+          "path": "site/",
+          "what": "Static field-policy page: teardown, the 7+1 policies, Teach It, emulator, setup help",
+          "status": "Reference"
+        },
+        {
+          "path": "tests/",
+          "what": "python3 tests/run_all.py runs the whole battery",
+          "status": "24/24 checks passed"
+        }
+      ],
+      "policies": [
+        {
+          "name": "The Three Laws Governor",
+          "status": "PROPOSAL (code-shaped reference design)",
+          "summary": "A runtime guard that only ever says GO, HOLD or STOP. It never drives motors."
+        },
+        {
+          "name": "Self-Repair / Black Box",
+          "status": "LIVE (offline log analysis)",
+          "summary": "A 10 Hz flight recorder that names the part to check first after a fault."
+        },
+        {
+          "name": "Order-to-Walking Companion",
+          "status": "PROPOSAL (checklist gate)",
+          "summary": "A deposit-to-first-walk checklist gate."
+        },
+        {
+          "name": "Dream While Charging",
+          "status": "PROPOSAL (scheduler logic is working code)",
+          "summary": "Offline replay and practice jobs scheduled while the 491 Wh pack charges. Menlo publishes no charge time, so the window is a user input."
+        },
+        {
+          "name": "Snap-On Tool Wrist",
+          "status": "PROPOSAL (design spec generator)",
+          "summary": "Interchangeable wrist tools — the robot ships with no hands — checked against the arm's rated limits."
+        },
+        {
+          "name": "Remember Me",
+          "status": "PROPOSAL (design)",
+          "summary": "Private, on-device household memory. No cloud."
+        },
+        {
+          "name": "Emulator",
+          "status": "SIM ONLY",
+          "summary": "A 27-joint emulator (25 powered + 2 passive toes) for exercising policies with no hardware."
+        },
+        {
+          "name": "Get-Up / Safe-Fall",
+          "status": "SIM ONLY — hardware-blocked (DAMP fault latch)",
+          "summary": "Fall detection from simulated IMU data. Get-up is labelled blocked on hardware."
+        }
+      ],
+      "links": [
+        {
+          "label": "asimov-1-tech/ in this repo",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/main/asimov-1-tech"
+        },
+        {
+          "label": "Folder README",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/blob/main/asimov-1-tech/README.md"
+        },
+        {
+          "label": "Upstream: menloresearch/asimov-1",
+          "url": "https://github.com/menloresearch/asimov-1"
+        },
+        {
+          "label": "menlo-sdk",
+          "url": "https://github.com/menloresearch/menlo-sdk"
+        }
+      ],
+      "tags": [
+        "CLI",
+        "MCP",
+        "tools",
+        "knowledge",
+        "copyleft"
+      ]
     },
     {
       "id": "asimov1-plot",
@@ -667,6 +802,37 @@
       "tags": [
         "assistive",
         "research"
+      ]
+    },
+    {
+      "id": "forest-twin",
+      "title": "Forest digital twin",
+      "category": "forest",
+      "status": "live",
+      "summary": "A Three.js urban and mangrove digital twin, the EduTwin explainer and a 15-year canopy projection — the kind of world a field robot would walk and inspect. The calculator on this tab uses the same growth formulas.",
+      "path": "sap-canopy/ · asimov-center/",
+      "license": "MIT",
+      "real": [
+        "EduTwin runs on an 8 GB ThinkPad with no GPU",
+        "Growth model is deterministic and shared across the explainer, the Asimov Center and this site"
+      ],
+      "limits": [
+        "Illustrative averages, not site-specific predictions."
+      ],
+      "links": [
+        {
+          "label": "sap-canopy/",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/main/sap-canopy"
+        },
+        {
+          "label": "asimov-center/",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/main/asimov-center"
+        }
+      ],
+      "tags": [
+        "Three.js",
+        "EduTwin",
+        "field robots"
       ]
     },
     {

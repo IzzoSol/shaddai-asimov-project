@@ -2,6 +2,11 @@ import data from './data/projects.json';
 import { tools } from './data/catalog.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+export const assetUrl = (p) => {
+  if (!p) return p;
+  if (/^https?:/i.test(p)) return p;
+  return `${import.meta.env.BASE_URL}${String(p).replace(/^\//, '')}`;
+};
 const byCat = Object.fromEntries(data.categories.map((c) => [c.id, c]));
 const catalog = Object.fromEntries(tools.map((t) => [t.name, t]));
 const ICON = {
@@ -35,7 +40,7 @@ export const getProject = (id) => projects.find((p) => p.id === id);
 
 function media(p) {
   return p.image
-    ? `<img src="${esc(p.image)}" alt="${esc(p.alt || p.title)}" loading="lazy" />`
+    ? `<img src="${esc(assetUrl(p.image))}" alt="${esc(p.alt || p.title)}" loading="lazy" />`
     : `<div class="ph">${icon(p.category)}</div>`;
 }
 

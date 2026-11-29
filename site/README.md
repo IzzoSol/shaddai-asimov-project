@@ -3,6 +3,8 @@
 The front door to the Shaddai Asimov Project: a cinematic, tabbed hub for every
 robotics workstream in this repo, with a card and a detail page for each project.
 
+Live: **https://izzosol.github.io/shaddai-asimov-project/**
+
 ```bash
 npm install
 npm run dev       # http://localhost:5173

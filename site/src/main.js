@@ -4,7 +4,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { modules, roadmap } from './data/modules.js';
 import { tools } from './data/catalog.js';
-import { projects, categories, cardHTML, addCardHTML, detailHTML, getProject, icon } from './projects.js';
+import { projects, categories, cardHTML, addCardHTML, detailHTML, getProject, icon, assetUrl } from './projects.js';
 import { shouldPlayIntro, playIntro } from './intro.js';
 import { SPECIES, height, crown, carbonT } from './data/species.js';
 
@@ -70,7 +70,7 @@ chapTrack.innerHTML = categories.map((c, i) => {
   const img = list.find((p) => p.image);
   return `
   <article class="chap" data-cat="${c.id}">
-    <div class="chap-media">${img ? `<img src="${esc(img.image)}" alt="" loading="lazy" />` : `<div class="ph">${icon(c.id)}</div>`}</div>
+    <div class="chap-media">${img ? `<img src="${esc(assetUrl(img.image))}" alt="" loading="lazy" />` : `<div class="ph">${icon(c.id)}</div>`}</div>
     <div class="chap-body">
       <span class="chap-n">${String(i + 1).padStart(2, '0')}</span>
       <h3>${esc(c.label)}</h3>

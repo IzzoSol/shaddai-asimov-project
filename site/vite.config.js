@@ -1,3 +1,6 @@
 import { defineConfig } from 'vite';
-// Relative base so the build works from any subpath (GitHub Pages, Render static, a file server).
-export default defineConfig({ base: './', build: { chunkSizeWarningLimit: 700 } });
+// GitHub Pages serves this repo at /shaddai-asimov-project/.
+export default defineConfig({
+  base: '/shaddai-asimov-project/',
+  build: { chunkSizeWarningLimit: 700 },
+});

@@ -48,6 +48,8 @@ Asimov-1 reference material is in [`asimov-1-tech/`](asimov-1-tech/).
 [`site/src/data/projects.json`](site/src/data/projects.json): it gets a card and
 its own page automatically ([how](site/README.md#add-a-project)).
 
+The live site is at **https://izzosol.github.io/shaddai-asimov-project/**.
+
 Run the hub site:
 
 ```bash

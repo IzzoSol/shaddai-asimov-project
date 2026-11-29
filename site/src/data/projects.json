@@ -378,15 +378,21 @@
       "license": "Model: BSD-3-Clause (per Menagerie folder)",
       "run": "cd robotics/menagerie-plot\n./run.sh go2",
       "real": [
-        "Holds its stance on CPU with a small PD loop in our script"
+        "Holds its stance on CPU with a small PD loop in our script",
+        "Built by us (original code): robotics/unitree-go2-gait/ plans a Go2-scale trot and walk with 3-DoF leg IK, Raibert foot placement and swing paths, and checks reach, joint limits and stability (self-test 13/13, unittest 6/6)"
       ],
       "limits": [
-        "It sways. It does not walk. A learned gait is the next step and needs a GPU host."
+        "It sways. It does not walk. A learned gait is the next step and needs a GPU host.",
+        "The gait planner is kinematic only (no dynamics or balance control) and uses approximate Go2-scale link lengths and joint limits, not measured values; it is not yet replayed on the MuJoCo Go2"
       ],
       "links": [
         {
           "label": "robotics/menagerie-plot/ (PR #1)",
           "url": "https://github.com/IzzoSol/shaddai-asimov-project/pull/1"
+        },
+        {
+          "label": "robotics/unitree-go2-gait/ (gait planner)",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/feat/robotics-rotation/robotics/unitree-go2-gait"
         },
         {
           "label": "Unitree ROS (catalog)",

@@ -654,20 +654,27 @@
       "run": "cd robotics/menagerie-plot\n./run.sh go2   # or g1, berkeley_humanoid",
       "real": [
         "Sparse-fetches only the model you ask for",
-        "Physics-only mode runs in seconds"
+        "Physics-only mode runs in seconds",
+        "Built by us (original code): robotics/menagerie-plot-motion/ makes the Go2 walk the tree lane with our own PD + trot controller, CEM-tuned on CPU: 6 m at 0.31 m/s, 0 falls in 8 randomized trials, peak knee torque 27 N m vs the 45 N m limit (self-test 9/9, unittest 8/8)"
       ],
       "limits": [
-        "Pose holds, not gaits."
+        "Go2 now trots a straight, flat 6 m lane in sim at about half the commanded 0.6 m/s. G1 and Berkeley Humanoid still only hold poses.",
+        "The Go2 model is fetched from Menagerie at run time and not stored in the repo. Trees are visual only. Not tested on hardware."
       ],
       "links": [
         {
           "label": "robotics/menagerie-plot/ (PR #1)",
           "url": "https://github.com/IzzoSol/shaddai-asimov-project/pull/1"
+        },
+        {
+          "label": "robotics/menagerie-plot-motion/ (Go2 trot)",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/feat/robotics-rotation/robotics/menagerie-plot-motion"
         }
       ],
       "tags": [
         "MuJoCo",
-        "Menagerie"
+        "Menagerie",
+        "Original code"
       ]
     },
     {

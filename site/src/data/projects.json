@@ -681,21 +681,29 @@
       "id": "genesis",
       "title": "Genesis",
       "category": "sim",
-      "status": "reference",
+      "status": "tested",
       "summary": "A second physics engine to compare against MuJoCo on the same plot.",
       "path": "robotics/genesis/",
       "catalog": "Genesis",
       "limits": [
-        "Some examples want a GPU. A ThinkPad run is experimental, and the supported CPU path is still MuJoCo."
+        "Some examples want a GPU. A ThinkPad run is experimental, and the supported CPU path is still MuJoCo.",
+        "engine-crosscheck: Genesis did run here on the CPU backend (genesis-world 1.5.0), but only single-body, planar test scenes; it was ~50-100x slower per simulated second than MuJoCo on them and the first run spends ~80 s compiling kernels. No GPU or batched runs, no plot-scale scenes yet."
       ],
       "links": [
         {
           "label": "Genesis docs",
           "url": "https://genesis-world.readthedocs.io"
+        },
+        {
+          "label": "robotics/engine-crosscheck/ (feat/robotics-rotation)",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/feat/robotics-rotation/robotics/engine-crosscheck"
         }
       ],
       "tags": [
         "simulator"
+      ],
+      "real": [
+        "Built by us: robotics/engine-crosscheck/ runs the same MJCF scenes (box drop, μ=0.5 slide, 1 rad pendulum, log and seed pod rolling down a 20° slope) in MuJoCo, Genesis on CPU and our own small numpy reference solver, scored against closed-form answers. All three land within 0.25% of the analytic stop distance and rolling distance; MuJoCo and Genesis match the exact pendulum period with ±0.15% energy drift over 20 s, our solver drifts −6%. 11/11 self-test, 12/12 unit tests."
       ]
     },
     {

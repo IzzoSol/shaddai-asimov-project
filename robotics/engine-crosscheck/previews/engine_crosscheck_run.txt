@@ -1,0 +1,27 @@
+# python3 engine_crosscheck.py --png previews/engine_crosscheck.png   (2026-11-29, CPU, 8 cores)
+# mujoco 4.0.1, numpy 2.5.5, genesis-world 1.5.0 + torch 2.15.0+cpu (gs.cpu backend), Python 3.13; Genesis kernel-compile warnings filtered
+# Genesis kernels were already compiled/cached; the first-ever Genesis run spent ~80 s compiling
+analytic: drop {'t_impact': 0.45152, 'apex': 0.25, 'z_rest': 0.1}; slide {'stop_dist': 0.40775, 'stop_time': 0.40775}; pendulum {'period': 2.13952, 'period_small': 2.00643}; log {'accel': 2.23681, 'dist': 2.51641, 'mu_min': 0.12132}; seedpod {'accel': 2.39658, 'dist': 2.69616, 'mu_min': 0.10399}
+  mujoco   drop      ok  impact +0.50 ms | apex 0.369 m (+47.6%, e_eff 0.61) | settle 1.62 s | rest -0.01 mm | wall/sim-s 0.006 s
+  mujoco   slide     ok  stop 0.4074 m (-0.09%) in 0.432 s (+5.95%) | friction work +0.24% | wall/sim-s 0.007 s
+  mujoco   pendulum  ok  period 2.13952 s (-0.000%) | energy drift end -0.144% max 0.148% | wall/sim-s 0.003 s
+  mujoco   log       ok  dist 2.5143 m (-0.08%) | slip -0.02% | energy +0.04% of drop | wall/sim-s 0.007 s
+  mujoco   seedpod   ok  dist 2.6920 m (-0.16%) | slip -0.16% | energy +0.02% of drop | wall/sim-s 0.006 s
+  ref2d    drop      ok  impact +1.48 ms | apex 0.250 m (-0.0%, e_eff 0.50) | settle 1.37 s | rest -0.07 mm | wall/sim-s 0.016 s
+  ref2d    slide     ok  stop 0.4068 m (-0.24%) in 0.408 s (+0.06%) | friction work +0.25% | wall/sim-s 0.022 s
+  ref2d    pendulum  FAIL period 2.13468 s (-0.227%) | energy drift end -6.013% max 6.024% | wall/sim-s 0.007 s
+  ref2d    log       ok  dist 2.5181 m (+0.07%) | slip +0.00% | energy -0.07% of drop | wall/sim-s 0.011 s
+  ref2d    seedpod   ok  dist 2.6980 m (+0.07%) | slip +0.00% | energy -0.07% of drop | wall/sim-s 0.011 s
+  genesis  drop      ok  impact +1.48 ms | apex 0.369 m (+47.6%, e_eff 0.61) | settle 1.57 s | rest -0.00 mm | wall/sim-s 0.466 s
+  genesis  slide     ok  stop 0.4069 m (-0.22%) in 0.417 s (+2.27%) | friction work +0.24% | wall/sim-s 0.472 s
+  genesis  pendulum  ok  period 2.13952 s (-0.000%) | energy drift end +0.144% max 0.148% | wall/sim-s 0.238 s
+  genesis  log       ok  dist 2.5181 m (+0.07%) | slip +0.00% | energy -0.08% of drop | wall/sim-s 0.300 s
+  genesis  seedpod   ok  dist 2.6975 m (+0.05%) | slip -0.03% | energy -0.09% of drop | wall/sim-s 0.296 s
+total 22.2 s
+wrote previews/engine_crosscheck.png
+within tolerance: 14/15; gross-error (sanity) failures: none
+exit 0, process wall ~25 s
+
+# Genesis with its default hinge armature (0.1 kg m^2) instead of the MJCF's 0:
+#   python3 engine_crosscheck.py --engines genesis --scenarios pendulum --genesis-default-armature
+#   genesis  pendulum  period 2.24391 s (+4.879%)  (energy columns not meaningful here: our energy formula has no armature term)

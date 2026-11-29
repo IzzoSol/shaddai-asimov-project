@@ -29,3 +29,11 @@ Order: asimov1-parts, asimov1-tech, asimov1-plot, unitree-g1, berkeley-humanoid,
 - **Limits:** eye height and joint ranges are PROPOSAL; joints.json names/signs are not mapped to the upstream MJCF yet, so `robotics/asimov1-plot/run.py` (on another branch) does not read the timeline yet; kinematic only, no balance or dynamics.
 - **Next step:** add a name/sign map to the MJCF joints and let the plot runner replay the exported timeline instead of its hard-coded sine wave.
 - Status unchanged: tested.
+
+### 2026-11-28 11:02 PM ET — unitree-g1 (Unitree G1 in the plot)
+- **Built:** `robotics/unitree-g1-walk/g1_walk_pattern.py` (stdlib only, CPU, SIM ONLY, original code). A G1-scale walking pattern generator: fail-closed footstep plan (stride/width/timing limits), ZMP reference with double-support hand-over, cart-table preview control with integral action (Riccati by iteration, 1.6 s preview, 100 Hz rollout on x and y), cycloid swing-foot height, and checks that the planned ZMP stays inside the stance foot (single support) and the two-foot convex hull (double support). Writes a top-down + lateral-trace PNG and an optional JSON timeline.
+- **Files:** `robotics/unitree-g1-walk/g1_walk_pattern.py`, `robotics/unitree-g1-walk/tests/test_g1_walk.py`, `robotics/unitree-g1-walk/README.md`, `robotics/unitree-g1-walk/previews/g1_walk_pattern.png`, `site/src/data/projects.json` (unitree-g1 real[]/limits/link), this log.
+- **Runs:** yes. `--self-test` → 12/12; `python3 tests/test_g1_walk.py` → 4/4. Default 8-step walk (0.20 m stride, 0.6 s single / 0.15 s double support): 9.35 s / 935 ticks, max ZMP tracking error 8 mm, min single-support slack 24 mm, min double-support slack 41 mm, 0 violations, CoM ends within 0.3 mm of the mid-feet target. A too-short preview horizon on a fast gait is caught and reported as violations.
+- **Limits:** CoM height (0.66 m), foot size and stride limits are approximate G1-scale guesses, not measured values; constant CoM height, flat ground, straight line only; no joint-level IK or dynamics; not wired into the MuJoCo model (`robotics/menagerie-plot/` lives on another branch).
+- **Next step:** add turning footsteps and a leg IK pass that turns the CoM + swing-foot timeline into joint targets, then replay it on the Menagerie G1 in the plot runner.
+- Status unchanged: tested.

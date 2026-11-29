@@ -301,16 +301,22 @@
       "license": "Model: BSD-3-Clause (per Menagerie folder)",
       "run": "cd robotics/menagerie-plot\n./run.sh g1",
       "real": [
-        "Stands upright on CPU using the model's own actuators"
+        "Stands upright on CPU using the model's own actuators",
+        "Built by us (original code): robotics/unitree-g1-walk/ plans a G1-scale walk with ZMP preview control and checks the ZMP stays inside the feet (self-test 12/12, unittest 4/4)"
       ],
       "limits": [
         "It holds a keyframe pose. There is no walking controller.",
-        "Menagerie licenses are per model. Read the folder's LICENSE before reusing it."
+        "Menagerie licenses are per model. Read the folder's LICENSE before reusing it.",
+        "The walk planner uses approximate G1-scale sizes, straight lines only, and it is not wired into the MuJoCo model yet."
       ],
       "links": [
         {
           "label": "robotics/menagerie-plot/ (PR #1)",
           "url": "https://github.com/IzzoSol/shaddai-asimov-project/pull/1"
+        },
+        {
+          "label": "robotics/unitree-g1-walk/ (walk planner)",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/feat/robotics-rotation/robotics/unitree-g1-walk"
         },
         {
           "label": "MuJoCo Menagerie",
@@ -319,7 +325,8 @@
       ],
       "tags": [
         "MuJoCo",
-        "Menagerie"
+        "Menagerie",
+        "Original code"
       ]
     },
     {

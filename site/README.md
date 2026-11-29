@@ -3,6 +3,8 @@
 The front door to the Shaddai Asimov Project: a cinematic, tabbed hub for every
 robotics workstream in this repo, with a card and a detail page for each project.
 
+Live: **https://izzosol.github.io/shaddai-asimov-project/**
+
 ```bash
 npm install
 npm run dev       # http://localhost:5173
@@ -18,6 +20,7 @@ npm run lint:visual  # design-studio visual linter against the preview (needs pl
 - **SH-UI** — Izzo's design system from `IzzoSol/shaddai-design-studio`
   (`sh-ui/sh-ui.css`), vendored as `src/styles/sh-ui.css`. Buttons, tabs,
   fields, cards, badges and empty states all use its classes and tokens.
+- **Open robot models** in `public/models/` (Unitree G1, Unitree Go2, Franka Panda) from MuJoCo Menagerie, licences in `public/models/CREDITS.md`. Loaded with three.js `GLTFLoader` + MeshoptDecoder, lazily, one compressed GLB per robot.
 - **three.js** for the hero: a robotics lab floor where racks power up while
   the camera visits a humanoid, a trotting quadruped and a pick-and-place arm,
   with bloom, plus a bounding-box viewer in the Asimov-1 parts explorer. The

@@ -21,6 +21,51 @@ what a 15-year canopy and carbon trajectory actually mean.
 
 ---
 
+## The master hub
+
+This repo is the home for all of Asimov's robotics and physical-AI work. The
+site in [`site/`](site/) is the front door, scoped to robotics and AI tech (the forest twin sits here as a field-robot world, one page among the others): a
+cinematic intro, a scroll-driven chapter reel, a 15-second HyperFrames video
+reel, and a separate routed page for every area (`#/c/<area>`), each with its own
+live three.js scene of real open robot models, plus a page for every project, a catalog
+of 32 vetted open-source robotics tools, and a roadmap.
+
+| Page (`#/c/…`) | What's there | Status |
+|---|---|---|
+| **Humanoids** | Asimov-1 Tech (builder's reference on main: 11 tools, CLI, MCP, knowledge base, 7+1 policies; 24/24 checks), parts explorer (273 parts), Asimov-1 / Unitree G1 / Berkeley Humanoid in the plot | Live / tested in sim |
+| **Quadrupeds** | Unitree Go2, Open Duck Mini, OpenDogV3, Mini Pupper | Tested in sim / reference |
+| **Arms & Manipulation** | SO-ARM100 "place a seedling" sim, LeRobot path, OpenArm | Sim tested, LeRobot scaffold not run |
+| **Simulation** | MuJoCo plot starters, Menagerie, Genesis | Tested on CPU / reference |
+| **NVIDIA Physical AI** | Isaac Lab/Sim, GR00T, Cosmos, Jetson | GPU-gated, scripts not run |
+| **CAD & Hardware** | Asimov-1 CAD, printable designs and BOMs | Reference, copyleft flagged |
+| **Health & Assistive** | Open Source Leg (research only) | Reference |
+| **Forest Twin** | Plot-scale digital twin and EduTwin calculator, framed as the world a field robot would inspect | Live |
+| **S.A.P.** | The S.A.P. tech we wrote: EduTwin explainer, canopy twin, NVIDIA stack verdict, an interactive growth explorer and a 3D plot that grows on the calibrated curve | Live |
+
+Robotics code lives in `robotics/` and the catalog in
+`docs/open-source-robotics-tools.md` ([PR #1](https://github.com/IzzoSol/shaddai-asimov-project/pull/1)).
+Asimov-1 reference material is in [`asimov-1-tech/`](asimov-1-tech/).
+**To add a project**, append an entry to
+[`site/src/data/projects.json`](site/src/data/projects.json): it gets a card and
+its own page automatically ([how](site/README.md#add-a-project)).
+
+The live site is at **https://izzosol.github.io/shaddai-asimov-project/**.
+
+Run the hub site:
+
+```bash
+cd site
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # static output in site/dist
+npm run reel       # re-render the HyperFrames reel (optional, local, free)
+```
+
+We use NVIDIA's and Menlo Research's open-source work and are not affiliated
+with either.
+
+---
+
 ## What's inside
 
 | Path | What it is |

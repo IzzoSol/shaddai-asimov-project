@@ -20,6 +20,9 @@ _run.err
 # Model caches (local-only, never commit weights)
 .cache/
 models/
+# Exception: permissively licensed 3D robot meshes for the hub site (not ML weights)
+!site/public/models/
+!site/public/models/**
 *.gguf
 *.safetensors
 *.bin

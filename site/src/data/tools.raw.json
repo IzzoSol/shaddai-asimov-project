@@ -1,0 +1,290 @@
+[
+ {
+  "name": "Tnkr",
+  "url": "https://tnkr.ai",
+  "by": "",
+  "section": "Learn / build hubs",
+  "license": "the site is a product (free tier for public projects)",
+  "use": "Sketch a plot inspection robot and collect build files without touching the ThinkPad GPU gate.",
+  "status": ""
+ },
+ {
+  "name": "NVIDIA/skills",
+  "url": "https://github.com/NVIDIA/skills",
+  "by": "",
+  "section": "Learn / build hubs",
+  "license": "Apache-2.0",
+  "use": "Plan Omniverse / Cosmos / SimReady work on the CPU machine, then hand a GPU host a precise runbook.",
+  "status": ""
+ },
+ {
+  "name": "Asimov 1",
+  "url": "https://github.com/menloresearch/asimov-1",
+  "by": "Menlo Research / Asimov Inc.",
+  "section": "Robot projects (hardware designs)",
+  "license": "CERN-OHL-S-2.0 (hardware), GPL-2.0 (software)",
+  "use": "Eventually build a brand-aligned walking companion that narrates a plot visit.",
+  "status": "Future / kit + compute"
+ },
+ {
+  "name": "Berkeley Humanoid Lite",
+  "url": "https://github.com/HybridRobotics/berkeley-humanoid-lite",
+  "by": "",
+  "section": "Robot projects (hardware designs)",
+  "license": "MIT (code)",
+  "use": "Try a humanoid gait in MuJoCo under a permissive code license before committing to Asimov 1\u2019s copyleft kit.",
+  "status": "Reference now, hardware later"
+ },
+ {
+  "name": "Open Duck Mini",
+  "url": "https://github.com/apirrone/Open_Duck_Mini",
+  "by": "",
+  "section": "Robot projects (hardware designs)",
+  "license": "Apache-2.0 (runtime is in Open_Duck_Mini_Runtime, also Apache-2.0)",
+  "use": "Build a small, expressive plot ambassador that is cheap enough to actually assemble.",
+  "status": "Reference / weekend hardware"
+ },
+ {
+  "name": "Mini Pupper",
+  "url": "https://github.com/mangdangroboticsclub/mini_pupper",
+  "by": "MangDang",
+  "section": "Robot projects (hardware designs)",
+  "license": "Apache-2.0",
+  "use": "Walk a camera through a nursery row and feed stills into the EduTwin story.",
+  "status": "Reference / buy-or-build"
+ },
+ {
+  "name": "Stanford Quadruped (Pupper)",
+  "url": "https://github.com/stanfordroboticsclub/StanfordQuadruped",
+  "by": "",
+  "section": "Robot projects (hardware designs)",
+  "license": "MIT",
+  "use": "Study a clean, short locomotion stack and port ideas into the MuJoCo starter.",
+  "status": "Reference, CPU-friendly to read"
+ },
+ {
+  "name": "OpenDogV3",
+  "url": "https://github.com/XRobots/openDogV3",
+  "by": "XRobots",
+  "section": "Robot projects (hardware designs)",
+  "license": "MIT",
+  "use": "Build a larger mechanical \u201cplot dog\u201d when you want every part printable and MIT-licensed.",
+  "status": "Reference / workshop build"
+ },
+ {
+  "name": "MIT Mini Cheetah software",
+  "url": "https://github.com/mit-biomimetics/Cheetah-Software",
+  "by": "",
+  "section": "Robot projects (hardware designs)",
+  "license": "MIT",
+  "use": "Study high-performance quadruped control and cite patterns in a slower educational walker.",
+  "status": "Reference"
+ },
+ {
+  "name": "Pupper V3 monorepo",
+  "url": "https://github.com/Nate711/pupperv3-monorepo",
+  "by": "",
+  "section": "Robot projects (hardware designs)",
+  "license": "GPL-3.0",
+  "use": "Compare a current Pupper generation against Mini Pupper, but the GPL means derivatives stay isolated in `vendor/`.",
+  "status": "Reference, copyleft"
+ },
+ {
+  "name": "Kangaroo",
+  "url": "https://github.com/pal-robotics/kangaroo_robot",
+  "by": "PAL Robotics",
+  "section": "Robot projects (hardware designs)",
+  "license": "Apache-2.0",
+  "use": "Teach bipedal hopping / walking in sim as a contrast to the quadruped starter.",
+  "status": "Reference"
+ },
+ {
+  "name": "SO-ARM100",
+  "url": "https://github.com/TheRobotStudio/SO-ARM100",
+  "by": "",
+  "section": "Robot projects (hardware designs)",
+  "license": "Apache-2.0",
+  "use": "Teleoperate a \u201cplant a seedling / place a stake\u201d task and log it as a LeRobot dataset.",
+  "status": "Best first real hardware arm"
+ },
+ {
+  "name": "OpenArm",
+  "url": "https://github.com/enactic/openarm",
+  "by": "",
+  "section": "Robot projects (hardware designs)",
+  "license": "Apache-2.0",
+  "use": "Move from desk-scale SO-ARM work to a stronger arm that could set markers, move a sapling pot, or later help with assistive tasks.",
+  "status": "Reference / more ambitious hardware"
+ },
+ {
+  "name": "Open Source Leg SDK",
+  "url": "https://github.com/neurobionics/opensourceleg",
+  "by": "Neurobionics",
+  "section": "Robot projects (hardware designs)",
+  "license": "LGPL-2.1",
+  "use": "Keep a health / assistive thread next to the forest work: explainable rehab motion, logged transparently \u2014 clearly labelled research, not a medical device.",
+  "status": "Reference"
+ },
+ {
+  "name": "OSL 2.0 hardware design",
+  "url": "https://github.com/AIROB-Lab/The-AIROB-Open-Source-Leg-Prosthesis-OSL-2.0-Hardware-Design",
+  "by": "",
+  "section": "Robot projects (hardware designs)",
+  "license": "CERN-OHL-P-2.0 (permissive hardware)",
+  "use": "Study a permissive hardware design if the assistive path becomes a real build.",
+  "status": "Reference, not a product"
+ },
+ {
+  "name": "Otto DIY libraries",
+  "url": "https://github.com/OttoDIY/OttoDIYLib",
+  "by": "",
+  "section": "Robot projects (hardware designs)",
+  "license": "GPL-3.0",
+  "use": "The cheapest classroom robot that can stand next to EduTwin.",
+  "status": "Easy education build, copyleft"
+ },
+ {
+  "name": "MuJoCo",
+  "url": "https://github.com/google-deepmind/mujoco",
+  "by": "",
+  "section": "Simulation and training",
+  "license": "Apache-2.0 (docs/images in `doc/` are CC BY 4.0)",
+  "use": "Simulate inspection robots and, later, people-scale motion in a plot, on the same class of machine that already runs EduTwin.",
+  "status": ""
+ },
+ {
+  "name": "MuJoCo Menagerie",
+  "url": "https://github.com/google-deepmind/mujoco_menagerie",
+  "by": "",
+  "section": "Simulation and training",
+  "license": "per model (many Apache-2.0, BSD, or MIT \u2014 read the model\u2019s directory)",
+  "use": "Drop a real quadruped, arm, or humanoid into the plot scene without building meshes from scratch.",
+  "status": ""
+ },
+ {
+  "name": "Genesis",
+  "url": "https://github.com/Genesis-Embodied-AI/genesis-world",
+  "by": "",
+  "section": "Simulation and training",
+  "license": "Apache-2.0",
+  "use": "Try the same plot-walker in a second engine and compare.",
+  "status": "Reference, test before adopting"
+ },
+ {
+  "name": "Gazebo (gz-sim)",
+  "url": "https://github.com/gazebosim/gz-sim",
+  "by": "",
+  "section": "Simulation and training",
+  "license": "Apache-2.0",
+  "use": "Run a Mini Pupper or arm stack the way a field robot would talk to ROS, once an Ubuntu box exists.",
+  "status": "Future / Ubuntu + ROS 2"
+ },
+ {
+  "name": "Isaac Sim",
+  "url": "https://github.com/isaac-sim/IsaacSim",
+  "by": "",
+  "section": "Simulation and training",
+  "license": "Apache-2.0 for the GitHub software; running a build also needs the NVIDIA Isaac Sim additional software and materials license (Omniverse Kit",
+  "use": "Turn a real plot (or a CAD canopy) into a photoreal twin and generate training images for tree verification.",
+  "status": "Future / GPU. Knowledge-only on the ThinkPad"
+ },
+ {
+  "name": "Isaac Lab",
+  "url": "https://github.com/isaac-sim/IsaacLab",
+  "by": "",
+  "section": "Simulation and training",
+  "license": "BSD-3-Clause for the framework; `isaaclab_mimic` is Apache-2.0",
+  "use": "Train a walker or arm policy in a forest-like scene, then export the idea to MuJoCo for CPU demos.",
+  "status": "Future / GPU"
+ },
+ {
+  "name": "Newton",
+  "url": "https://github.com/newton-physics/newton",
+  "by": "",
+  "section": "Simulation and training",
+  "license": "Apache-2.0",
+  "use": "When a GPU host exists and you want a fully Apache stack under Isaac Lab.",
+  "status": "Future / GPU"
+ },
+ {
+  "name": "robosuite",
+  "url": "https://github.com/ARISE-Initiative/robosuite",
+  "by": "",
+  "section": "Simulation and training",
+  "license": "MIT",
+  "use": "Prototype \u201cpick up a seedling pot / insert a marker\u201d tasks before buying an SO-ARM.",
+  "status": "Reference, CPU-possible for small jobs"
+ },
+ {
+  "name": "LeRobot",
+  "url": "https://github.com/huggingface/lerobot",
+  "by": "",
+  "section": "Robot AI models and datasets",
+  "license": "Apache-2.0",
+  "use": "Record and share planting or inspection demonstrations, then train a small policy.",
+  "status": "Reference now; training is happier on a GPU but dataset work can start on CPU"
+ },
+ {
+  "name": "OpenPI",
+  "url": "https://github.com/Physical-Intelligence/openpi",
+  "by": "",
+  "section": "Robot AI models and datasets",
+  "license": "Apache-2.0",
+  "use": "Try a strong generalist policy on an arm task once weights and a machine can handle it.",
+  "status": "Future / GPU, permissive code"
+ },
+ {
+  "name": "Isaac GR00T",
+  "url": "https://github.com/NVIDIA/Isaac-GR00T",
+  "by": "",
+  "section": "Robot AI models and datasets",
+  "license": "Apache-2.0 (code), NVIDIA Open Model License (weights)",
+  "use": "Post-train a policy that follows language in a plot (\u201cwalk to the tagged sapling, look at the trunk\u201d).",
+  "status": "Future / GPU"
+ },
+ {
+  "name": "NVIDIA Cosmos",
+  "url": "https://github.com/NVIDIA/cosmos",
+  "by": "",
+  "section": "Robot AI models and datasets",
+  "license": "OpenMDW-1.1",
+  "use": "Generate educational forest-growth video and synthetic site footage that EduTwin can narrate \u2014 the same Cosmos thread already in the project\u2019s skills.",
+  "status": "Future / GPU; instruction-only on the ThinkPad"
+ },
+ {
+  "name": "ROS 2",
+  "url": "https://github.com/ros2/ros2",
+  "by": "",
+  "section": "Frameworks, OS, and CAD",
+  "license": "Apache-2.0 (core packages such as rcl; documented at docs.ros.org)",
+  "use": "Talk between a plot camera, a walker, and a verification node \u2014 the edge half of a verification pipeline.",
+  "status": "Future / Ubuntu"
+ },
+ {
+  "name": "Unitree ROS",
+  "url": "https://github.com/unitreerobotics/unitree_ros",
+  "by": "",
+  "section": "Frameworks, OS, and CAD",
+  "license": "BSD-3-Clause",
+  "use": "If a Unitree quadruped becomes the field body.",
+  "status": "Future / hardware + ROS 2"
+ },
+ {
+  "name": "FreeCAD",
+  "url": "https://github.com/FreeCAD/FreeCAD",
+  "by": "",
+  "section": "Frameworks, OS, and CAD",
+  "license": "LGPL-2.1",
+  "use": "Design stakes, camera mounts, and plot fixtures, and to inspect STEP files coming from Tnkr or OpenArm, on the ThinkPad.",
+  "status": "Runnable now"
+ },
+ {
+  "name": "jetson-inference",
+  "url": "https://github.com/dusty-nv/jetson-inference",
+  "by": "",
+  "section": "Frameworks, OS, and CAD",
+  "license": "MIT",
+  "use": "The first real camera program on an edge node that counts or identifies trees.",
+  "status": "Future / Jetson"
+ }
+]

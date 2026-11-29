@@ -1,0 +1,22 @@
+{
+  "name": "asimov-master-site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "The Asimov master hub site: robotics and AI projects, Asimov-1 parts explorer, simulation, open-source catalog, roadmap.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "reel": "./reel/render.sh",
+    "lint:visual": "node tools/visual-lint.mjs --url http://localhost:4173/"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  }
+}

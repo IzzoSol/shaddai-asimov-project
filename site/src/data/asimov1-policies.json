@@ -1,0 +1,92 @@
+{
+ "attribution": "OUR work (Shaddai / IzzoSol), built as an open community proposal in response to Menlo Research's public ask for small policies on Asimov-1. These are NOT Menlo products and are not endorsed by Menlo Research. Each policy is a small layer beside the 50 Hz locomotion policy Menlo ships, using only sensors and files Asimov-1 already has.",
+ "laws": [
+  {
+   "law": 1,
+   "name": "Protect people",
+   "rule": "If a human is inside the fall zone, the verdict is STOP \u2014 no motion, no exceptions, no override from any higher-level planner."
+  },
+  {
+   "law": 2,
+   "name": "Obey \u2014 within Law 1",
+   "rule": "Follow the operator's / locomotion policy's proposed motion only while it does not conflict with Law 1 or Law 3."
+  },
+  {
+   "law": 3,
+   "name": "Protect the machine",
+   "rule": "Refuse motion that would damage the robot (joint limits, balance margin, thermal faults) unless Law 1 requires moving to protect a person."
+  }
+ ],
+ "note": "Fail-closed by design: missing or stale sensor input yields HOLD or STOP, never GO.",
+ "verdicts": [
+  "GO",
+  "HOLD",
+  "STOP"
+ ],
+ "policies": [
+  {
+   "id": 1,
+   "name": "The Three Laws Governor",
+   "slug": "governor",
+   "status": "PROPOSAL (code-shaped reference design)",
+   "summary": "Isaac Asimov's Three Laws turned into a runtime guard, not a poster. The Governor never drives motors: the locomotion policy proposes motion, the Governor disposes \u2014 it can only say STOP, HOLD, or GO. Law 1: never move if a human is inside the fall zone of a 35.6 kg robot.",
+   "tool": "tools/03_policy_simulator.py (SIM ONLY simulation of guarded policy behaviour)"
+  },
+  {
+   "id": 2,
+   "name": "Self-Repair / Black Box",
+   "slug": "black-box",
+   "status": "LIVE (offline log analysis)",
+   "summary": "A flight recorder for a walking machine. At the 10 Hz telemetry rate Asimov-1 already streams, it logs every fall, CAN timeout and motor overtemp \u2014 then names the part to check first.",
+   "tool": "tools/07_black_box_log.py"
+  },
+  {
+   "id": 3,
+   "name": "Order-to-Walking Companion",
+   "slug": "order-to-walking",
+   "status": "PROPOSAL (checklist gate)",
+   "summary": "Ordering a humanoid should not feel like defusing it. Menlo publishes everything \u2014 price, parts, what is not in the box \u2014 but scattered. The Companion asks for it all in one ordered checklist you actually run, from deposit to first walk.",
+   "tool": null
+  },
+  {
+   "id": 4,
+   "name": "Dream While Charging",
+   "slug": "dream",
+   "status": "PROPOSAL (scheduler logic is working code)",
+   "summary": "Asimov-1 spends hours docked charging its 491 Wh pack doing nothing. Dream While Charging gives those hours a job: replay the day's Black Box logs as simulation scenarios and practise the hard parts. Menlo publishes no charge time, so the window is always a user input.",
+   "tool": "tools/09_dream_while_charging.py"
+  },
+  {
+   "id": 5,
+   "name": "Snap-On Tool Wrist",
+   "slug": "tool-wrist",
+   "status": "PROPOSAL (design spec generator)",
+   "summary": "Asimov-1 ships with no hands. Instead of waiting for perfect five-finger hands: interchangeable wrist tools \u2014 a gripper, a hook, a sensor wand, a soft brush \u2014 swapped in minutes, each checked against the 5 kg rated / 15 kg peak arm limits.",
+   "tool": "tools/08_tool_wrist_adapter.py"
+  },
+  {
+   "id": 6,
+   "name": "Remember Me",
+   "slug": "remember-me",
+   "status": "PROPOSAL (design)",
+   "summary": "A private, on-device memory of its home: the Pi 5, 2 MP camera and stereo mics remember household people and routines locally. Nothing is uploaded; there is no cloud account for your kitchen.",
+   "tool": null
+  },
+  {
+   "id": 7,
+   "name": "Emulator",
+   "slug": "emulator",
+   "status": "SIM ONLY",
+   "summary": "A lightweight 27-joint Asimov-1 emulator (25 powered + 2 passive toes) with simulated IMU, monocular camera placeholder and 50 Hz stepping, so policies can be exercised with no hardware at all.",
+   "tool": "tools/06_emulator.py"
+  },
+  {
+   "id": 8,
+   "name": "Get-Up / Safe-Fall",
+   "slug": "get-up",
+   "status": "SIM ONLY \u2014 hardware-blocked (DAMP fault latch)",
+   "summary": "Fall detection from simulated IMU data, with any get-up action labelled BLOCKED on hardware. Exists in simulation only; this tool never commands a real get-up.",
+   "tool": "tools/10_get_up_fall_detector.py"
+  }
+ ]
+}

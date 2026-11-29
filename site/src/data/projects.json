@@ -342,21 +342,28 @@
       "license": "Menagerie model: BSD-3-Clause. Lite code: MIT. Lite assets: CC-BY-SA-4.0",
       "run": "cd robotics/menagerie-plot\n./run.sh berkeley_humanoid",
       "real": [
-        "Stands upright on CPU. The stock position gain was too soft to hold itself, so our script raises it to 100."
+        "Stands upright on CPU. The stock position gain was too soft to hold itself, so our script raises it to 100.",
+        "Built by us (original code): robotics/berkeley-humanoid-gains/ works out how stiff the joint gains must be to hold a standing pose (analytic minimum plus a nonlinear sim with delay, torque limits and a foot-tip check; self-test 13/13, unittest 5/5)"
       ],
       "limits": [
         "Pose hold only, no gait.",
-        "Berkeley Humanoid Lite assets are ShareAlike (CC-BY-SA-4.0), so they stay out of our MIT tree."
+        "Berkeley Humanoid Lite assets are ShareAlike (CC-BY-SA-4.0), so they stay out of our MIT tree.",
+        "The gain study uses approximate sizes for a robot of this class in a 3-link sagittal model; its numbers are not the MuJoCo model's gains."
       ],
       "links": [
         {
           "label": "robotics/menagerie-plot/ (PR #1)",
           "url": "https://github.com/IzzoSol/shaddai-asimov-project/pull/1"
+        },
+        {
+          "label": "robotics/berkeley-humanoid-gains/ (gain study)",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/feat/robotics-rotation/robotics/berkeley-humanoid-gains"
         }
       ],
       "tags": [
         "MuJoCo",
-        "Menagerie"
+        "Menagerie",
+        "Original code"
       ]
     },
     {

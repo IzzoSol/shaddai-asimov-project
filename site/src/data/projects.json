@@ -416,16 +416,22 @@
       "catalog": "Open Duck Mini",
       "run": "cd robotics/open-duck-mini-sim\n./run.sh",
       "real": [
-        "Stands (torso 0.19 m, uprightness 0.997 after 6 s in our test) and looks around"
+        "Stands (torso 0.19 m, uprightness 0.997 after 6 s in our test) and looks around",
+        "Built by us (original code): robotics/open-duck-mini-gait/ plans a walk for a robot this size (5-DoF leg IK, footsteps for in-place/forward/turn, LIPM preview-control CoM, swing feet, head/antenna motion synced to the steps) and checks reach, joint limits, speeds and ZMP inside the feet (self-test 16/16, unittest 6/6)"
       ],
       "limits": [
         "No walking. Upstream's walking policies need their own pipeline, and the Playground repo has no license file, so we don't vendor it.",
-        "The robot is a biped, filed here with the small walkers."
+        "The robot is a biped, filed here with the small walkers.",
+        "The walking gait is a plan only, with guessed dimensions (not measured) and a simple LIPM model; it is not yet replayed on the MuJoCo duck, so the sim robot still does not walk"
       ],
       "links": [
         {
           "label": "robotics/open-duck-mini-sim/ (PR #1)",
           "url": "https://github.com/IzzoSol/shaddai-asimov-project/pull/1"
+        },
+        {
+          "label": "robotics/open-duck-mini-gait/ (gait planner)",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/feat/robotics-rotation/robotics/open-duck-mini-gait"
         }
       ],
       "tags": [

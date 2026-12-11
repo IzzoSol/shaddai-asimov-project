@@ -1,0 +1,1218 @@
+{
+  "_readme": "Add a project by appending an object to \"projects\". Required: id, title, category (one of the ids in \"categories\"), status (one of the keys in \"statuses\"), summary. Optional: origin (\"own\" = built by us, \"mixed\" = our work on third-party assets, \"third\" = a third-party project we track),  license, copyleft, path (repo folder), catalog (name of an entry in the open-source catalog, pulls its license/link/use text), run (shell snippet), real[] (what works), limits[] (honest limits), links[{label,url}], tags[]. No invented numbers or partnerships.",
+  "repo": "https://github.com/IzzoSol/shaddai-asimov-project",
+  "statuses": {
+    "live": {
+      "label": "Works now",
+      "tone": "ok",
+      "stage": "built"
+    },
+    "tested": {
+      "label": "Tested in sim",
+      "tone": "ok",
+      "stage": "built"
+    },
+    "scaffold": {
+      "label": "Scaffold · not run",
+      "tone": "warn",
+      "stage": "building"
+    },
+    "reference": {
+      "label": "Studying it",
+      "tone": "",
+      "stage": "planned"
+    },
+    "gated": {
+      "label": "Needs a GPU",
+      "tone": "gpu",
+      "stage": "planned"
+    },
+    "planned": {
+      "label": "Planned",
+      "tone": "",
+      "stage": "planned"
+    },
+    "kit": {
+      "label": "Needs the robot kit",
+      "tone": "warn",
+      "stage": "planned"
+    },
+    "slot": {
+      "label": "Slot · being defined",
+      "tone": "",
+      "stage": "planned"
+    }
+  },
+  "categories": [
+    {
+      "id": "humanoids",
+      "label": "Humanoids",
+      "blurb": "Open humanoids we study, simulate and plan to build: Asimov-1, Unitree G1 and Berkeley Humanoid."
+    },
+    {
+      "id": "quadrupeds",
+      "label": "Quadrupeds",
+      "blurb": "Walkers from a Unitree Go2 in sim to printable dogs and a tiny biped you can afford to build."
+    },
+    {
+      "id": "arms",
+      "label": "Arms & Manipulation",
+      "blurb": "Desk-scale arms and the LeRobot data path: teach a robot to place a seedling."
+    },
+    {
+      "id": "sim",
+      "label": "Simulation",
+      "blurb": "CPU-first physics. If it runs on the ThinkPad, it lives here."
+    },
+    {
+      "id": "nvidia",
+      "label": "NVIDIA Physical AI",
+      "blurb": "Isaac, GR00T, Cosmos and Jetson. Planned and scripted, but gated on a GPU we don't have yet."
+    },
+    {
+      "id": "cad",
+      "label": "CAD & Hardware",
+      "blurb": "CAD files, printable designs and bills of materials, with the license that governs each."
+    },
+    {
+      "id": "health",
+      "label": "Health & Assistive",
+      "blurb": "Research-only assistive robotics. Clearly labelled, never clinical."
+    },
+    {
+      "id": "forest",
+      "label": "Forest Twin",
+      "blurb": "A plot-scale digital twin and the field robots that would walk it. Growth numbers are illustrative averages, not site-specific predictions."
+    },
+    {
+      "id": "sap",
+      "label": "S.A.P.",
+      "blurb": "The Shaddai Asimov Project: a local-first forest explainer, a canopy digital twin and a record of which NVIDIA tools run on a laptop. Original work."
+    }
+  ],
+  "projects": [
+    {
+      "id": "asimov1-parts",
+      "title": "Asimov-1 parts explorer",
+      "category": "humanoids",
+      "status": "live",
+      "summary": "Browse the 273-part, 26-link teardown index of the open Asimov-1 humanoid. Each part shows its real size in millimetres.",
+      "path": "asimov-1-tech/",
+      "license": "CERN-OHL-S-2.0 (source model)",
+      "copyleft": true,
+      "real": [
+        "273 parts across 26 links, split into head, torso, pelvis and both arms and legs",
+        "Part size, finish and a hardware flag for every entry",
+        "Offline robot tools, a CLI and a read-only MCP server in the same folder"
+      ],
+      "limits": [
+        "The mesh file (asimov.bin) is not in the repo, so there is no shape viewer. The explorer draws each part's bounding box, not its real geometry.",
+        "Joint limits in the repo are a working proposal, not published Menlo values.",
+        "Independent project, not affiliated with or endorsed by Menlo Research."
+      ],
+      "links": [
+        {
+          "label": "asimov-1-tech/ on GitHub",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/main/asimov-1-tech"
+        },
+        {
+          "label": "Upstream: menloresearch/asimov-1",
+          "url": "https://github.com/menloresearch/asimov-1"
+        }
+      ],
+      "tags": [
+        "BOM",
+        "teardown",
+        "copyleft"
+      ],
+      "tab": "humanoids",
+      "origin": "mixed",
+      "tagline": "Take the open Asimov-1 humanoid apart on screen, part by part, using its real 3D parts. Helps you see what you would print or buy."
+    },
+    {
+      "id": "asimov1-tech",
+      "title": "Asimov-1 Tech",
+      "category": "humanoids",
+      "status": "live",
+      "summary": "An independent builder's reference for Menlo Research's open Asimov-1 humanoid: verified specs, a 273-part teardown, 11 offline tools, a 75-entry knowledge base, a proposed 7+1 field-policy set, plus a CLI and a read-only MCP server. Not affiliated with or endorsed by Menlo.",
+      "path": "asimov-1-tech/",
+      "license": "MIT (this folder). Menlo hardware/code: CERN-OHL-S-2.0 / GPL-2.0",
+      "copyleft": true,
+      "run": "cd asimov-1-tech\npython3 cli/asimov1.py spec\npython3 cli/asimov1.py ask \"What is Asimov-1 and how big is it?\"\npython3 tests/run_all.py",
+      "real": [
+        "No dependencies beyond Python 3. No API keys. No network needed.",
+        "11 standalone tools in tools/, standard library only. Each one labels itself LIVE, SIM ONLY or PROPOSAL. All 11 self-tests passed.",
+        "CLI (cli/asimov1.py) and a zero-dependency stdio MCP server expose the same data, read-only.",
+        "Facts-first Q&A over a 75-entry knowledge base (27 sources); 16/16 knowledge self-tests passed, including a required UNKNOWN.",
+        "python3 tests/run_all.py reported 24/24 checks passed on this checkout (tool self-tests, knowledge, CLI smoke, MCP stdio)."
+      ],
+      "limits": [
+        "This is an independent community project, not affiliated with or endorsed by Menlo Research.",
+        "Joint limits in data/joints.json are a PROPOSAL — Menlo has not published official limits. Checkers fail closed: unknown or out-of-range values are rejected, never silently clamped.",
+        "Menlo publishes no runtime or walking-speed figure, so none is stated here.",
+        "Get-up / safe-fall is SIM ONLY and blocked on hardware by a DAMP fault latch. No dance policy exists.",
+        "Nothing in this folder commands real hardware.",
+        "The folder README still says ten tools and 23/23 checks; the tree now has 11 tools, and the battery we ran was 24/24."
+      ],
+      "contents": [
+        {
+          "path": "data/",
+          "what": "Single source of truth: specs, proposed joint limits, policies, 273 parts / 26 links, 75 knowledge entries / 27 sources",
+          "status": "Verified facts, dated"
+        },
+        {
+          "path": "tools/",
+          "what": "11 standalone Python tools (stdlib only), including the motion governor",
+          "status": "Mixed — each tool labels itself"
+        },
+        {
+          "path": "knowledge/",
+          "what": "Facts-first Q&A (qa.py) and a robotics timeline",
+          "status": "Working"
+        },
+        {
+          "path": "cli/",
+          "what": "asimov1 command-line access to the same data",
+          "status": "Working"
+        },
+        {
+          "path": "mcp/",
+          "what": "Zero-dependency MCP server over stdio, read-only",
+          "status": "Working"
+        },
+        {
+          "path": "site/",
+          "what": "Static field-policy page: teardown, the 7+1 policies, Teach It, emulator, setup help",
+          "status": "Reference"
+        },
+        {
+          "path": "tests/",
+          "what": "python3 tests/run_all.py runs the whole battery",
+          "status": "24/24 checks passed"
+        }
+      ],
+      "policies": [
+        {
+          "name": "The Three Laws Governor",
+          "status": "PROPOSAL (code-shaped reference design)",
+          "summary": "A runtime guard that only ever says GO, HOLD or STOP. It never drives motors."
+        },
+        {
+          "name": "Self-Repair / Black Box",
+          "status": "LIVE (offline log analysis)",
+          "summary": "A 10 Hz flight recorder that names the part to check first after a fault."
+        },
+        {
+          "name": "Order-to-Walking Companion",
+          "status": "PROPOSAL (checklist gate)",
+          "summary": "A deposit-to-first-walk checklist gate."
+        },
+        {
+          "name": "Dream While Charging",
+          "status": "PROPOSAL (scheduler logic is working code)",
+          "summary": "Offline replay and practice jobs scheduled while the 491 Wh pack charges. Menlo publishes no charge time, so the window is a user input."
+        },
+        {
+          "name": "Snap-On Tool Wrist",
+          "status": "PROPOSAL (design spec generator)",
+          "summary": "Interchangeable wrist tools — the robot ships with no hands — checked against the arm's rated limits."
+        },
+        {
+          "name": "Remember Me",
+          "status": "PROPOSAL (design)",
+          "summary": "Private, on-device household memory. No cloud."
+        },
+        {
+          "name": "Emulator",
+          "status": "SIM ONLY",
+          "summary": "A 27-joint emulator (25 powered + 2 passive toes) for exercising policies with no hardware."
+        },
+        {
+          "name": "Get-Up / Safe-Fall",
+          "status": "SIM ONLY — hardware-blocked (DAMP fault latch)",
+          "summary": "Fall detection from simulated IMU data. Get-up is labelled blocked on hardware."
+        }
+      ],
+      "links": [
+        {
+          "label": "asimov-1-tech/ in this repo",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/main/asimov-1-tech"
+        },
+        {
+          "label": "Folder README",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/blob/main/asimov-1-tech/README.md"
+        },
+        {
+          "label": "Upstream: menloresearch/asimov-1",
+          "url": "https://github.com/menloresearch/asimov-1"
+        },
+        {
+          "label": "menlo-sdk",
+          "url": "https://github.com/menloresearch/menlo-sdk"
+        }
+      ],
+      "tags": [
+        "CLI",
+        "MCP",
+        "tools",
+        "knowledge",
+        "copyleft"
+      ],
+      "origin": "own",
+      "tagline": "A builder's handbook for the Asimov-1 humanoid: checked specs, tools and safety policies in one place."
+    },
+    {
+      "id": "asimov1-plot",
+      "title": "Asimov-1 in the plot",
+      "category": "humanoids",
+      "status": "tested",
+      "summary": "The 27-DoF Asimov-1 model waves and looks around in a MuJoCo tree plot, on CPU.",
+      "path": "robotics/asimov1-plot/",
+      "license": "Our glue: MIT. Model: CERN-OHL-S-2.0 / GPL-2.0",
+      "copyleft": true,
+      "run": "cd robotics/asimov1-plot\n./run.sh   # fetches the sim model, writes a PNG and GIF",
+      "real": [
+        "Runs on CPU and renders a frame sequence"
+      ],
+      "limits": [
+        "Motion is kinematic (we set joint angles directly). It is not a physics or balance demo.",
+        "Upstream lists a locomotion policy on its roadmap. We don't claim one.",
+        "The model is fetched on demand into a gitignored folder and is never committed."
+      ],
+      "links": [
+        {
+          "label": "robotics/asimov1-plot/ (PR #1)",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/pull/1"
+        },
+        {
+          "label": "Upstream: menloresearch/asimov-1",
+          "url": "https://github.com/menloresearch/asimov-1"
+        }
+      ],
+      "tags": [
+        "MuJoCo",
+        "kinematic",
+        "copyleft"
+      ],
+      "origin": "mixed",
+      "tagline": "The 27-joint Asimov-1 waving in a simulated tree plot. Proves the robot model runs on a laptop."
+    },
+    {
+      "id": "unitree-g1",
+      "title": "Unitree G1 in the plot",
+      "category": "humanoids",
+      "status": "tested",
+      "summary": "A Unitree G1 from MuJoCo Menagerie stands upright in the tree plot.",
+      "path": "robotics/menagerie-plot/",
+      "license": "Model: BSD-3-Clause (per Menagerie folder)",
+      "run": "cd robotics/menagerie-plot\n./run.sh g1",
+      "real": [
+        "Stands upright on CPU using the model's own actuators"
+      ],
+      "limits": [
+        "It holds a keyframe pose. There is no walking controller.",
+        "Menagerie licenses are per model. Read the folder's LICENSE before reusing it."
+      ],
+      "links": [
+        {
+          "label": "robotics/menagerie-plot/ (PR #1)",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/pull/1"
+        },
+        {
+          "label": "MuJoCo Menagerie",
+          "url": "https://github.com/google-deepmind/mujoco_menagerie"
+        }
+      ],
+      "tags": [
+        "MuJoCo",
+        "Menagerie"
+      ],
+      "origin": "mixed",
+      "tagline": "A Unitree G1 humanoid standing in the simulated plot, plus our own reach checker for its arm.",
+      "pairedTool": "tool-reach"
+    },
+    {
+      "id": "berkeley-humanoid",
+      "title": "Berkeley Humanoid in the plot",
+      "category": "humanoids",
+      "status": "tested",
+      "summary": "The Berkeley Humanoid model from Menagerie stands in the plot. Berkeley Humanoid Lite is the buildable sibling we're tracking.",
+      "path": "robotics/menagerie-plot/",
+      "catalog": "Berkeley Humanoid Lite",
+      "license": "Menagerie model: BSD-3-Clause. Lite code: MIT. Lite assets: CC-BY-SA-4.0",
+      "run": "cd robotics/menagerie-plot\n./run.sh berkeley_humanoid",
+      "real": [
+        "Stands upright on CPU. The stock position gain was too soft to hold itself, so our script raises it to 100."
+      ],
+      "limits": [
+        "Pose hold only, no gait.",
+        "Berkeley Humanoid Lite assets are ShareAlike (CC-BY-SA-4.0), so they stay out of our MIT tree."
+      ],
+      "links": [
+        {
+          "label": "robotics/menagerie-plot/ (PR #1)",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/pull/1"
+        }
+      ],
+      "tags": [
+        "MuJoCo",
+        "Menagerie"
+      ],
+      "origin": "mixed",
+      "tagline": "The Berkeley Humanoid standing in the plot. A second open humanoid to compare against.",
+      "pairedTool": "tool-reach"
+    },
+    {
+      "id": "unitree-go2",
+      "title": "Unitree Go2 in the plot",
+      "category": "quadrupeds",
+      "status": "tested",
+      "summary": "A Unitree Go2 from MuJoCo Menagerie holds its stance in the plot with a slow sway.",
+      "path": "robotics/menagerie-plot/",
+      "license": "Model: BSD-3-Clause (per Menagerie folder)",
+      "run": "cd robotics/menagerie-plot\n./run.sh go2",
+      "real": [
+        "Holds its stance on CPU with a small PD loop in our script"
+      ],
+      "limits": [
+        "It sways. It does not walk. A learned gait is the next step and needs a GPU host."
+      ],
+      "links": [
+        {
+          "label": "robotics/menagerie-plot/ (PR #1)",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/pull/1"
+        },
+        {
+          "label": "Unitree ROS (catalog)",
+          "url": "https://github.com/unitreerobotics/unitree_ros"
+        }
+      ],
+      "tags": [
+        "MuJoCo",
+        "Menagerie"
+      ],
+      "origin": "mixed",
+      "tagline": "A Unitree Go2 robot dog in the plot, plus our own gait lab that plans how its legs step.",
+      "pairedTool": "tool-gait"
+    },
+    {
+      "id": "open-duck-mini",
+      "title": "Open Duck Mini",
+      "category": "quadrupeds",
+      "status": "tested",
+      "summary": "A small biped, the 'plot ambassador'. It stands, turns its head toward the trees and wiggles its antennae in sim.",
+      "path": "robotics/open-duck-mini-sim/",
+      "catalog": "Open Duck Mini",
+      "run": "cd robotics/open-duck-mini-sim\n./run.sh",
+      "real": [
+        "Stands (torso 0.19 m, uprightness 0.997 after 6 s in our test) and looks around"
+      ],
+      "limits": [
+        "No walking. Upstream's walking policies need their own pipeline, and the Playground repo has no license file, so we don't vendor it.",
+        "The robot is a biped, filed here with the small walkers."
+      ],
+      "links": [
+        {
+          "label": "robotics/open-duck-mini-sim/ (PR #1)",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/pull/1"
+        }
+      ],
+      "tags": [
+        "MuJoCo",
+        "biped",
+        "buildable"
+      ],
+      "origin": "third",
+      "tagline": "A small open walking robot that acts as the plot's mascot."
+    },
+    {
+      "id": "opendog-v3",
+      "title": "OpenDogV3",
+      "category": "quadrupeds",
+      "status": "reference",
+      "summary": "A larger, fully printable quadruped with CAD, a bill of materials and ODrive-based control. A workshop build.",
+      "path": "robotics/opendog-v3/",
+      "catalog": "OpenDogV3",
+      "limits": [
+        "Not a one-command sim. You read the repo and plan a parts order before building."
+      ],
+      "links": [
+        {
+          "label": "Upstream: XRobots/openDogV3",
+          "url": "https://github.com/XRobots/openDogV3"
+        }
+      ],
+      "tags": [
+        "printable",
+        "BOM"
+      ],
+      "origin": "third",
+      "tagline": "A large dog robot you can print yourself. Useful as a build plan."
+    },
+    {
+      "id": "mini-pupper",
+      "title": "Mini Pupper",
+      "category": "quadrupeds",
+      "status": "reference",
+      "summary": "A small ROS and RL quadruped platform. The permissive pick when we want something to fork.",
+      "path": "robotics/mini-pupper/",
+      "catalog": "Mini Pupper",
+      "limits": [
+        "No sim demo in the repo yet.",
+        "Pupper V3 is GPL-3.0, so we point to Mini Pupper first."
+      ],
+      "links": [
+        {
+          "label": "Upstream: mangdangroboticsclub/mini_pupper",
+          "url": "https://github.com/mangdangroboticsclub/mini_pupper"
+        }
+      ],
+      "tags": [
+        "ROS 2",
+        "buy-or-build"
+      ],
+      "origin": "third",
+      "tagline": "A small, cheap robot dog we could fork. A friendly starting point."
+    },
+    {
+      "id": "seedling-arm",
+      "title": "Place a seedling: SO-ARM100",
+      "category": "arms",
+      "status": "tested",
+      "summary": "A simulated SO-ARM100 reaches, lifts and drops a seedling into a pot, and each episode is saved as a dataset-ready file.",
+      "path": "robotics/seedling-demo/",
+      "license": "Our code: MIT. Arm model: Apache-2.0 (Menagerie)",
+      "run": "cd robotics/seedling-demo\n./run.sh --episodes 3 --gif",
+      "real": [
+        "Sim runs on CPU. 3 of 3 episodes placed the seedling in the pot.",
+        "Episodes saved as joint state, action and optional camera frames"
+      ],
+      "limits": [
+        "The grasp is a kinematic shortcut: while closed, the seedling is carried at the tool point.",
+        "The 'policy' is scripted IK, so there is no human variation yet.",
+        "The LeRobot conversion script is a scaffold. It has not been run."
+      ],
+      "links": [
+        {
+          "label": "robotics/seedling-demo/ (PR #1)",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/pull/1"
+        },
+        {
+          "label": "Upstream: SO-ARM100",
+          "url": "https://github.com/TheRobotStudio/SO-ARM100"
+        }
+      ],
+      "tags": [
+        "LeRobot",
+        "dataset",
+        "MuJoCo"
+      ],
+      "origin": "mixed",
+      "tagline": "A desk robot arm that picks up a seedling and plants it in a pot, in simulation. Our reach checker shows where it can reach.",
+      "pairedTool": "tool-reach"
+    },
+    {
+      "id": "lerobot",
+      "title": "LeRobot data path",
+      "category": "arms",
+      "status": "scaffold",
+      "summary": "Turn the seedling episodes into a LeRobotDataset, then train a small policy. Written, not run yet.",
+      "path": "robotics/seedling-demo/to_lerobot.py",
+      "catalog": "LeRobot",
+      "limits": [
+        "Needs the PyTorch stack, so it hasn't been run on the ThinkPad.",
+        "The LeRobotDataset API moves between releases, so expect to adjust the script.",
+        "It never pushes to the Hub unless you pass --push."
+      ],
+      "links": [
+        {
+          "label": "LeRobot docs",
+          "url": "https://huggingface.co/docs/lerobot"
+        }
+      ],
+      "tags": [
+        "Hugging Face",
+        "imitation learning"
+      ],
+      "origin": "mixed",
+      "tagline": "Turns the seedling episodes into a dataset a robot could learn from. Written, not run yet."
+    },
+    {
+      "id": "openarm",
+      "title": "OpenArm",
+      "category": "arms",
+      "status": "reference",
+      "summary": "A fully open, humanoid-scale arm for contact-rich work. A bigger step up from desk-scale SO-ARM100.",
+      "path": "robotics/openarm/",
+      "catalog": "OpenArm",
+      "limits": [
+        "CAD may be large, so our fetch skips LFS files.",
+        "No demo in the repo yet."
+      ],
+      "links": [
+        {
+          "label": "Upstream: enactic/openarm",
+          "url": "https://github.com/enactic/openarm"
+        }
+      ],
+      "tags": [
+        "hardware"
+      ],
+      "origin": "third",
+      "tagline": "A big open robot arm for delicate work. A bigger step up from the desk arm."
+    },
+    {
+      "id": "mujoco-plot-starter",
+      "title": "MuJoCo plot quadruped",
+      "category": "sim",
+      "status": "tested",
+      "summary": "An original quadruped that trots through a stylized tree plot. The first physical-AI sketch of an inspection robot.",
+      "path": "robotics/mujoco-starter/",
+      "license": "Our model and code: MIT. MuJoCo: Apache-2.0",
+      "run": "cd robotics/mujoco-starter\n./run.sh   # writes preview.png and a GIF, no GPU",
+      "real": [
+        "Tested on CPU, no GPU needed"
+      ],
+      "limits": [
+        "A hand-built gait for a toy model, not a trained policy."
+      ],
+      "links": [
+        {
+          "label": "robotics/mujoco-starter/ (PR #1)",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/pull/1"
+        },
+        {
+          "label": "MuJoCo",
+          "url": "https://github.com/google-deepmind/mujoco"
+        }
+      ],
+      "tags": [
+        "MuJoCo",
+        "CPU"
+      ],
+      "origin": "own",
+      "tagline": "A robot that trots through a tree plot on a normal laptop. Our first working simulation."
+    },
+    {
+      "id": "menagerie-plot",
+      "title": "Menagerie robots in the plot",
+      "category": "sim",
+      "status": "tested",
+      "summary": "Go2, G1 and Berkeley Humanoid dropped into the same plot with one script.",
+      "path": "robotics/menagerie-plot/",
+      "license": "Our glue: MIT. Models: BSD-3-Clause each",
+      "run": "cd robotics/menagerie-plot\n./run.sh go2   # or g1, berkeley_humanoid",
+      "real": [
+        "Sparse-fetches only the model you ask for",
+        "Physics-only mode runs in seconds"
+      ],
+      "limits": [
+        "Pose holds, not gaits."
+      ],
+      "links": [
+        {
+          "label": "robotics/menagerie-plot/ (PR #1)",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/pull/1"
+        }
+      ],
+      "tags": [
+        "MuJoCo",
+        "Menagerie"
+      ],
+      "origin": "mixed",
+      "tagline": "Three real robots dropped into the same plot with one command."
+    },
+    {
+      "id": "genesis",
+      "title": "Genesis",
+      "category": "sim",
+      "status": "reference",
+      "summary": "A second physics engine to compare against MuJoCo on the same plot.",
+      "path": "robotics/genesis/",
+      "catalog": "Genesis",
+      "limits": [
+        "Some examples want a GPU. A ThinkPad run is experimental, and the supported CPU path is still MuJoCo."
+      ],
+      "links": [
+        {
+          "label": "Genesis docs",
+          "url": "https://genesis-world.readthedocs.io"
+        }
+      ],
+      "tags": [
+        "simulator"
+      ],
+      "origin": "third",
+      "tagline": "A second physics engine to double-check our MuJoCo results."
+    },
+    {
+      "id": "isaac-lab",
+      "title": "Isaac Lab & Isaac Sim",
+      "category": "nvidia",
+      "status": "gated",
+      "summary": "GPU robot learning and NVIDIA's photoreal simulator. A reviewed setup script exists. It has not been run.",
+      "path": "robotics/gated/setup_isaac_lab.sh",
+      "catalog": "Isaac Lab",
+      "license": "Isaac Lab: BSD-3-Clause. Isaac Sim: Apache-2.0 plus NVIDIA's additional license",
+      "limits": [
+        "Needs Linux and an NVIDIA GPU. Our script refuses to run without them, and we only verified that refusal.",
+        "Isaac Sim carries extra NVIDIA terms."
+      ],
+      "links": [
+        {
+          "label": "IsaacLab",
+          "url": "https://github.com/isaac-sim/IsaacLab"
+        },
+        {
+          "label": "IsaacSim",
+          "url": "https://github.com/isaac-sim/IsaacSim"
+        }
+      ],
+      "tags": [
+        "GPU",
+        "RL"
+      ],
+      "origin": "third",
+      "tagline": "NVIDIA's robot-training toolkit. Needs a GPU, so the setup is written and waiting."
+    },
+    {
+      "id": "gr00t",
+      "title": "Isaac GR00T",
+      "category": "nvidia",
+      "status": "gated",
+      "summary": "NVIDIA's open generalist robot model. The plan is a language-conditioned policy post-trained on our own demonstrations.",
+      "path": "robotics/gated/setup_gr00t.sh",
+      "catalog": "Isaac GR00T",
+      "license": "Code: Apache-2.0. Weights: NVIDIA Open Model License",
+      "limits": [
+        "Needs roughly 16 GB+ VRAM to run inference and 40 GB+ to fine-tune, per our script notes.",
+        "We never commit weights.",
+        "Setup script written from upstream docs, not run."
+      ],
+      "links": [
+        {
+          "label": "Isaac-GR00T",
+          "url": "https://github.com/NVIDIA/Isaac-GR00T"
+        }
+      ],
+      "tags": [
+        "GPU",
+        "foundation model"
+      ],
+      "origin": "third",
+      "tagline": "NVIDIA's robot brain model. Planned for when we have a GPU."
+    },
+    {
+      "id": "cosmos",
+      "title": "NVIDIA Cosmos",
+      "category": "nvidia",
+      "status": "gated",
+      "summary": "World models for physical AI. We'd use it for educational growth footage once a GPU host exists.",
+      "path": "robotics/cosmos/",
+      "catalog": "NVIDIA Cosmos",
+      "limits": [
+        "Instruction-only here. Nothing runs on the ThinkPad."
+      ],
+      "links": [
+        {
+          "label": "NVIDIA/cosmos",
+          "url": "https://github.com/NVIDIA/cosmos"
+        }
+      ],
+      "tags": [
+        "GPU",
+        "world model"
+      ],
+      "origin": "third",
+      "tagline": "NVIDIA models that generate realistic training footage. Planned for a GPU machine."
+    },
+    {
+      "id": "jetson",
+      "title": "Jetson inference",
+      "category": "nvidia",
+      "status": "gated",
+      "summary": "Edge camera vision on a Jetson. The idea is checking a real tree against a growth model.",
+      "path": "robotics/jetson-inference/",
+      "catalog": "jetson-inference",
+      "limits": [
+        "Needs a Jetson (Orin is the realistic target). Not for the ThinkPad."
+      ],
+      "links": [
+        {
+          "label": "dusty-nv/jetson-inference",
+          "url": "https://github.com/dusty-nv/jetson-inference"
+        }
+      ],
+      "tags": [
+        "Jetson",
+        "edge"
+      ],
+      "origin": "third",
+      "tagline": "Camera vision on a small NVIDIA board. Planned."
+    },
+    {
+      "id": "asimov1-cad",
+      "title": "Asimov-1 CAD & full build",
+      "category": "cad",
+      "status": "kit",
+      "summary": "The real build: mechanical and electrical CAD, kit, bill of materials and onboard software from Menlo and Asimov Inc.",
+      "path": "robotics/gated/setup_asimov1_full.sh",
+      "catalog": "Asimov 1",
+      "license": "CERN-OHL-S-2.0 hardware, GPL-2.0 software",
+      "copyleft": true,
+      "limits": [
+        "The CAD stays in a gitignored folder. We don't copy it into the MIT tree.",
+        "No GPU needed, but a real build needs the kit.",
+        "No mesh or GLB is committed, so the site has no 3D viewer of the CAD."
+      ],
+      "links": [
+        {
+          "label": "Upstream: menloresearch/asimov-1",
+          "url": "https://github.com/menloresearch/asimov-1"
+        },
+        {
+          "label": "Assembly manual",
+          "url": "https://manual.asimov.inc"
+        }
+      ],
+      "tags": [
+        "CAD",
+        "copyleft",
+        "kit"
+      ],
+      "origin": "third",
+      "tagline": "The full Asimov-1 build: CAD, parts list and software. Needs the kit."
+    },
+    {
+      "id": "printable-designs",
+      "title": "Printable designs & BOMs",
+      "category": "cad",
+      "status": "reference",
+      "summary": "The builds with open CAD and parts lists: OpenDogV3, Open Duck Mini, Mini Pupper, SO-ARM100 and OpenArm. FreeCAD opens the files on a laptop.",
+      "path": "docs/open-source-robotics-tools.md",
+      "catalog": "FreeCAD",
+      "limits": [
+        "Read each project's own license before copying files. Some are copyleft."
+      ],
+      "links": [
+        {
+          "label": "OpenDogV3",
+          "url": "https://github.com/XRobots/openDogV3"
+        },
+        {
+          "label": "Open Duck Mini",
+          "url": "https://github.com/apirrone/Open_Duck_Mini"
+        },
+        {
+          "label": "Tnkr",
+          "url": "https://tnkr.ai"
+        }
+      ],
+      "tags": [
+        "printable",
+        "BOM",
+        "FreeCAD"
+      ],
+      "origin": "third",
+      "tagline": "A list of robots whose parts you can print, with their bills of materials."
+    },
+    {
+      "id": "open-source-leg",
+      "title": "Open Source Leg",
+      "category": "health",
+      "status": "reference",
+      "summary": "A research prosthetic platform. The idea is explainable rehab-motion logs, kept transparent and explainable.",
+      "path": "robotics/opensourceleg/",
+      "catalog": "Open Source Leg SDK",
+      "license": "SDK: LGPL-2.1. OSL 2.0 hardware: CERN-OHL-P-2.0",
+      "copyleft": true,
+      "limits": [
+        "Research only. Not a medical device and never a clinical claim.",
+        "Linking the LGPL SDK means following LGPL terms."
+      ],
+      "links": [
+        {
+          "label": "OSL 2.0 hardware",
+          "url": "https://github.com/AIROB-Lab/The-AIROB-Open-Source-Leg-Prosthesis-OSL-2.0-Hardware-Design"
+        }
+      ],
+      "tags": [
+        "assistive",
+        "research"
+      ],
+      "origin": "third",
+      "tagline": "A research prosthetic leg with open design. We study it; it is not a medical device."
+    },
+    {
+      "id": "forest-twin",
+      "title": "Forest digital twin",
+      "category": "forest",
+      "status": "live",
+      "summary": "A Three.js urban and mangrove digital twin, the EduTwin explainer and a 15-year canopy projection — the kind of world a field robot would walk and inspect. The calculator on this tab uses the same growth formulas.",
+      "path": "sap-canopy/ · asimov-center/",
+      "license": "MIT",
+      "real": [
+        "EduTwin runs on an 8 GB ThinkPad with no GPU",
+        "Growth model is deterministic and shared across the explainer, the Asimov Center and this site"
+      ],
+      "limits": [
+        "Illustrative averages, not site-specific predictions."
+      ],
+      "links": [
+        {
+          "label": "sap-canopy/",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/main/sap-canopy"
+        },
+        {
+          "label": "asimov-center/",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/main/asimov-center"
+        }
+      ],
+      "tags": [
+        "Three.js",
+        "EduTwin",
+        "field robots"
+      ],
+      "origin": "own",
+      "tagline": "A 3D forest plot that grows over 15 years, and the robots that would walk it."
+    },
+    {
+      "id": "sap-program",
+      "title": "S.A.P. — Shaddai Asimov Project",
+      "category": "sap",
+      "status": "live",
+      "origin": "own",
+      "summary": "The Shaddai Asimov Project tech: a local-first forest explainer, a canopy digital twin and a written verdict on which NVIDIA tools run on an 8 GB ThinkPad with no GPU, no cloud and no keys.",
+      "path": "sap-canopy/ · docs/",
+      "license": "MIT",
+      "real": [
+        "EduTwin explainer and a Three.js canopy twin in sap-canopy/",
+        "A written verdict for every NVIDIA repo proposed, in docs/",
+        "Every user-facing number carries the caveat: Illustrative averages, not site-specific predictions."
+      ],
+      "limits": [
+        "Derived tree values are flagged as derived: there is no tree geometry in the source data.",
+        "Nothing here was run on a GPU."
+      ],
+      "links": [
+        {
+          "label": "Repository README",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/blob/main/README.md"
+        }
+      ],
+      "tags": [
+        "local-first",
+        "8 GB"
+      ],
+      "tagline": "The tech behind S.A.P.: a forest explainer, a 3D canopy twin and a record of which NVIDIA tools run on a laptop."
+    },
+    {
+      "id": "sap-center",
+      "title": "The Asimov Center",
+      "category": "sap",
+      "status": "live",
+      "origin": "own",
+      "open": "#/sap-center",
+      "tagline": "A 3D forest you can explore, with a growth simulator, live weather and a world map. Shows how a canopy twin works.",
+      "summary": "The full S.A.P. canopy twin: a hologram core at a crossroads of water channels, a low-poly forest, carbon and biosphere panels, a rover and robots, a year timeline, a simulator, live weather and air quality for any city, mission status, diagrams and settings.",
+      "path": "asimov-center/ · site/public/sap-center/",
+      "license": "MIT",
+      "real": [
+        "Runs fully in the browser with a vendored three.js",
+        "Live weather and air quality from Open-Meteo, green space from OpenStreetMap",
+        "Growth model from public species parameters"
+      ],
+      "limits": [
+        "Every ecological number is an illustrative average, not a site-specific prediction",
+        "Robots and the rover are illustrative, not deployed hardware",
+        "The Play tab embeds the external Grove game"
+      ],
+      "tags": [
+        "Three.js",
+        "digital twin",
+        "Open-Meteo"
+      ]
+    },
+    {
+      "id": "sap-edutwin",
+      "title": "EduTwin forest explainer",
+      "category": "sap",
+      "status": "live",
+      "origin": "own",
+      "summary": "A deterministic 15-year canopy and carbon model with a Gradio explainer. The curves are calibrated year by year against digitised reference graphs, and a local model may narrate only the numbers it is handed.",
+      "path": "sap-canopy/forest_edutwin/",
+      "license": "MIT",
+      "run": "cd sap-canopy/forest_edutwin\npip install -r requirements.txt\npython app.py   # http://127.0.0.1:7860",
+      "real": [
+        "Mangrove at year 15: 88.07% canopy, 426.25 t CO2e per hectare",
+        "Urban street canopy at year 15: 45.55% canopy, 126.16 t CO2e per hectare",
+        "Runs offline on 8 GB; the Ollama narration is optional",
+        "The calibration data is in data/growth_reference.csv and charts can be re-rendered with tools/render_demo.py"
+      ],
+      "limits": [
+        "Illustrative averages, not site-specific predictions.",
+        "Ollama narration was not run for this site."
+      ],
+      "links": [
+        {
+          "label": "forest_edutwin/",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/main/sap-canopy/forest_edutwin"
+        }
+      ],
+      "tags": [
+        "Gradio",
+        "Python",
+        "calibrated"
+      ],
+      "tagline": "Shows how a planted forest grows over 15 years, with calibrated canopy and carbon curves. Runs offline."
+    },
+    {
+      "id": "sap-canopy-twin",
+      "title": "Canopy digital twin",
+      "category": "sap",
+      "status": "live",
+      "origin": "mixed",
+      "summary": "A Three.js twin where each funded claim becomes an instanced grove on a Leaflet map, with the map and the 3D camera synced both ways. Plot-twin props are NVIDIA SimReady assets converted to GLB; the code is ours.",
+      "path": "sap-canopy/",
+      "license": "MIT (code). SimReady assets keep their NVIDIA licence.",
+      "run": "cd sap-canopy\npython -m http.server 8000   # http://localhost:8000/index.html",
+      "real": [
+        "About 5,200 instanced trees at most, in 2 draw calls",
+        "About 5,000 clustered map markers",
+        "Pixel ratio capped at 1.75 for integrated graphics",
+        "Derived tree values are flagged derived: true"
+      ],
+      "limits": [
+        "Loads Leaflet and three.js from a CDN and map tiles online.",
+        "Illustrative averages, not site-specific predictions."
+      ],
+      "links": [
+        {
+          "label": "sap-canopy/",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/tree/main/sap-canopy"
+        }
+      ],
+      "tags": [
+        "Three.js",
+        "Leaflet",
+        "SimReady"
+      ],
+      "tagline": "A 3D map-linked forest that grows from planting data. Makes growth easy to see."
+    },
+    {
+      "id": "sap-nvidia-verdict",
+      "title": "NVIDIA stack verdict",
+      "category": "sap",
+      "status": "reference",
+      "origin": "mixed",
+      "summary": "A written verdict for every NVIDIA repo proposed: adopt it only if it runs on the ThinkPad or is instruction-only. Our decisions, on third-party tools.",
+      "path": "docs/NVIDIA_STACK_VERDICT.md",
+      "license": "MIT (the document). NVIDIA tools keep their own licences.",
+      "real": [
+        "NVIDIA/skills adopted: 48 of 437, with 23 that run without a GPU and 25 kept instruction-only",
+        "Isaac-ROS recorded as not now, with four failing gates: no NVIDIA GPU, about 8 GB RAM, no ROS 2, Windows"
+      ],
+      "limits": [
+        "Instruction-only skills are described that way. Nothing here was run on a GPU."
+      ],
+      "links": [
+        {
+          "label": "Verdict table",
+          "url": "https://github.com/IzzoSol/shaddai-asimov-project/blob/main/docs/NVIDIA_STACK_VERDICT.md"
+        }
+      ],
+      "tags": [
+        "verdicts",
+        "gates"
+      ],
+      "tagline": "Which NVIDIA tools we can run on a laptop, and which have to wait."
+    },
+    {
+      "id": "tool-teardown",
+      "title": "Asimov-1 exploded teardown",
+      "category": "humanoids",
+      "status": "live",
+      "origin": "mixed",
+      "open": "#/asimov-1",
+      "tagline": "Pull the Asimov-1 apart by body section and inspect any part in 3D. Shows what the robot is made of.",
+      "summary": "An interactive exploded view of Asimov-1 from Menlo Research's real part meshes, plus the same viewer for the Unitree G1, Go2, Franka Panda, UR5e, Kinova Gen3 and Spot. Explode by assembly or by part, isolate an assembly and read its joints. Our viewer code; the Asimov-1 geometry is CERN-OHL-S-2.0.",
+      "path": "site/src/teardown.js · site/public/asimov1-meshes/",
+      "license": "MIT (viewer). Meshes: CERN-OHL-S-2.0.",
+      "real": [
+        "264 of Asimov-1's 273 parts drawn from real meshes, loaded one link at a time",
+        "Isolate an assembly, slide the explosion, click a part for its size",
+        "Works on the open Menagerie robots too"
+      ],
+      "limits": [
+        "9 bought-hardware parts have no mesh in the source and are listed as mesh unavailable",
+        "Positions are the model's zero pose",
+        "The Asimov-1 meshes are copyleft and kept in their own folder with the licence"
+      ],
+      "tags": [
+        "Three.js",
+        "teardown"
+      ],
+      "stageNote": ""
+    },
+    {
+      "id": "tool-print-planner",
+      "title": "Print-bed planner",
+      "category": "cad",
+      "status": "live",
+      "origin": "mixed",
+      "open": "#/asimov-1",
+      "tagline": "Tells you how many print plates the Asimov-1 needs for your printer. Saves guessing before a long print.",
+      "summary": "Fits every printable Asimov-1 part onto plates for a chosen bed size, trying all six orientations. Estimate from part bounding boxes, not real print geometry.",
+      "path": "asimov-1-tech/tools/12_print_bed_planner.py",
+      "license": "MIT (planner). Part data: CERN-OHL-S-2.0.",
+      "run": "cd asimov-1-tech\npython3 tools/12_print_bed_planner.py --bed 256 256 256",
+      "real": [
+        "256 mm bed: 246 printable parts fit on 29 plates, 5 are too big",
+        "The self-test passes 7 of 7 and no plate overlaps or leaves the bed"
+      ],
+      "limits": [
+        "Sizes are model bounding boxes, not real print geometry. Plate count is an estimate.",
+        "Next: suggest cut planes for the parts that are too big."
+      ],
+      "tags": [
+        "Python",
+        "CPU"
+      ],
+      "stageNote": ""
+    },
+    {
+      "id": "tool-policies",
+      "title": "Asimov-1 field policies (7+1)",
+      "category": "humanoids",
+      "status": "tested",
+      "origin": "own",
+      "open": "#/asimov-1",
+      "tagline": "Eight small safety and usefulness rules for the Asimov-1, each with an honest status. Shows what is designed and what really runs.",
+      "summary": "Our own proposal for small policies that sit beside Menlo's walking policy: a three-laws governor and seven helpers. Each says whether it is live, a proposal or sim-only.",
+      "path": "asimov-1-tech/data/policies.json",
+      "license": "MIT",
+      "real": [
+        "Black Box log analysis runs offline",
+        "The emulator and get-up detector run in simulation only"
+      ],
+      "limits": [
+        "Most are proposals. These are not Menlo products and not endorsed by Menlo Research."
+      ],
+      "tags": [
+        "safety",
+        "proposal"
+      ],
+      "stageNote": ""
+    },
+    {
+      "id": "tool-reach",
+      "title": "Reach checker",
+      "category": "arms",
+      "status": "live",
+      "origin": "own",
+      "open": "#/workbench",
+      "tagline": "Drag a target and see if a robot arm can reach it, with the joint limits it would use. Saves trial and error before building.",
+      "summary": "Our own inverse-kinematics tool. Pick an arm (Franka Panda, UR5e, Kinova Gen3, SO-ARM100 or the Unitree G1 left arm), set a target point, and it solves the joints, reports the miss distance and flags joints near their limits. It can also sample the arm's reachable space.",
+      "path": "site/src/workbench.js",
+      "license": "MIT (tool). Robot models are third-party.",
+      "real": [
+        "Damped least-squares solver written from scratch",
+        "Joint limits come from each robot model"
+      ],
+      "limits": [
+        "Position only, no collision checking.",
+        "Models are third-party assets under their own licences."
+      ],
+      "tags": [
+        "IK",
+        "workspace"
+      ],
+      "stageNote": ""
+    },
+    {
+      "id": "tool-gait",
+      "title": "Gait lab",
+      "category": "quadrupeds",
+      "status": "live",
+      "origin": "own",
+      "open": "#/workbench",
+      "tagline": "Choose how a robot dog walks and see each foot's timing and the leg motion. Helps pick a gait before real testing.",
+      "summary": "Our own gait planner for the Unitree Go2: walk, trot, pace or bound, with stride length, step height and frequency. It draws the footfall chart and solves each leg's joints from the foot path.",
+      "path": "site/src/workbench.js",
+      "license": "MIT (tool). Go2 model is third-party.",
+      "real": [
+        "Footfall chart and duty factor from the gait you pick",
+        "Leg joints solved from the foot path by our IK"
+      ],
+      "limits": [
+        "Kinematic only, with no balance or physics.",
+        "Go2 model is a third-party asset."
+      ],
+      "tags": [
+        "gait",
+        "IK"
+      ],
+      "stageNote": ""
+    }
+  ],
+  "origins": {
+    "own": {
+      "label": "Original · built by us",
+      "short": "Built by us",
+      "tone": "own",
+      "group": "Original work · built by us",
+      "note": "Written and designed in this repository."
+    },
+    "mixed": {
+      "label": "Our work on third-party assets",
+      "short": "Ours + third-party",
+      "tone": "mixed",
+      "group": "Our work on third-party assets",
+      "note": "Our code or data, built on an outside model or dataset that keeps its own licence."
+    },
+    "third": {
+      "label": "Third-party",
+      "short": "Third-party",
+      "tone": "third",
+      "group": "Third-party projects we track",
+      "note": "Someone else’s project. It keeps its own licence and we do not claim it."
+    }
+  },
+  "stages": {
+    "built": {
+      "label": "BUILT",
+      "blurb": "Works now"
+    },
+    "building": {
+      "label": "IN PROGRESS",
+      "blurb": "Being built"
+    },
+    "planned": {
+      "label": "PLANNED",
+      "blurb": "Not built yet"
+    }
+  },
+  "progress": [
+    {
+      "category": "cad",
+      "stage": "building",
+      "title": "Print-bed planner: cut suggestions",
+      "note": "Suggest where to cut the 5 parts that are too big for a 256 mm bed.",
+      "source": "docs/build-rotation.md"
+    },
+    {
+      "category": "humanoids",
+      "stage": "building",
+      "title": "Planner in the Asimov-1 command line",
+      "note": "Expose the print-bed planner through the CLI as asimov1 plates.",
+      "source": "docs/build-rotation.md"
+    },
+    {
+      "category": "arms",
+      "stage": "building",
+      "title": "LeRobot dataset from the seedling arm",
+      "note": "Written, not run yet.",
+      "source": "projects"
+    }
+  ]
+}

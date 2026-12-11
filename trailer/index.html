@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASIMOV — Story Trailer</title>
+<meta name="description" content="ASIMOV — Story Trailer. A short animated film about a grey cat who watched everything and said less.">
+<meta property="og:title" content="ASIMOV — Story Trailer">
+<meta property="og:image" content="poster.jpg">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #05070c;
+    color: #e8e4da;
+    font-family: Georgia, "Times New Roman", serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 32px 16px;
+    background-image: radial-gradient(ellipse at 50% 30%, #0d1422 0%, #05070c 70%);
+  }
+  main { width: min(1100px, 100%); display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  h1 {
+    font-weight: 400; letter-spacing: 0.28em; text-transform: uppercase;
+    font-size: clamp(1.2rem, 3.2vw, 2.2rem); text-align: center; color: #f1e6c8;
+  }
+  .frame {
+    width: 100%; border-radius: 6px; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,.8), 0 0 0 1px rgba(241,230,200,.12);
+    background: #000;
+  }
+  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+  p.desc { font-style: italic; color: #b9b3a4; text-align: center; font-size: 1.05rem; }
+  footer { margin-top: 8px; font-size: .85rem; color: #7d7a72; text-align: center; font-family: system-ui, sans-serif; }
+  footer a { color: #c9b98a; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ASIMOV — Story Trailer</h1>
+  <div class="frame">
+    <video controls playsinline preload="metadata" poster="poster.jpg">
+      <source src="asimov-story-trailer.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+  <p class="desc">The story trailer for ASIMOV: a grey cat who watched everything and said less.</p>
+  <footer>
+    <a href="https://github.com/IzzoSol">github.com/IzzoSol</a><br><br>
+    &copy; 2026 Israel Hicks (IzzoSol)
+  </footer>
+</main>
+</body>
+</html>
